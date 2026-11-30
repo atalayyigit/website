@@ -1,0 +1,35 @@
+# Luna Reader
+
+> Luna Reader is a language-learning app for iOS and Android built around reading. Learners read and listen to stories in Russian, English, Turkish, German or Spanish, tap any word to see its meaning, and practise with exercises made from the stories they have read. Developed by Lunasoft (LUNASOFT DİJİTAL HİZMETLER).
+
+## Key facts
+
+- Learning languages: Russian, English, Turkish, German, Spanish
+- App interface and word translations: more than 30 languages
+- Levels: stories are grouped by level, starting at A1
+- Platforms: iOS (iPhone and iPad) and Android
+- Price: free to download, with free stories at every level; Luna Premium is an optional monthly or yearly subscription
+- Features: stories with audio, tap-to-translate words, saved words and phrases, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering, word practice), song lyrics with translation, news in Russian, English and Turkish, Russian grammar exercises by topic
+
+## Official links
+
+- Website: https://lunasoft.com.tr/
+- App Store: https://apps.apple.com/app/id6740998772
+- Google Play: https://play.google.com/store/apps/details?id=com.luna.russianstories
+- Support: https://lunasoft.com.tr/support.html
+- Privacy policy: https://lunasoft.com.tr/privacy.html
+- Contact: info@lunasoft.com.tr
+
+## Language guides
+
+- [Learn Russian with stories](https://lunasoft.com.tr/learn/learn-russian-with-stories/)
+- [Learn Turkish with stories](https://lunasoft.com.tr/learn/learn-turkish-with-stories/)
+- [Learn English with stories](https://lunasoft.com.tr/learn/learn-english-with-stories/)
+- [Learn German with stories](https://lunasoft.com.tr/learn/learn-german-with-stories/)
+- [Learn Spanish with stories](https://lunasoft.com.tr/learn/learn-spanish-with-stories/)
+- [Learn English with news](https://lunasoft.com.tr/learn/learn-english-with-news/)
+- [Learn languages with music](https://lunasoft.com.tr/learn/learn-languages-with-music/)
+
+## Website languages
+
+The site is available in English (/), Turkish (/tr/), Russian (/ru/), Arabic (/ar/), German (/de/), Greek (/el/), Spanish (/es/), French (/fr/), Japanese (/ja/), Korean (/ko/) and Simplified Chinese (/zh-hans/). Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
