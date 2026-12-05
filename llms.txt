@@ -9,7 +9,7 @@
 - Levels: stories are grouped by level, starting at A1
 - Platforms: iOS (iPhone and iPad) and Android
 - Price: free to download, with free stories at every level; Luna Premium is an optional monthly or yearly subscription
-- Features: stories with audio, tap-to-translate words, saved words and phrases, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering, word practice), song lyrics with translation, news in Russian, English and Turkish, Russian grammar exercises by topic
+- Features: stories with audio, tap-to-translate words, saved words and phrases, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering, word practice), song lyrics with translation, news in all five learning languages, Russian grammar exercises by topic
 
 ## Official links
 
