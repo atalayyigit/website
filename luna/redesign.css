@@ -38,3 +38,4 @@
 [dir=rtl] .practice-card [lang=ru],[dir=rtl] .lyric-preview p:not(.lyric-translation){direction:ltr;text-align:right}
 [dir=rtl] .practice-words{justify-content:flex-end}
 [dir=rtl] .lyric-preview{border-left:0;border-right:2px solid #b49acb;padding:6px 20px 6px 0}
+.guide-updated{font-size:14px;color:var(--muted);margin-top:14px}

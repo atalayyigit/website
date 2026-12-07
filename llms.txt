@@ -19,6 +19,7 @@
 - Support: https://lunasoft.com.tr/support.html
 - Privacy policy: https://lunasoft.com.tr/privacy.html
 - Contact: info@lunasoft.com.tr
+- Full text of the English pages in one file: https://lunasoft.com.tr/llms-full.txt
 
 ## Language guides
 
