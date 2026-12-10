@@ -4,6 +4,21 @@
       "route": "/index.html",
       "redirect": "/",
       "statusCode": 301
+    },
+    {
+      "route": "/luna/",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/luna/index.html",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/luna/russian_stories.html",
+      "redirect": "/",
+      "statusCode": 301
     }
   ]
 }
