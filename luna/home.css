@@ -31,7 +31,7 @@ button,select{font:inherit;color:inherit}
 .lang select option{color:#000}
 .pill{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 15px;border-radius:980px;background:var(--blue);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}
 .pill:hover{background:#0077ed}
-.menu-toggle{display:none;background:none;border:0;font-size:20px;cursor:pointer;padding:6px}
+.menu-toggle{order:10;display:none;background:none;border:0;font-size:20px;cursor:pointer;padding:6px}
 
 /* ---------- Type ---------- */
 .eyebrow{display:block;font-size:17px;font-weight:600;color:var(--gold);letter-spacing:-.01em;margin-bottom:10px}
@@ -268,4 +268,37 @@ footer a:hover{color:var(--text)}
   .store strong{font-size:19px}
   .store svg{width:21px;height:25px}
   .locale-links{margin-left:0}
+}
+
+/* ---------- Phase 1 fixes: anchors, contrast, mobile menu, narrow screens ---------- */
+[id]{scroll-margin-top:64px}
+.anchor-alias{display:block;height:0;overflow:hidden}
+.pill{background:#0071e3}
+.pill:hover{background:#0062c4}
+.lang-card .go{color:#0066cc}
+.light .points .ic,.cream .points .ic{color:#3a3a3c}
+.nav-langs{display:none}
+@media (max-width:1000px){
+  .gnav nav.open{max-height:calc(100vh - 52px);overflow-y:auto;background:#0a0a0c}
+  .gnav nav.open .nav-langs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 4px}
+  .nav-langs-title{flex-basis:100%;font-size:13px;color:var(--muted);margin-bottom:2px}
+  .gnav nav.open .nav-langs a{font-size:15px;padding:7px 12px;border:1px solid #ffffff24;border-radius:980px;border-bottom:1px solid #ffffff24}
+  .gnav nav.open .nav-langs a[aria-current="page"]{background:#fff;color:#000;border-color:#fff}
+}
+@media (max-width:420px){
+  .gnav .wrap{gap:10px}
+  .gnav .brand{font-size:17px;gap:8px}
+  .gnav .brand img{width:26px;height:26px}
+  .pill{padding:0 12px;font-size:12.5px}
+  .menu-toggle{margin-left:0;padding:6px 4px;min-width:32px}
+  .headline{font-size:clamp(36px,11vw,44px)}
+}
+@media (max-width:350px){
+  .gnav .brand{font-size:0;gap:0}
+  .gnav .brand img{width:28px;height:28px}
+}
+@media (max-width:700px){
+  .lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lang-card{min-width:0;padding:24px 18px 22px}
+  .lang-card h3{overflow-wrap:break-word;hyphens:auto}
 }

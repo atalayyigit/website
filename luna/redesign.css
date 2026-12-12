@@ -39,3 +39,4 @@
 [dir=rtl] .practice-words{justify-content:flex-end}
 [dir=rtl] .lyric-preview{border-left:0;border-right:2px solid #b49acb;padding:6px 20px 6px 0}
 .guide-updated{font-size:14px;color:var(--muted);margin-top:14px}
+.breadcrumbs a{text-decoration:underline;text-underline-offset:3px}

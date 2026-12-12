@@ -2,27 +2,6 @@
 <html lang="de" data-site-language="de">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  const routes = {en: '', tr: 'tr/', ru: 'ru/', ar: 'ar/', fr: 'fr/', zh: 'zh-hans/', de: 'de/', el: 'el/', es: 'es/', ja: 'ja/', ko: 'ko/'};
-  const supported = value => {
-    const key = String(value || '').toLowerCase().split('-')[0];
-    return Object.prototype.hasOwnProperty.call(routes, key) ? key : null;
-  };
-  const query = new URLSearchParams(location.search);
-  if (query.has('noredirect')) return;
-  let preference;
-  try { preference = localStorage.getItem('luna_site_language'); } catch (_) {}
-  const browserLanguages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-  const language = supported(query.get('lang')) || supported(preference) || browserLanguages.map(supported).find(Boolean);
-  if (language && routes[language]) {
-    const target = new URL(routes[language], location.href);
-    target.search = location.search;
-    target.hash = location.hash;
-    location.replace(target.href);
-  }
-})();
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luna Reader – Sprachen lernen mit Geschichten, Musik &amp; Nachrichten</title>
@@ -90,8 +69,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 })();
 // PageView aşağıda event_id ile fire ediliyor (sendCAPI ile birlikte) — burada tekrar etmiyoruz, deduplication için
 </script>
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
 
 <!-- Store redirect defined EARLY: the first tap is never a "dead click", it shows
      instant feedback, and works even before the bottom script runs / inside the
@@ -346,13 +323,15 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 <link rel="alternate" hreflang="x-default" href="https://lunasoft.com.tr/">
 </head>
 <body class="no-js">
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
 <script>document.body.classList.remove('no-js')</script>
 <p id="sr-status" class="sr-only" aria-live="polite"></p>
 <header class="gnav"><div class="wrap">
-<a class="brand" href="#" aria-label="Luna Reader"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="Luna Reader">Luna Reader</a>
-<nav id="navigation" aria-label="Hauptmenü"><a href="#read">Lesen</a><a href="#practice">Üben</a><a href="#music">Musik &amp; News</a><a href="#languages">Sprachen</a><a href="#faq">FAQ</a></nav>
+<a class="brand" href="#" aria-label="Luna Reader"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen">☰</button>
+<nav id="navigation" aria-label="Hauptmenü"><a href="#read">Lesen</a><a href="#practice">Üben</a><a href="#music">Musik &amp; News</a><a href="#languages">Sprachen</a><a href="#stories">Ausprobieren</a><a href="#faq">FAQ</a><div class="nav-langs" role="group" aria-label="Sprache der Website"><span class="nav-langs-title" aria-hidden="true">◎ Sprache der Website</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
 <div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Sprache der Website</span><select id="site-language" aria-label="Sprache der Website"><option value="en" data-url=".././">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/" selected>Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/">日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">App laden</a></div>
-<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen">☰</button>
 </div></header>
 <main>
 
@@ -373,7 +352,7 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
   </div>
 </section>
 
-<section class="statement" id="read">
+<section class="statement" id="read"><span id="features" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="h2 rv">Eine ganze Bibliothek.<br><span class="grad">Auf deinem Niveau.</span></h2>
     <p class="lead rv d1">Die Geschichten sind von Anfänger bis Fortgeschritten geordnet. Fang mit kurzen, einfachen Texten an und steig auf, sobald dir das Lesen leichtfällt.</p>
@@ -401,7 +380,7 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 <section class="sec light">
   <div class="wrap split rev">
     <div class="split-copy">
-      <span class="eyebrow rv" style="color:#b7791f">Lesen und hören</span>
+      <span class="eyebrow rv" style="color:#8a5a12">Lesen und hören</span>
       <h2 class="h2 rv d1">Hör die Geschichte,<br>während du liest.</h2>
       <p class="lead rv d2">Zu jeder Geschichte gibt es Audio. Der gerade gelesene Satz wird hervorgehoben, so bleiben Augen und Ohren zusammen. Eine schwierige Stelle? <strong>Schalte die Übersetzung ein</strong>, und unter jedem Absatz steht seine Bedeutung.</p>
       <ul class="points">
@@ -524,7 +503,7 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
   </div>
 </section>
 
-<section class="sec light" id="faq">
+<section class="sec light" id="faq"><span id="about" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="h2 center rv">Fragen? Antworten.</h2>
     <div class="faq">
@@ -545,12 +524,12 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
   </div>
 </section>
 
-<section class="guides"><div class="wrap">
+<section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
 <h2>Entdecke Wege zu lernen</h2><p>Praktische Ideen zum Lesen, Hören und Entdecken von Wörtern im Zusammenhang.</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>Lerne eine Sprache mit den Songs, die du liebst</h3><p>Hör Musik und übersetze Songtexte mit Luna Reader. Entdecke eine einfache Hörroutine, die Wörter, Bedeutung und Aussprache verbindet.</p></a><a href="learn/learn-english-with-news/"><h3>Mach englische Nachrichten zu einem Teil deiner Lesepraxis</h3><p>Lies englische Nachrichten mit Luna Reader und mach tägliches Lesen zur machbaren Gewohnheit. So wählst du ein Thema und verstehst Wörter im Zusammenhang.</p></a><a href="learn/learn-russian-with-stories/"><h3>Lies russische Geschichten, Satz für Satz</h3><p>Entdecke in Luna Reader russische Geschichten mit Audio und Wörtern zum Antippen. Mit kurzer Original-Leseprobe und praktischer Lernroutine.</p></a><a href="learn/learn-turkish-with-stories/"><h3>Lies türkische Geschichten und sieh, wie die Wörter aufgebaut sind</h3><p>Lies türkische Geschichten mit Audio in Luna Reader, tippe auf ein Wort, um seine Bedeutung zu sehen, und übe mit Übungen aus dem Gelesenen.</p></a><a href="learn/learn-english-with-stories/"><h3>Lies englische Geschichten und hör, wie die Wörter klingen</h3><p>Lies englische Geschichten mit Audio in Luna Reader, tippe auf ein Wort, um seine Bedeutung zu sehen, und übe mit Übungen aus dem Gelesenen.</p></a><a href="learn/learn-german-with-stories/"><h3>Lies deutsche Geschichten und nimm die langen Wörter auseinander</h3><p>Lies deutsche Geschichten mit Audio in Luna Reader, tippe auf ein Wort, um seine Bedeutung zu sehen, und übe mit Übungen aus dem Gelesenen.</p></a><a href="learn/learn-spanish-with-stories/"><h3>Lies spanische Geschichten und beobachte, wie sich die Verben verändern</h3><p>Lies spanische Geschichten mit Audio in Luna Reader, tippe auf ein Wort, um seine Bedeutung zu sehen, und übe mit Übungen aus dem Gelesenen.</p></a></div>
 </div></section>
 <p class="tracking-notice">Diese Seite verwendet Cookies für Analysen und Anzeigenmessung. <a href="../privacy.html">Datenschutzerklärung</a></p>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="Luna Reader">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html" data-i="privacy">Datenschutzerklärung</a><nav class="locale-links" aria-label="Sprache der Website"><a data-locale-link href=".././" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html" data-i="privacy">Datenschutzerklärung</a><nav class="locale-links" aria-label="Sprache der Website"><a data-locale-link href=".././" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
