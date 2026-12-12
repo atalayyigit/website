@@ -48,13 +48,71 @@ function postJson(host, path, payload) {
     });
 }
 
+// ---- Request hygiene (Phase 2) -------------------------------------------------------
+// The page calls this endpoint same-origin. Browsers attach an Origin header to POSTs, so a
+// foreign site's page can be refused here; a non-browser client can still forge it, so this
+// is one layer, not authentication.
+const ALLOWED_ORIGIN_RE = /^https:\/\/(?:www\.)?lunasoft\.com\.tr$|^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.azurestaticapps\.net$/;
+const ALLOWED_PAGE_HOST_RE = /^(?:www\.)?lunasoft\.com\.tr$|^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.azurestaticapps\.net$/;
+const MAX_BODY_BYTES = 8 * 1024;
+// Query keys that may reach Meta in event_source_url. Everything else (and the #fragment) is
+// dropped before forwarding. fbc is derived from the raw URL first, so attribution is unchanged.
+const URL_KEEP_RE = /^(?:utm_[a-z_]+|fbclid|brid|gclid|ttclid|lang)$/;
+// custom_data keys the pages actually send (content_name/location/lang/wrong_store).
+const CUSTOM_KEYS = ['content_name', 'location', 'lang', 'wrong_store'];
+// Per-instance soft limit. Generous on purpose: many mobile users share one carrier IP (CGNAT).
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX = 120;
+const rateHits = new Map();
+
+function rateLimited(key) {
+    if (!key) return false;
+    const now = Date.now();
+    let e = rateHits.get(key);
+    if (!e || now - e.start > RATE_WINDOW_MS) { e = { start: now, n: 0 }; rateHits.set(key, e); }
+    e.n++;
+    if (rateHits.size > 5000) {               // keep memory bounded
+        for (const [k, v] of rateHits) { if (now - v.start > RATE_WINDOW_MS) rateHits.delete(k); }
+    }
+    return e.n > RATE_MAX;
+}
+
+function cleanSourceUrl(raw) {
+    try {
+        const u = new URL(String(raw || ''));
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+        if (!ALLOWED_PAGE_HOST_RE.test(u.hostname)) return '';
+        const keep = new URLSearchParams();
+        for (const [k, v] of u.searchParams) { if (URL_KEEP_RE.test(k) && v.length <= 500) keep.append(k, v); }
+        const q = keep.toString();
+        return u.origin + u.pathname + (q ? '?' + q : '');
+    } catch (e) { return ''; }
+}
+
+function cleanCustomData(cd) {
+    if (!cd || typeof cd !== 'object' || Array.isArray(cd)) return null;
+    const out = {};
+    for (const k of CUSTOM_KEYS) {
+        const v = cd[k];
+        if (typeof v === 'boolean') out[k] = v;
+        else if (typeof v === 'string' && v.length > 0) out[k] = v.slice(0, 64);
+    }
+    return Object.keys(out).length ? out : null;
+}
+
+function shortString(v, max) {
+    return (typeof v === 'string' && v.length > 0 && v.length <= max) ? v : '';
+}
+
 module.exports = async function (context, req) {
-    const corsHeaders = {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        'Content-Type': 'application/json'
-    };
+    const origin = String((req.headers && req.headers.origin) || '');
+    const originAllowed = !origin || ALLOWED_ORIGIN_RE.test(origin);
+    const corsHeaders = { 'Content-Type': 'application/json', 'Vary': 'Origin' };
+    if (origin && originAllowed) {
+        corsHeaders['Access-Control-Allow-Origin'] = origin;
+        corsHeaders['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+        corsHeaders['Access-Control-Allow-Headers'] = 'Content-Type';
+    }
 
     function reply(status, body) {
         context.res = {
@@ -66,7 +124,18 @@ module.exports = async function (context, req) {
 
     try {
         if (req.method === 'OPTIONS') {
-            reply(204, '');
+            reply(originAllowed ? 204 : 403, '');
+            return;
+        }
+        if (!originAllowed) {
+            context.log.warn('[CAPI] Rejected origin');
+            reply(403, { error: 'Forbidden' });
+            return;
+        }
+        const rawLen = typeof req.rawBody === 'string' ? Buffer.byteLength(req.rawBody)
+            : (typeof req.body === 'string' ? Buffer.byteLength(req.body) : Buffer.byteLength(safeJson(req.body || {})));
+        if (rawLen > MAX_BODY_BYTES) {
+            reply(413, { error: 'Payload too large' });
             return;
         }
 
@@ -131,6 +200,12 @@ module.exports = async function (context, req) {
             });
         } catch (e) { /* teşhis asla isteği bozmasın */ }
 
+        if (rateLimited(clientIp)) {
+            context.log.warn('[CAPI] Rate limited');
+            reply(429, { error: 'Too many requests' });
+            return;
+        }
+
         // Browser event_time'ı tercih et — yoksa server time. Match kalitesi için kritik.
         // Meta 7 günden eski / 1 dk'dan ileri event_time'ı TÜM isteği reddeder. Bozuk cihaz
         // saati veya ms-ölçekli değer gelirse server zamanına düş (güvenli pencere: 6 gün).
@@ -153,24 +228,24 @@ module.exports = async function (context, req) {
         const eventPayload = {
             event_name: eventName,
             event_time: eventTime,
-            event_source_url: body.url || '',
+            event_source_url: cleanSourceUrl(body.url),
             action_source: 'website',
-            event_id: body.event_id || ('srv_' + Date.now()),
+            event_id: (/^[A-Za-z0-9_.:-]{1,100}$/.test(String(body.event_id || '')) ? String(body.event_id) : ('srv_' + Date.now())),
             user_data: {
-                client_user_agent: req.headers['user-agent'] || ''
+                client_user_agent: String(req.headers['user-agent'] || '').slice(0, 512)
             }
         };
 
         // Boş/eksik IP GÖNDERME — Meta boş string'i geçersiz sayar; varsa ekle.
         if (clientIp) eventPayload.user_data.client_ip_address = clientIp;
 
-        if (body.email) {
+        if (shortString(body.email, 254)) {
             const h = crypto.createHash('sha256').update(String(body.email).toLowerCase().trim()).digest('hex');
             eventPayload.user_data.em = [h];
         }
         // fbc/fbp Meta'ya HAM gider (hash'lenmez) ama formatı fb.N.timestamp.value olmalı —
         // bozuk cookie değerini Meta düşürür, göndermeyelim.
-        const fbc = body.fbc && String(body.fbc);
+        const fbc = shortString(body.fbc, 600);
         if (fbc && /^fb\.\d\.\d+\..+/.test(fbc)) eventPayload.user_data.fbc = fbc;
         // Cookie gelmediyse (engellenmiş/silinmiş) ama sayfa URL'inde fbclid varsa fbc'yi burada
         // kur — Meta, cookie olmadan fb.1.<ms>.<fbclid> biçimini kabul ediyor. Reklam tıklaması
@@ -181,21 +256,20 @@ module.exports = async function (context, req) {
             // gelecekte değil — cihaz saati kaymış olsa bile. Meta'nın Param Builder'ı da böyle yapar.
             if (m) eventPayload.user_data.fbc = 'fb.1.' + Date.now() + '.' + m[1];
         }
-        const fbp = body.fbp && String(body.fbp);
+        const fbp = shortString(body.fbp, 200);
         if (fbp && /^fb\.\d\.\d+\..+/.test(fbp)) eventPayload.user_data.fbp = fbp;
 
         // external_id — Meta'nın güçlü dedup anahtarı (Harici Kod). SHA-256'lı.
         // toLowerCase: browser Advanced Matching küçük harfe çevirip hash'liyor; aynı normalize.
-        if (body.external_id) {
+        if (shortString(body.external_id, 100)) {
             const eidHash = crypto.createHash('sha256')
                 .update(String(body.external_id).toLowerCase().trim())
                 .digest('hex');
             eventPayload.user_data.external_id = [eidHash];
         }
 
-        if (body.custom_data && typeof body.custom_data === 'object' && Object.keys(body.custom_data).length > 0) {
-            eventPayload.custom_data = body.custom_data;
-        }
+        const customData = cleanCustomData(body.custom_data);
+        if (customData) eventPayload.custom_data = customData;
 
         // access_token URL yerine POST body'sinde — URL'ler Azure/proxy loglarına düşer.
         // body.test_event_code is deliberately ignored. Meta does NOT drop test-coded events —

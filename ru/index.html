@@ -568,7 +568,7 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
       // Drop a host-only copy first so reads can't return a stale duplicate.
       if (FB_CK.domain) document.cookie = name + '=;max-age=0;path=/';
       document.cookie = name + '=fb.' + FB_CK.idx + '.' + payload + ';expires=' + d.toUTCString() +
-        ';path=/;SameSite=Lax' + (FB_CK.domain ? ';domain=.' + FB_CK.domain : '');
+        ';path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '') + (FB_CK.domain ? ';domain=.' + FB_CK.domain : '');
     } catch(e) {}
   }
   // One-time migration for returning visitors: re-home cookies written the old way (host-only
