@@ -1,0 +1,37 @@
+// Content helpers shared by build.mjs: the page fingerprint behind sitemap lastmod / Article
+// dateModified, and the plain-text rendering used for llms-full.txt.
+import crypto from 'crypto';
+
+const pick = (html, re) => { const m = html.match(re); return m ? m[1] : ''; };
+const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+// What a reader or crawler sees as the page's content: title, description, the text of <main>
+// and of the related-guides section, and the internal links in them. Tracking, styles, JSON-LD,
+// asset hashes and store campaign parameters are left out, so only a real content or link change
+// moves the date (Google: lastmod must reflect significant content changes, not every deploy).
+export function fingerprint(html) {
+  const body = (pick(html, /<main[^>]*>([\s\S]*?)<\/main>/) + pick(html, /<section class="guides">([\s\S]*?)<\/section>/))
+    .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, '');
+  const links = [...body.matchAll(/href="([^"#?]*)/g)].map(m => m[1]).filter(h => h && !/^[a-z]+:/i.test(h));
+  const text = decode(body.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const head = [pick(html, /<title>([\s\S]*?)<\/title>/), pick(html, /<meta name="description" content="([^"]*)"/)].map(decode);
+  return crypto.createHash('sha256').update(JSON.stringify([head, text, links])).digest('hex').slice(0, 16);
+}
+
+// Readable plain text of a page's <main> (headings as markdown), for llms-full.txt.
+export function mainText(html) {
+  let m = pick(html, /<main[^>]*>([\s\S]*?)<\/main>/)
+    .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<(a|div)[^>]*class="[^"]*\bbadge\b[^"]*"[\s\S]*?<\/\1>/g, '') // store badges
+    .replace(/<[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/(span|div)>/g, '');
+  const out = [];
+  const re = /<(h[1-4]|p|li|summary|figcaption|blockquote|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g;
+  let x;
+  while ((x = re.exec(m))) {
+    const t = decode(x[2].replace(/<\/(strong|b|span|em)>(?=\S)/g, '</$1> ').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (!t) continue;
+    const tag = x[1];
+    out.push(tag[0] === 'h' ? '#'.repeat(Number(tag[1]) + 1) + ' ' + t : tag === 'li' ? '- ' + t : tag === 'summary' ? '**' + t + '**' : t);
+  }
+  return out.filter((l, i) => l !== out[i - 1]).join('\n');
+}

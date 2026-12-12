@@ -32,7 +32,7 @@ const good = {
   event_name: 'Lead', event_id: 'as_lead_1_abc', event_time: Math.floor(Date.now() / 1000),
   url: 'https://lunasoft.com.tr/tr/?utm_source=fb&fbclid=AbC_1&email=x@y.com#top',
   fbp: 'fb.2.1.2', external_id: 'eid_1',
-  custom_data: { content_name: 'AppStore', location: 'hero', lang: 'tr', wrong_store: true, extra: 'x' }
+  custom_data: { content_name: 'AppStore', location: 'hero', lang: 'tr', wrong_store: true, cta: 'download', target_lang: 'de', extra: 'x' }
 };
 const failures = [];
 const expect = (name, ok) => { if (!ok) failures.push(name); };
@@ -41,7 +41,7 @@ let r = await call(ORIGIN, good);
 expect('same-origin accepted', r.status === 200 && !!r.event);
 expect('CORS echoes own origin only', r.headers['Access-Control-Allow-Origin'] === 'https://lunasoft.com.tr');
 expect('source URL trimmed', r.event.event_source_url === 'https://lunasoft.com.tr/tr/?utm_source=fb&fbclid=AbC_1');
-expect('custom_data allow-listed', JSON.stringify(r.event.custom_data) === '{"content_name":"AppStore","location":"hero","lang":"tr","wrong_store":true}');
+expect('custom_data allow-listed', JSON.stringify(r.event.custom_data) === '{"content_name":"AppStore","location":"hero","lang":"tr","wrong_store":true,"cta":"download","target_lang":"de"}');
 expect('fbc derived from fbclid', /^fb\.1\.\d+\.AbC_1$/.test(r.event.user_data.fbc || ''));
 expect('port stripped from IP', r.event.user_data.client_ip_address === '1.2.3.4');
 expect('no origin header accepted', (await call({}, good)).status === 200);

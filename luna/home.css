@@ -23,7 +23,11 @@ button,select{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .brand img{border-radius:8px}
 .gnav nav{display:flex;gap:26px;margin-left:auto}
-.gnav nav a{font-size:13px;color:#d2d2d7;transition:color .2s}
+.gnav nav a{font-size:13px;color:#d2d2d7;transition:color .2s;white-space:nowrap}
+/* 1001–1279 px: the longest labels (EL, RU, FR) must stay on one line next to the actions. */
+@media (min-width:1001px) and (max-width:1279px){.gnav .wrap{gap:20px}.gnav nav{gap:18px}}
+/* Greek has the longest labels: keep the brand clear of the first link (Astra, tested 1001–1080 px). */
+@media (min-width:1001px) and (max-width:1080px){html[lang="el"] .gnav nav{gap:10px}html[lang="el"] .gnav .wrap{gap:14px}html[lang="el"] .gnav .brand{flex-shrink:0}}
 .gnav nav a:hover{color:#fff}
 .gnav .actions{display:flex;align-items:center;gap:14px}
 .lang{display:flex;align-items:center;gap:6px;font-size:13px;color:#d2d2d7}
@@ -302,3 +306,46 @@ footer a:hover{color:var(--text)}
   .lang-card{min-width:0;padding:24px 18px 22px}
   .lang-card h3{overflow-wrap:break-word;hyphens:auto}
 }
+/* Consent panel (SEC-01): non-modal; bottom sheet on phones, corner card on wider screens. */
+.cmp{display:none;position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:min(72vh,560px);overflow:auto;overscroll-behavior:contain;background:#1c1c1e;color:var(--text);border-top:1px solid #ffffff1f;box-shadow:0 -12px 40px #0009;padding:16px 18px calc(14px + env(safe-area-inset-bottom));font-size:14px;line-height:1.45}
+.cmp-open .cmp{display:block}
+.cmp h2{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.cmp p{margin:0;color:#d2d2d7}
+.cmp p a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.cmp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.cmp-btn{flex:1 1 130px;min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:#f5f5f7;color:#1d1d1f;font:inherit;font-weight:600;cursor:pointer}
+.cmp-btn:hover{background:#fff}
+.cmp-link{flex:1 0 100%;min-height:40px;background:none;border:0;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.cmp-prefs{margin-top:10px;border-top:1px solid #ffffff1a}
+.cmp-row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff1a;cursor:pointer}
+.cmp-row strong{display:block;font-weight:600}
+.cmp-row small{display:block;font-size:12.5px;color:#aeaeb2;margin-top:2px}
+.cmp-row input{flex:none;width:22px;height:22px;accent-color:#0071e3;cursor:pointer}
+.cmp-on{flex:none;font-size:12px;color:#aeaeb2}
+.cmp-reopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.cmp-reopen:hover{color:var(--text)}
+.cmp-short{display:none}
+/* Phones: first layer is one short sentence and one row of buttons; the full text with the
+   providers' names opens with "Choose" (layered notice), so the panel stays low on the screen. */
+@media (max-width:700px){
+  .cmp{padding:12px 14px calc(10px + env(safe-area-inset-bottom));font-size:13.5px}
+  .cmp:not(.is-prefs) h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .cmp:not(.is-prefs) .cmp-long{display:none}
+  .cmp:not(.is-prefs) .cmp-short{display:inline}
+  .cmp-actions{margin-top:10px;gap:6px;flex-wrap:nowrap}
+  .cmp-btn{flex:1 1 0;min-width:0;min-height:42px;padding:8px 10px}
+  .cmp-link{flex:0 0 auto;width:auto;min-height:42px;padding:6px 8px}
+  .cmp.is-prefs .cmp-actions{flex-wrap:wrap}
+  .cmp.is-prefs .cmp-btn{flex:1 1 40%}
+}
+/* Phones: a bottom sheet would sit on the hero/guide store buttons, so the compact panel joins
+   the page flow at the very top instead (above the sticky header) and never covers anything.
+   It is in place from first paint (class set in <head>), so no layout shift. */
+@media (max-width:700px){
+  .cmp{position:relative;left:auto;right:auto;bottom:auto;max-height:none;overflow:visible;box-shadow:none;border-top:0;border-bottom:1px solid #ffffff1f;padding:10px 14px 10px}
+}
+@media (min-width:701px){
+  .cmp{left:auto;right:auto;inset-inline-start:20px;bottom:20px;width:400px;border:1px solid #ffffff1f;border-radius:18px;padding:18px 20px}
+}
+@media (max-width:350px){.cmp{font-size:13px}.cmp-btn{padding:8px 6px}}
+[dir="rtl"] .practice-card p[dir="ltr"]{text-align:right}[dir="rtl"] .practice-words[dir="ltr"]{justify-content:flex-end}

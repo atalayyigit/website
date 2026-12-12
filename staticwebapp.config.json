@@ -7,18 +7,27 @@
     },
     {
       "route": "/luna/",
-      "redirect": "/",
-      "statusCode": 301
+      "rewrite": "/luna/legacy-redirect.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/luna/index.html",
-      "redirect": "/",
-      "statusCode": 301
+      "rewrite": "/luna/legacy-redirect.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/luna/russian_stories.html",
-      "redirect": "/",
-      "statusCode": 301
+      "rewrite": "/luna/legacy-redirect.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": "no-cache"
+      }
     },
     {
       "route": "/.github/*",
@@ -42,8 +51,11 @@
     }
   ],
   "globalHeaders": {
-    "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://*.clarity.ms; connect-src 'self' https://*.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.google.com https://*.doubleclick.net; img-src 'self' data: https://*.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.google.com https://*.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; frame-src https://*.facebook.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+    "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.clarity.ms; img-src 'self' data: https://www.facebook.com https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
     "X-Frame-Options": "SAMEORIGIN",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin"
   }
 }

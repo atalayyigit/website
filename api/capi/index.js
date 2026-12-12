@@ -58,8 +58,8 @@ const MAX_BODY_BYTES = 8 * 1024;
 // Query keys that may reach Meta in event_source_url. Everything else (and the #fragment) is
 // dropped before forwarding. fbc is derived from the raw URL first, so attribution is unchanged.
 const URL_KEEP_RE = /^(?:utm_[a-z_]+|fbclid|brid|gclid|ttclid|lang)$/;
-// custom_data keys the pages actually send (content_name/location/lang/wrong_store).
-const CUSTOM_KEYS = ['content_name', 'location', 'lang', 'wrong_store'];
+// custom_data keys the pages actually send (content_name/location/lang/wrong_store/cta/target_lang).
+const CUSTOM_KEYS = ['content_name', 'location', 'lang', 'wrong_store', 'cta', 'target_lang'];
 // Per-instance soft limit. Generous on purpose: many mobile users share one carrier IP (CGNAT).
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX = 120;

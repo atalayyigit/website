@@ -8,9 +8,6 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="{{@base}}luna/assets/Luna_logo_180.png">
 <link rel="apple-touch-icon" href="{{@base}}luna/assets/Luna_logo_180.png">
-{{@head_tracking}}
-<link rel="stylesheet" href="{{@base}}luna/home.css">
-<link rel="preload" as="image" href="{{img_library}}" fetchpriority="high">
 <meta name="description" content="{{meta_description}}">
 <link rel="canonical" href="{{@canonical}}">
 <meta property="og:title" content="{{meta_title}}">
@@ -19,24 +16,27 @@
 <meta property="og:url" content="{{@canonical}}">
 <meta property="og:site_name" content="Luna Reader">
 <meta property="og:locale" content="{{@og_locale}}">
-<meta property="og:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:image" content="https://lunasoft.com.tr/luna/assets/og/luna-reader-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Luna Reader">
 {{@og_alternates}}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{meta_title}}">
 <meta name="twitter:description" content="{{meta_description}}">
-<meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
+<meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/og/luna-reader-share.jpg">
 <meta name="twitter:image:alt" content="Luna Reader">
 <script type="application/ld+json">{{jsonld}}</script>
 {{@hreflang}}
+{{@head_tracking}}
+<link rel="stylesheet" href="{{@base}}luna/home.css">
+<link rel="preload" as="image" href="{{img_library}}" fetchpriority="high">
 </head>
 <body class="no-js">
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
 <script>document.body.classList.remove('no-js')</script>
 <p id="sr-status" class="sr-only" aria-live="polite"></p>
+{{@consent_panel}}
 <header class="gnav"><div class="wrap">
 <a class="brand" href="#" aria-label="{{luna_reader_home}}"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="{{open_menu}}" data-label-open="{{open_menu}}" data-label-close="{{close_menu}}">☰</button>
@@ -54,9 +54,9 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
   <div class="hero-stage" aria-hidden="true">
-    <div class="phone p-left"><img src="{{img_reader}}" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-left"><img src="{{img_reader}}" fetchpriority="low" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
     <div class="phone p-center glow"><img src="{{img_library}}" sizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" width="780" height="1696" alt="" fetchpriority="high" decoding="async"></div>
-    <div class="phone p-right"><img src="{{img_practice}}" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-right"><img src="{{img_practice}}" fetchpriority="low" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
     <div class="hero-fade"></div>
   </div>
 </section>
@@ -66,6 +66,21 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     <p class="lead rv d1">{{stories_are_grouped_from_beginner}}</p>
     <div class="levels rv d2" aria-label="{{story_levels}}"><span>A1–A2</span><span>B1–B2</span><span>C1–C2</span></div>
     <div class="levels-caption rv d2" aria-hidden="true"><span>{{beginner}}</span><span>{{intermediate}}</span><span>{{advanced}}</span></div>
+  </div>
+</section>
+<section class="sec light" id="languages">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2 rv">{{five_languages}}<br>{{over_30_to_translate_into}}</h2>
+      <p class="lead rv d1">{{read_in_russian_english_turkish}}</p>
+    </div>
+    <div class="lang-grid">
+      <a class="lang-card rv" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>{{learn_english}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>{{learn_german}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>{{learn_spanish}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d1" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>{{learn_turkish}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d2" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>{{learn_russian}}</h3><span class="go">{{explore}}</span></a>
+    </div>
   </div>
 </section>
 <section class="sec">
@@ -159,21 +174,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
 </section>
-<section class="sec light" id="languages">
-  <div class="wrap">
-    <div class="center">
-      <h2 class="h2 rv">{{five_languages}}<br>{{over_30_to_translate_into}}</h2>
-      <p class="lead rv d1">{{read_in_russian_english_turkish}}</p>
-    </div>
-    <div class="lang-grid">
-      <a class="lang-card rv" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>{{learn_russian}}</h3><span class="go">{{explore}}</span></a>
-      <a class="lang-card rv d1" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>{{learn_english}}</h3><span class="go">{{explore}}</span></a>
-      <a class="lang-card rv d2" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>{{learn_turkish}}</h3><span class="go">{{explore}}</span></a>
-      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>{{learn_german}}</h3><span class="go">{{explore}}</span></a>
-      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>{{learn_spanish}}</h3><span class="go">{{explore}}</span></a>
-    </div>
-  </div>
-</section>
 <section class="sec" id="stories">
   <div class="wrap">
     <div class="center">
@@ -189,15 +189,15 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 <div class="practice-grid" id="exercises">
     <article class="practice-card rv">
       <h3>{{fill_in_the_blank}}</h3>
-      <p lang="ru">Анна ___ книгу.</p>
-      <p>{{anna_is_reading_a_book}}</p>
-      <details><summary>{{show_answer}}</summary><p lang="ru">Анна <strong>читает</strong> книгу.</p></details>
+      <p id="drill-blank" lang="{{@drill_lang}}" dir="ltr">{{@drill_blank}}</p>
+      <p id="drill-hint" data-x="{{anna_is_reading_a_book}}">{{@drill_hint}}</p>
+      <details><summary>{{show_answer}}</summary><p id="drill-fill" lang="{{@drill_lang}}" dir="ltr">{{@drill_fill}}</p></details>
     </article>
     <article class="practice-card rv d1">
       <h3>{{build_a_sentence}}</h3>
-      <p>{{put_these_words_in_order}}</p>
-      <p class="practice-words" lang="ru"><span>дома</span><span>читаю</span><span>Я</span></p>
-      <details><summary>{{show_answer}}</summary><p lang="ru"><strong>Я читаю дома.</strong></p></details>
+      <p id="drill-say" data-x="{{put_these_words_in_order}}">{{@drill_say}}</p>
+      <p class="practice-words" id="drill-words" lang="{{@drill_lang}}" dir="ltr">{{@drill_words}}</p>
+      <details><summary>{{show_answer}}</summary><p lang="{{@drill_lang}}" dir="ltr"><strong id="drill-sentence">{{@drill_sentence}}</strong></p></details>
     </article>
   </div>
   </div>
@@ -224,9 +224,8 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 <section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
 <h2>{{explore_ways_to_learn}}</h2><p>{{practical_ideas_for_reading_listening}}</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>{{learn_a_language_with_the}}</h3><p>{{listen_to_music_and_translate}}</p></a><a href="learn/learn-english-with-news/"><h3>{{make_english_news_part_of}}</h3><p>{{read_english_news_with_luna}}</p></a><a href="learn/learn-russian-with-stories/"><h3>{{read_russian_stories_one_sentence}}</h3><p>{{explore_russian_stories_with_audio}}</p></a><a href="learn/learn-turkish-with-stories/"><h3>{{read_turkish_stories_and_see}}</h3><p>{{read_turkish_stories_with_audio}}</p></a><a href="learn/learn-english-with-stories/"><h3>{{read_english_stories_and_hear}}</h3><p>{{read_english_stories_with_audio}}</p></a><a href="learn/learn-german-with-stories/"><h3>{{read_german_stories_and_take}}</h3><p>{{read_german_stories_with_audio}}</p></a><a href="learn/learn-spanish-with-stories/"><h3>{{read_spanish_stories_and_watch}}</h3><p>{{read_spanish_stories_with_audio}}</p></a></div>
 </div></section>
-<p class="tracking-notice">{{this_page_uses_cookies_for}}<a href="{{@base}}privacy.html">{{privacy_policy}}</a></p>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="{{@base}}privacy.html">{{privacy_policy_2}}</a>{{@support_link}}<nav class="locale-links" aria-label="{{website_language}}">{{@footer_langs}}</nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="#"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="{{@base}}privacy.html">{{privacy_policy_2}}</a>{{@support_link}}<button type="button" class="cmp-reopen" data-cmp-open>{{cmp_footer}}</button><nav class="locale-links" aria-label="{{website_language}}">{{@footer_langs}}</nav></div></footer>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
@@ -237,6 +236,7 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 </script>
 {{@body_tracking}}
 <script src="{{@base}}luna/seo-navigation.js"></script>
+<script src="{{@base}}luna/consent.js"></script>
 <script src="{{@base}}luna/redesign-ui.js"></script>
 </body>
 </html>

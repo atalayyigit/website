@@ -1,0 +1,16 @@
+<section id="cmp" class="cmp" role="dialog" aria-modal="false" aria-labelledby="cmp-title" aria-describedby="cmp-body">
+<h2 id="cmp-title">{{cmp_title}}</h2>
+<p id="cmp-body"><span class="cmp-long">{{cmp_body}}</span><span class="cmp-short">{{cmp_short}}</span> <a href="{{@base}}privacy.html">{{privacy_policy}}</a></p>
+<div class="cmp-prefs" id="cmp-prefs" hidden>
+<div class="cmp-row"><span><strong>{{cmp_necessary}}</strong><small>{{cmp_necessary_desc}}</small></span><span class="cmp-on">{{cmp_always_on}}</span></div>
+<label class="cmp-row"><span><strong>{{cmp_analytics}}</strong><small>{{cmp_analytics_desc}}</small></span><input type="checkbox" role="switch" data-cmp="a"></label>
+<label class="cmp-row"><span><strong>{{cmp_recording}}</strong><small>{{cmp_recording_desc}}</small></span><input type="checkbox" role="switch" data-cmp="r"></label>
+<label class="cmp-row"><span><strong>{{cmp_marketing}}</strong><small>{{cmp_marketing_desc}}</small></span><input type="checkbox" role="switch" data-cmp="m"></label>
+</div>
+<div class="cmp-actions">
+<button type="button" class="cmp-btn" data-cmp-act="reject">{{cmp_reject}}</button>
+<button type="button" class="cmp-btn" data-cmp-act="accept">{{cmp_accept}}</button>
+<button type="button" class="cmp-btn cmp-save" data-cmp-act="save" hidden>{{cmp_save}}</button>
+<button type="button" class="cmp-link" data-cmp-act="choose" aria-expanded="false" aria-controls="cmp-prefs">{{cmp_settings}}</button>
+</div>
+</section>

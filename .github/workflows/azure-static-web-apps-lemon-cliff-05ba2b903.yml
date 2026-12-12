@@ -8,39 +8,65 @@ on:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+  # Rollback: Actions → this workflow → Run workflow → ref = last known-good commit SHA.
+  # Checks run on that commit, then it is deployed to production as is (no revert commit needed).
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit SHA (or tag) to deploy, e.g. the last known-good release'
+        required: true
+
+# One production deploy at a time; a newer push waits instead of racing an older one.
+concurrency:
+  group: swa-${{ github.event_name == 'pull_request' && github.event.number || 'production' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   site_checks:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
     runs-on: ubuntu-latest
     name: Site checks
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ inputs.ref || '' }}
           persist-credentials: false
+      - name: Node version
+        run: node --version
       - name: Pages match site-src (homepages + guides are generated)
         run: node site-src/build.mjs --check
       - name: Page checks (head, hreflang, fragments, redirects)
         run: node .github/site-checks/check-pages.mjs
       - name: CAPI checks (Meta stubbed, nothing is sent)
         run: node .github/site-checks/capi.test.mjs
+      - name: No secrets or private files in the deploy root
+        run: |
+          bad=$(git ls-files | grep -Ei '(^|/)\.env|credentials|\.pem$|\.p12$|\.key$|AJAN-NOTLARI|WEBSITE_(AUDIT|ROADMAP)' || true)
+          if [ -n "$bad" ]; then echo "Refusing to deploy:"; echo "$bad"; exit 1; fi
 
   build_and_deploy_job:
     needs: site_checks
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
     runs-on: ubuntu-latest
     name: Build and Deploy Job
+    timeout-minutes: 15
+    # Production deploys (push to main, manual rollback) go through the "production" environment.
+    # Add required reviewers / branch rule to it in Settings → Environments to gate releases.
+    environment: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
     permissions:
        id-token: write
        contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ inputs.ref || '' }}
+          persist-credentials: false
           submodules: true
           lfs: false
       - name: Install OIDC Client from Core Package

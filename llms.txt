@@ -1,15 +1,19 @@
 # Luna Reader
 
-> Luna Reader is a language-learning app for iOS and Android built around reading. Learners read and listen to stories in Russian, English, Turkish, German or Spanish, tap any word to see its meaning, and practise with exercises made from the stories they have read. Developed by Lunasoft (LUNASOFT DİJİTAL HİZMETLER).
+> Luna Reader is a language-learning app for iOS and Android built around reading. Learners read and listen to stories in English, German, Spanish, Turkish or Russian, tap any word to see its meaning, and practise with exercises made from the stories they have read. Developed by Lunasoft (LUNASOFT DİJİTAL HİZMETLER).
 
 ## Key facts
 
-- Learning languages: Russian, English, Turkish, German, Spanish
+- Learning languages: English, German, Spanish, Turkish, Russian
 - App interface and word translations: more than 30 languages
-- Levels: stories are grouped by level, starting at A1
+- Levels: A1 to C2, in three bands (A1–A2, B1–B2, C1–C2)
 - Platforms: iOS (iPhone and iPad) and Android
-- Price: free to download, with free stories at every level; Luna Premium is an optional monthly or yearly subscription
-- Features: stories with audio, tap-to-translate words, saved words and phrases, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering, word practice), song lyrics with translation, news in all five learning languages, Russian grammar exercises by topic
+- Price: free to download, with free stories at every level. Luna Premium is an optional monthly or yearly subscription. On iPhone and iPad it is bought separately for each learning language and unlocks all stories, all grammar topics and more LunAI texts in that language; on Android it is a single subscription
+- Features: stories with audio (the sentence being read is highlighted, speed control), tap a word to see its meaning in context, paragraph translation, saved words and phrases (My Words) with spaced-repetition flashcards, quiz, matching and listening rounds, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering), song lyrics with translation, news in all five learning languages, LunAI texts generated for a chosen level and topic
+- For Russian learners only: grammar exercises by topic and level, and an Authors section with classic Russian writers such as Pushkin and Chekhov
+- iOS: saved words and progress sync across devices with iCloud, without creating an account
+- Developer name on the stores: LUNASOFT DIJITAL HIZMETLER TICARET LIMITED SIRKETI (App Store), Lunasoft Digital (Google Play)
+- Source of these facts: the App Store and Google Play listings, checked on 13 December 2026 (App Store version 8.1.2)
 
 ## Official links
 

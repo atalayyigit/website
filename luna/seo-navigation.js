@@ -1,7 +1,10 @@
 'use strict';
 (function(){
  const select=document.getElementById('site-language');
- function withCampaign(href){const u=new URL(href,location.href);const q=new URLSearchParams(location.search);for(const [k,v] of q){if(k.startsWith('utm_')||['fbclid','brid','noredirect'].includes(k))u.searchParams.set(k,v);}return u.href;}
+ // Language links keep the campaign of this tab (window.lunaCampaign: only the five utm_* keys,
+ // and only with ad-measurement consent) plus noredirect; raw click ids and other query values
+ // are not passed on. Links are rewritten again when the consent choice changes.
+ function withCampaign(href){const u=new URL(href,location.href);if(new URLSearchParams(location.search).has('noredirect'))u.searchParams.set('noredirect','1');const c=window.lunaCampaign||{};for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_id']){if(c[k])u.searchParams.set(k,c[k]);}return u.href;}
  function remember(language) {
   try { localStorage.setItem('luna_site_language', language); } catch (_) {}
  }
@@ -12,9 +15,11 @@
   location.assign(withCampaign(option.dataset.url));
  });
  document.querySelectorAll('[data-locale-link]').forEach(link => {
-  link.href = withCampaign(link.getAttribute('href'));
+  if (!link.dataset.href) link.dataset.href = link.getAttribute('href');
+  link.href = withCampaign(link.dataset.href);
   link.addEventListener('click', () => remember(link.hreflang));
  });
+ document.addEventListener('luna:consent',()=>{if(window.lunaCampaign&&window.lunaCampaign.sync)window.lunaCampaign.sync();document.querySelectorAll('[data-locale-link]').forEach(l=>{l.href=withCampaign(l.dataset.href||l.getAttribute('href'));});});
  const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation');
  if(menu&&nav){
   const labels=menu.dataset.labelClose?{open:menu.dataset.labelOpen,close:menu.dataset.labelClose}:null;

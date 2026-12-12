@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{@lang}}" data-site-language="{{@site_lang}}"{{@dir_attr}}>
+<html lang="{{@lang}}" data-site-language="{{@site_lang}}" data-target-lang="{{@target_lang}}"{{@dir_attr}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,10 +7,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="{{@base}}luna/assets/Luna_logo_180.png">
 <link rel="apple-touch-icon" href="{{@base}}luna/assets/Luna_logo_180.png">
-{{@head_tracking}}
-<link rel="stylesheet" href="{{@base}}luna/home.css">
-<link rel="stylesheet" href="{{@base}}luna/guide.css">
-{{@preload}}<meta name="description" content="{{description}}">
+<meta name="description" content="{{description}}">
 <link rel="canonical" href="{{@canonical}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
@@ -18,24 +15,27 @@
 <meta property="og:url" content="{{@canonical}}">
 <meta property="og:site_name" content="Luna Reader">
 <meta property="og:locale" content="{{@og_locale}}">
-<meta property="og:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:image" content="https://lunasoft.com.tr/luna/assets/og/luna-reader-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Luna Reader">
 {{@og_alternates}}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{title}}">
 <meta name="twitter:description" content="{{description}}">
-<meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
+<meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/og/luna-reader-share.jpg">
 <meta name="twitter:image:alt" content="Luna Reader">
 <script type="application/ld+json">{{jsonld}}</script>
 {{@hreflang}}
-</head>
+{{@head_tracking}}
+<link rel="stylesheet" href="{{@base}}luna/home.css">
+<link rel="stylesheet" href="{{@base}}luna/guide.css">
+{{@preload}}</head>
 <body class="no-js">
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
 <script>document.body.classList.remove('no-js')</script>
 <p id="sr-status" class="sr-only" aria-live="polite"></p>
+{{@consent_panel}}
 <header class="gnav"><div class="wrap">
 <a class="brand" href="{{@home}}" aria-label="{{luna_reader_home}}"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="{{open_menu}}" data-label-open="{{open_menu}}" data-label-close="{{close_menu}}">☰</button>
@@ -46,8 +46,9 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 {{main}}</main>
 <section class="guides"><div class="wrap">
 {{related}}</div></section>
-<footer><div class="wrap"><a class="brand" href="{{@home}}"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="{{@base}}privacy.html">{{privacy_policy_2}}</a>{{@support_link}}<nav class="locale-links" aria-label="{{website_language}}">{{@footer_langs}}</nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="{{@home}}"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="{{@base}}privacy.html">{{privacy_policy_2}}</a>{{@support_link}}<button type="button" class="cmp-reopen" data-cmp-open>{{cmp_footer}}</button><nav class="locale-links" aria-label="{{website_language}}">{{@footer_langs}}</nav></div></footer>
 {{@body_tracking}}
 <script src="{{@base}}luna/seo-navigation.js"></script>
+<script src="{{@base}}luna/consent.js"></script>
 </body>
 </html>
