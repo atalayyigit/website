@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="{{@lang}}" data-site-language="{{@site_lang}}"{{@dir_attr}}>
+<head>
+<meta charset="utf-8">
+{{@root_redirect}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta_title}}</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="{{@base}}luna/assets/Luna_logo_180.png">
+<link rel="apple-touch-icon" href="{{@base}}luna/assets/Luna_logo_180.png">
+{{@head_tracking}}
+<link rel="stylesheet" href="{{@base}}luna/home.css">
+<link rel="preload" as="image" href="{{img_library}}" fetchpriority="high">
+<meta name="description" content="{{meta_description}}">
+<link rel="canonical" href="{{@canonical}}">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{@canonical}}">
+<meta property="og:site_name" content="Luna Reader">
+<meta property="og:locale" content="{{@og_locale}}">
+<meta property="og:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Luna Reader">
+{{@og_alternates}}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{meta_title}}">
+<meta name="twitter:description" content="{{meta_description}}">
+<meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
+<meta name="twitter:image:alt" content="Luna Reader">
+<script type="application/ld+json">{{jsonld}}</script>
+{{@hreflang}}
+</head>
+<body class="no-js">
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
+<script>document.body.classList.remove('no-js')</script>
+<p id="sr-status" class="sr-only" aria-live="polite"></p>
+<header class="gnav"><div class="wrap">
+<a class="brand" href="#" aria-label="{{luna_reader_home}}"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="{{open_menu}}" data-label-open="{{open_menu}}" data-label-close="{{close_menu}}">☰</button>
+<nav id="navigation" aria-label="{{main_navigation}}"><a href="#read">{{reading}}</a><a href="#practice">{{practice}}</a><a href="#music">{{music_amp_news}}</a><a href="#languages">{{languages}}</a><a href="#stories">{{try_a_story}}</a><a href="#faq">{{faq}}</a><div class="nav-langs" role="group" aria-label="{{website_language}}"><span class="nav-langs-title" aria-hidden="true">◎ {{website_language}}</span>{{@nav_langs}}</div></nav>
+<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">{{website_language}}</span><select id="site-language" aria-label="{{website_language}}">{{@lang_options}}</select></label><a class="pill" href="#download">{{get_the_app}}</a></div>
+</div></header>
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="34" height="34" alt="">Luna Reader</span>
+    <h1 class="headline">{{read_listen}}<br><span class="grad">{{practise}}</span></h1>
+    <p class="lead">{{your_language_journey_all_in}}<strong>{{russian_english_turkish_german_and}}</strong>{{tap_any_word_to_see}}</p>
+    <div>
+<div class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','main',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">{{download_on_the}}</span><span class="opening">{{opening_the}}</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','main',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">{{get_it_on}}</span><span class="opening">{{opening}}</span></small><strong>Google Play</strong></span></a></div>
+    </div>
+  </div>
+  <div class="hero-stage" aria-hidden="true">
+    <div class="phone p-left"><img src="{{img_reader}}" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-center glow"><img src="{{img_library}}" sizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" width="780" height="1696" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="phone p-right"><img src="{{img_practice}}" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="hero-fade"></div>
+  </div>
+</section>
+<section class="statement" id="read"><span id="features" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="h2 rv">{{a_whole_library}}<br><span class="grad">{{at_your_level}}</span></h2>
+    <p class="lead rv d1">{{stories_are_grouped_from_beginner}}</p>
+    <div class="levels rv d2" aria-label="{{story_levels}}"><span>A1–A2</span><span>B1–B2</span><span>C1–C2</span></div>
+    <div class="levels-caption rv d2" aria-hidden="true"><span>{{beginner}}</span><span>{{intermediate}}</span><span>{{advanced}}</span></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="split-copy">
+      <span class="eyebrow rv">{{tap_to_translate}}</span>
+      <h2 class="h2 rv d1">{{tap_a_word}}<br>{{keep_reading}}</h2>
+      <p class="lead rv d2">{{the_meaning_appears_right_where}}</p>
+      <ul class="points">
+        <li class="rv"><span class="ic" aria-hidden="true">🔊</span><div><b>{{hear_it}}</b><span>{{play_the_word_to_hear}}</span></div></li>
+        <li class="rv d1"><span class="ic" aria-hidden="true">＋</span><div><b>{{save_it}}</b><span>{{add_words_and_phrases_to}}</span></div></li>
+        <li class="rv d2"><span class="ic" aria-hidden="true">✓</span><div><b>{{mark_what_you_know}}</b><span>{{tell_luna_which_words_you}}</span></div></li>
+      </ul>
+    </div>
+    <div class="split-media rv d1"><div class="phone glow"><img src="{{img_word}}" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_tapping_the_russian}}"></div></div>
+  </div>
+</section>
+<section class="sec light">
+  <div class="wrap split rev">
+    <div class="split-copy">
+      <span class="eyebrow rv" style="color:#8a5a12">{{read_and_listen}}</span>
+      <h2 class="h2 rv d1">{{hear_the_story}}<br>{{as_you_read_it}}</h2>
+      <p class="lead rv d2">{{every_story_comes_with_audio}}<strong>{{turn_on_translation}}</strong>{{and_each_paragraph_shows_its}}</p>
+      <ul class="points">
+        <li class="rv"><span class="ic" aria-hidden="true">▶︎</span><div><b>{{audio_for_every_story}}</b><span>{{skip_back_ten_seconds_or}}</span></div></li>
+        <li class="rv d1"><span class="ic" aria-hidden="true">文</span><div><b>{{paragraph_translation}}</b><span>{{one_tap_shows_the_whole}}</span></div></li>
+        <li class="rv d2"><span class="ic" aria-hidden="true">Aa</span><div><b>{{read_your_way}}</b><span>{{cream_night_paper_white_and}}</span></div></li>
+      </ul>
+    </div>
+    <div class="split-media rv d1"><div class="phone"><img src="{{img_translate}}" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_a_russian_story}}"></div></div>
+  </div>
+</section>
+<section class="sec" id="practice">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">{{practice}}</span>
+      <h2 class="h2 rv d1">{{what_you_read}}<br><span class="grad">{{becomes_practice}}</span></h2>
+      <p class="lead rv d2">{{finish_a_story_and_its}}</p>
+    </div>
+    <div class="bento">
+      <article class="tile w3 rv">
+        <span class="tag">{{from_your_stories}}</span>
+        <h3>{{build_the_sentence}}</h3>
+        <p>{{put_the_words_back_in}}</p>
+        <div class="shot"><div class="phone"><img src="{{img_build}}" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_sentence_building_exercise}}"></div></div>
+      </article>
+      <article class="tile w3 rv d1">
+        <span class="tag">{{my_words}}</span>
+        <h3>{{words_you_saved_sorted_for}}</h3>
+        <p>{{see_what_is_ready_to}}</p>
+        <div class="shot"><div class="phone"><img src="{{img_mywords}}" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_my_words_screen}}"></div></div>
+      </article>
+      <article class="tile w3 rv">
+        <span class="tag">{{flashcards}}</span>
+        <h3>{{see_it_hear_it_remember}}</h3>
+        <p>{{each_card_shows_the_word}}</p>
+        <div class="shot"><div class="phone"><img src="{{img_flashcard}}" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_flashcard_for_the}}"></div></div>
+      </article>
+      <article class="tile w3 rv d1">
+        <span class="tag">{{russian_grammar}}</span>
+        <h3>{{grammar_one_topic_at_a}}</h3>
+        <p>{{for_russian_grammar_exercises_are}}</p>
+        <div class="shot"><div class="phone"><img src="{{img_grammar}}" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="{{luna_reader_russian_grammar_topics}}"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec-tight" id="music">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">{{beyond_stories}}</span>
+      <h2 class="h2 rv d1">{{songs_and_news}}<br>{{in_the_language_you_re}}</h2>
+    </div>
+    <div class="media-grid">
+      <article class="media-card rv" id="music-card">
+        <div class="copy">
+          <h3>{{your_favourite_songs}}<br><span class="grad">{{a_whole_new_meaning}}</span></h3>
+          <p>{{listen_to_music_and_follow}}</p>
+          <a class="link" href="learn/learn-languages-with-music/">{{learning_through_music}}</a>
+        </div>
+        <img src="{{@base}}luna/assets/wizard-music.webp" srcset="{{luna_assets_wizard_music_640}}" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="{{the_luna_wizard_listening_to}}">
+      </article>
+      <article class="media-card rv d1" id="news">
+        <div class="copy">
+          <h3>{{read_the_world}}<br><span class="grad-blue">{{one_word_at_a_time}}</span></h3>
+          <p>{{read_news_in_the_language}}</p>
+          <a class="link" href="learn/learn-english-with-news/">{{explore_news_with_luna}}</a>
+        </div>
+        <img src="{{@base}}luna/assets/wizard-news.webp" srcset="{{luna_assets_wizard_news_640}}" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="{{the_luna_wizard_reading_a}}">
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec light" id="languages">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2 rv">{{five_languages}}<br>{{over_30_to_translate_into}}</h2>
+      <p class="lead rv d1">{{read_in_russian_english_turkish}}</p>
+    </div>
+    <div class="lang-grid">
+      <a class="lang-card rv" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>{{learn_russian}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d1" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>{{learn_english}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d2" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>{{learn_turkish}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>{{learn_german}}</h3><span class="go">{{explore}}</span></a>
+      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>{{learn_spanish}}</h3><span class="go">{{explore}}</span></a>
+    </div>
+  </div>
+</section>
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">{{try_it_here}}</span>
+      <h2 class="h2 rv d1">{{your_first_story}}<br>{{starts_here}}</h2>
+      <p class="lead rv d2">{{a_short_reading_sample_select}}</p>
+    </div>
+    <div class="try rv">
+      <div class="story-tabs" role="group" aria-label="{{story_language}}">{{@story_tabs}}</div>
+      <div class="reading-meta"><span>{{interactive_reading_sample}}</span><span aria-hidden="true">☾</span></div>
+      {{@story}}
+    </div>
+<div class="practice-grid" id="exercises">
+    <article class="practice-card rv">
+      <h3>{{fill_in_the_blank}}</h3>
+      <p lang="ru">Анна ___ книгу.</p>
+      <p>{{anna_is_reading_a_book}}</p>
+      <details><summary>{{show_answer}}</summary><p lang="ru">Анна <strong>читает</strong> книгу.</p></details>
+    </article>
+    <article class="practice-card rv d1">
+      <h3>{{build_a_sentence}}</h3>
+      <p>{{put_these_words_in_order}}</p>
+      <p class="practice-words" lang="ru"><span>дома</span><span>читаю</span><span>Я</span></p>
+      <details><summary>{{show_answer}}</summary><p lang="ru"><strong>Я читаю дома.</strong></p></details>
+    </article>
+  </div>
+  </div>
+</section>
+<section class="sec light" id="faq"><span id="about" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="h2 center rv">{{questions_answers}}</h2>
+    <div class="faq">
+<details><summary>{{what_is_luna_reader}}</summary><p>{{luna_reader_is_a_language}}</p></details><details><summary>{{which_languages_can_i_learn}}</summary><p>{{you_can_read_in_russian}}</p></details><details><summary>{{is_luna_reader_free}}</summary><p>{{luna_reader_is_free_to}}</p></details><details><summary>{{what_level_do_i_need}}</summary><p>{{stories_are_grouped_by_level}}</p></details><details><summary>{{how_does_word_translation_work}}</summary><p>{{tap_a_word_while_you}}</p></details><details><summary>{{can_i_learn_with_songs}}</summary><p>{{yes_besides_stories_you_can}}</p></details><details><summary>{{who_is_luna_reader_for}}</summary><p>{{luna_reader_is_for_anyone}}</p></details><details><summary>{{is_luna_reader_available_on}}</summary><p>{{yes_you_can_download_luna}}</p></details>
+    </div>
+  </div>
+</section>
+<section class="final" id="download">
+  <div class="wrap">
+    <img class="logo rv" src="{{@base}}luna/assets/Luna_logo_180.png" width="96" height="96" alt="Luna Reader">
+    <h2 class="headline rv d1">{{let_your}}<br><span class="grad">{{story_begin}}</span></h2>
+    <p class="lead rv d2">{{find_luna_reader_on_the}}</p>
+    <div class="rv d3">
+<div id="download-links" class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','footer',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">{{download_on_the}}</span><span class="opening">{{opening_the}}</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','footer',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">{{get_it_on}}</span><span class="opening">{{opening}}</span></small><strong>Google Play</strong></span></a></div>
+    </div>
+    <p class="fine">{{free_to_download_optional_paid}}</p>
+  </div>
+</section>
+<section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
+<h2>{{explore_ways_to_learn}}</h2><p>{{practical_ideas_for_reading_listening}}</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>{{learn_a_language_with_the}}</h3><p>{{listen_to_music_and_translate}}</p></a><a href="learn/learn-english-with-news/"><h3>{{make_english_news_part_of}}</h3><p>{{read_english_news_with_luna}}</p></a><a href="learn/learn-russian-with-stories/"><h3>{{read_russian_stories_one_sentence}}</h3><p>{{explore_russian_stories_with_audio}}</p></a><a href="learn/learn-turkish-with-stories/"><h3>{{read_turkish_stories_and_see}}</h3><p>{{read_turkish_stories_with_audio}}</p></a><a href="learn/learn-english-with-stories/"><h3>{{read_english_stories_and_hear}}</h3><p>{{read_english_stories_with_audio}}</p></a><a href="learn/learn-german-with-stories/"><h3>{{read_german_stories_and_take}}</h3><p>{{read_german_stories_with_audio}}</p></a><a href="learn/learn-spanish-with-stories/"><h3>{{read_spanish_stories_and_watch}}</h3><p>{{read_spanish_stories_with_audio}}</p></a></div>
+</div></section>
+<p class="tracking-notice">{{this_page_uses_cookies_for}}<a href="{{@base}}privacy.html">{{privacy_policy}}</a></p>
+</main>
+<footer><div class="wrap"><a class="brand" href="#"><img src="{{@base}}luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="{{@base}}privacy.html">{{privacy_policy_2}}</a>{{@support_link}}<nav class="locale-links" aria-label="{{website_language}}">{{@footer_langs}}</nav></div></footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+{{@body_tracking}}
+<script src="{{@base}}luna/seo-navigation.js"></script>
+<script src="{{@base}}luna/redesign-ui.js"></script>
+</body>
+</html>

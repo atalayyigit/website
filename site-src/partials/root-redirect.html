@@ -1,0 +1,22 @@
+<script>
+(function () {
+  const routes = {en: '', tr: 'tr/', ru: 'ru/', ar: 'ar/', fr: 'fr/', zh: 'zh-hans/', de: 'de/', el: 'el/', es: 'es/', ja: 'ja/', ko: 'ko/'};
+  const supported = value => {
+    const key = String(value || '').toLowerCase().split('-')[0];
+    return Object.prototype.hasOwnProperty.call(routes, key) ? key : null;
+  };
+  const query = new URLSearchParams(location.search);
+  if (query.has('noredirect')) return;
+  let preference;
+  try { preference = localStorage.getItem('luna_site_language'); } catch (_) {}
+  const browserLanguages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  const language = supported(query.get('lang')) || supported(preference) || browserLanguages.map(supported).find(Boolean);
+  const onRoot = location.pathname === '/' || location.pathname === '/index.html';
+  if (onRoot && language && routes[language]) {
+    const target = new URL('/' + routes[language], location.origin);
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target.href);
+  }
+})();
+</script>

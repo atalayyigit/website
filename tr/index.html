@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luna Reader — Hikâyeler, Müzik ve Haberlerle Dil Öğren</title>
 <meta name="theme-color" content="#000000">
-
 <link rel="icon" type="image/png" href="../luna/assets/Luna_logo_180.png">
 <link rel="apple-touch-icon" href="../luna/assets/Luna_logo_180.png">
-
 <link rel="preconnect" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.clarity.ms">
-
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQJTF2X9K"></script>
 <script>
@@ -24,7 +21,6 @@
     anonymize_ip: true
   });
 </script>
-
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -33,7 +29,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wy9i734ovj");
 </script>
-
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -68,7 +63,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 })();
 // PageView aşağıda event_id ile fire ediliyor (sendCAPI ile birlikte) — burada tekrar etmiyoruz, deduplication için
 </script>
-
 <!-- Store redirect defined EARLY: the first tap is never a "dead click", it shows
      instant feedback, and works even before the bottom script runs / inside the
      Instagram & Facebook in-app browsers. -->
@@ -100,7 +94,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     var sr = document.getElementById('sr-status');
     if (sr) sr.textContent = 'Opening ' + (store === 'AppStore' ? 'the App Store' : 'Google Play') + '…';
   }
-
   // Click handler for the store <a> tags. On iOS in-app browsers it drives the
   // navigation itself: itms-apps:// first (claimed directly by the App Store app, so
   // the webview's universal-link block doesn't apply), plain https 1s later if that
@@ -199,7 +192,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     return (nativeScheme ? 'itms-apps' : 'https') +
       '://apps.apple.com/app/id6740998772?pt=10625926&ct=' + src + '_' + route + '&mt=8';
   };
-
   // Google Play install attribution: '&referrer=…' on every Play URL. Play Console's
   // acquisition reports (and the Install Referrer API) then split installs by ad source /
   // campaign / ad (copied from the landing URL's utm_*) and by HOW the user got to the
@@ -219,7 +211,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
       return '&referrer=' + encodeURIComponent(ref);
     } catch(e){ return ''; }
   };
-
   // Opens the store reliably (native scheme first, https fallback). Defined here so a
   // tap before the bottom script is ready still works. trackStoreClick is guarded — it
   // just no-ops on an ultra-early tap; the full version below adds tracking.
@@ -276,9 +267,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     if (!popup) { window.location.href = fallbackUrl; }
   };
 </script>
-
-<link rel="stylesheet" href="../luna/home.css">
-<link rel="preload" as="image" href="../luna/assets/app/tr/library.webp" fetchpriority="high">
+<link rel="stylesheet" href="../luna/home.css?v=992c0b0d31">
+<link rel="preload" as="image" href="../luna/assets/app/tr/library.webp" imagesrcset="../luna/assets/app/tr/library-390.webp 390w, ../luna/assets/app/tr/library-520.webp 520w, ../luna/assets/app/tr/library.webp 780w" imagesizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" fetchpriority="high">
 <meta name="description" content="Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.">
 <link rel="canonical" href="https://lunasoft.com.tr/tr/">
 <meta property="og:title" content="Luna Reader — Hikâyeler, Müzik ve Haberlerle Dil Öğren">
@@ -293,12 +283,20 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 <meta property="og:image:alt" content="Luna Reader">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Luna Reader — Hikâyeler, Müzik ve Haberlerle Dil Öğren">
 <meta name="twitter:description" content="Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.">
 <meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
 <meta name="twitter:image:alt" content="Luna Reader">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lunasoft.com.tr/#organization", "name": "Lunasoft", "url": "https://lunasoft.com.tr/", "logo": "https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png", "sameAs": ["https://www.instagram.com/luna._reader/", "https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "legalName": "LUNASOFT DİJİTAL HİZMETLER"}, {"@type": "WebSite", "@id": "https://lunasoft.com.tr/#website", "name": "Luna Reader", "url": "https://lunasoft.com.tr/", "publisher": {"@id": "https://lunasoft.com.tr/#organization"}}, {"@type": "SoftwareApplication", "@id": "https://lunasoft.com.tr/#app", "name": "Luna Reader", "url": "https://lunasoft.com.tr/", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, Android", "description": "Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.", "image": "https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png", "downloadUrl": ["https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "featureList": ["Stories and audio", "Tap-to-translate words", "Music and lyric translation", "News in the language being learned", "Russian, English, Turkish, German and Spanish learning content"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Ücretsiz indirilebilir. İsteğe bağlı ücretli özellikler ve abonelikler bulunur."}, "publisher": {"@id": "https://lunasoft.com.tr/#organization"}, "sameAs": ["https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "softwareHelp": {"@type": "CreativeWork", "url": "https://lunasoft.com.tr/support.html"}}, {"@type": "WebPage", "@id": "https://lunasoft.com.tr/tr/#page", "url": "https://lunasoft.com.tr/tr/", "name": "Luna Reader — Hikâyeler, Müzik ve Haberlerle Dil Öğren", "description": "Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.", "inLanguage": "tr", "isPartOf": {"@id": "https://lunasoft.com.tr/#website"}, "about": {"@id": "https://lunasoft.com.tr/#app"}}, {"@type": "FAQPage", "@id": "https://lunasoft.com.tr/tr/#faq", "inLanguage": "tr", "isPartOf": {"@id": "https://lunasoft.com.tr/tr/#page"}, "mainEntity": [{"@type": "Question", "name": "Luna Reader nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Luna Reader, okuma üzerine kurulu bir dil öğrenme uygulamasıdır; iOS ve Android’de kullanılır. Öğrendiğin dilde hikâyeler okur ve dinler, bilmediğin kelimeye dokunarak anlamını görür, kaydettiğin kelimelerle pratik yaparsın."}}, {"@type": "Question", "name": "Luna Reader ile hangi dilleri öğrenebilirim?", "acceptedAnswer": {"@type": "Answer", "text": "Rusça, İngilizce, Türkçe, Almanca ve İspanyolca okuyabilirsin. Uygulama arayüzü ve kelime çevirileri 30’dan fazla dilde sunulur; metinleri kendi dilindeki çevirilerle takip edebilirsin."}}, {"@type": "Question", "name": "Luna Reader ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Luna Reader ücretsiz indirilir ve her seviyede ücretsiz hikâyeler içerir. Luna Premium, daha fazlasını isteyenler için isteğe bağlı aylık veya yıllık bir aboneliktir."}}, {"@type": "Question", "name": "Başlamak için hangi seviyede olmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Hikâyeler A1’den başlayarak seviyelere ayrılmıştır. Rahat okuyabildiğin metinlerle başla, kolay gelmeye başladığında bir üst seviyeye geç."}}, {"@type": "Question", "name": "Kelime çevirisi nasıl çalışır?", "acceptedAnswer": {"@type": "Answer", "text": "Okurken bir kelimeye dokunduğunda kendi dilindeki anlamını görürsün. Kelimeleri kaydedebilir, sonra okuduğun hikâyelerden oluşturulan kelime kartları, boşluk doldurma, cümle kurma ve dinleme alıştırmalarıyla tekrar edebilirsin."}}, {"@type": "Question", "name": "Şarkılar ve haberlerle de öğrenebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Hikâyelerin yanında şarkı dinlerken sözlerin çevirisini takip edebilir, öğrendiğin dilde haber okuyabilirsin."}}, {"@type": "Question", "name": "Luna Reader kimler için?", "acceptedAnswer": {"@type": "Answer", "text": "Luna Reader; Rusça, İngilizce, Türkçe, Almanca veya İspanyolcayı okuyarak öğrenmek isteyen herkes içindir: A1 seviyesinden başlayanlardan daha uzun metinlerle pratik yapmak isteyenlere kadar. Uygulama ve kelime çevirileri 30’dan fazla dilde sunulur."}}, {"@type": "Question", "name": "Luna Reader iOS ve Android’de var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Luna Reader’ı iPhone ve iPad için App Store’dan, Android için Google Play’den indirebilirsin."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunasoft.com.tr/#organization","name":"Lunasoft","url":"https://lunasoft.com.tr/","logo":"https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png","sameAs":["https://www.instagram.com/luna._reader/","https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"legalName":"LUNASOFT DİJİTAL HİZMETLER"},{"@type":"WebSite","@id":"https://lunasoft.com.tr/#website","name":"Luna Reader","url":"https://lunasoft.com.tr/","publisher":{"@id":"https://lunasoft.com.tr/#organization"}},{"@type":"SoftwareApplication","@id":"https://lunasoft.com.tr/#app","name":"Luna Reader","url":"https://lunasoft.com.tr/","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android","description":"Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.","image":"https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png","downloadUrl":["https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"featureList":["Stories and audio","Tap-to-translate words","Music and lyric translation","News in the language being learned","Russian, English, Turkish, German and Spanish learning content"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Ücretsiz indirilebilir. İsteğe bağlı ücretli özellikler ve abonelikler bulunur."},"publisher":{"@id":"https://lunasoft.com.tr/#organization"},"sameAs":["https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"softwareHelp":{"@type":"CreativeWork","url":"https://lunasoft.com.tr/support.html"}},{"@type":"WebPage","@id":"https://lunasoft.com.tr/tr/#page","url":"https://lunasoft.com.tr/tr/","name":"Luna Reader — Hikâyeler, Müzik ve Haberlerle Dil Öğren","description":"Rusça, İngilizce, Türkçe, Almanca ve İspanyolca öğren. Sesli hikâyeler, şarkı sözü çevirisi ve haberlerle Luna Reader’ı iOS ve Android’de keşfet.","inLanguage":"tr","isPartOf":{"@id":"https://lunasoft.com.tr/#website"},"about":{"@id":"https://lunasoft.com.tr/#app"}},{"@type":"FAQPage","@id":"https://lunasoft.com.tr/tr/#faq","inLanguage":"tr","isPartOf":{"@id":"https://lunasoft.com.tr/tr/#page"},"mainEntity":[{"@type":"Question","name":"Luna Reader nedir?","acceptedAnswer":{"@type":"Answer","text":"Luna Reader, okuma üzerine kurulu bir dil öğrenme uygulamasıdır; iOS ve Android’de kullanılır. Öğrendiğin dilde hikâyeler okur ve dinler, bilmediğin kelimeye dokunarak anlamını görür, kaydettiğin kelimelerle pratik yaparsın."}},{"@type":"Question","name":"Luna Reader ile hangi dilleri öğrenebilirim?","acceptedAnswer":{"@type":"Answer","text":"Rusça, İngilizce, Türkçe, Almanca ve İspanyolca okuyabilirsin. Uygulama arayüzü ve kelime çevirileri 30’dan fazla dilde sunulur; metinleri kendi dilindeki çevirilerle takip edebilirsin."}},{"@type":"Question","name":"Luna Reader ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Luna Reader ücretsiz indirilir ve her seviyede ücretsiz hikâyeler içerir. Luna Premium, daha fazlasını isteyenler için isteğe bağlı aylık veya yıllık bir aboneliktir."}},{"@type":"Question","name":"Başlamak için hangi seviyede olmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Hikâyeler A1’den başlayarak seviyelere ayrılmıştır. Rahat okuyabildiğin metinlerle başla, kolay gelmeye başladığında bir üst seviyeye geç."}},{"@type":"Question","name":"Kelime çevirisi nasıl çalışır?","acceptedAnswer":{"@type":"Answer","text":"Okurken bir kelimeye dokunduğunda kendi dilindeki anlamını görürsün. Kelimeleri kaydedebilir, sonra okuduğun hikâyelerden oluşturulan kelime kartları, boşluk doldurma, cümle kurma ve dinleme alıştırmalarıyla tekrar edebilirsin."}},{"@type":"Question","name":"Şarkılar ve haberlerle de öğrenebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Hikâyelerin yanında şarkı dinlerken sözlerin çevirisini takip edebilir, öğrendiğin dilde haber okuyabilirsin."}},{"@type":"Question","name":"Luna Reader kimler için?","acceptedAnswer":{"@type":"Answer","text":"Luna Reader; Rusça, İngilizce, Türkçe, Almanca veya İspanyolcayı okuyarak öğrenmek isteyen herkes içindir: A1 seviyesinden başlayanlardan daha uzun metinlerle pratik yapmak isteyenlere kadar. Uygulama ve kelime çevirileri 30’dan fazla dilde sunulur."}},{"@type":"Question","name":"Luna Reader iOS ve Android’de var mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Luna Reader’ı iPhone ve iPad için App Store’dan, Android için Google Play’den indirebilirsin."}}]}]}</script>
 <link rel="alternate" hreflang="en" href="https://lunasoft.com.tr/">
 <link rel="alternate" hreflang="tr" href="https://lunasoft.com.tr/tr/">
 <link rel="alternate" hreflang="ru" href="https://lunasoft.com.tr/ru/">
@@ -320,11 +318,10 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
 <header class="gnav"><div class="wrap">
 <a class="brand" href="#" aria-label="Luna Reader"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç" data-label-open="Menüyü aç" data-label-close="Menüyü kapat">☰</button>
-<nav id="navigation" aria-label="Ana menü"><a href="#read">Okuma</a><a href="#practice">Alıştırmalar</a><a href="#music">Müzik ve Haberler</a><a href="#languages">Diller</a><a href="#stories">Hikâyeyi dene</a><a href="#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
-<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Website language</span><select id="site-language" aria-label="Site dili"><option value="en" data-url=".././">English</option><option value="tr" data-url="../tr/" selected>Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/">日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">Uygulamayı indir</a></div>
+<nav id="navigation" aria-label="Ana menü"><a href="#read">Okuma</a><a href="#practice">Alıştırmalar</a><a href="#music">Müzik ve Haberler</a><a href="#languages">Diller</a><a href="#stories">Hikâyeyi dene</a><a href="#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="./" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Site dili</span><select id="site-language" aria-label="Site dili"><option value="en" data-url="../">English</option><option value="tr" data-url="./" selected>Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/">日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">Uygulamayı indir</a></div>
 </div></header>
 <main>
-
 <section class="hero" id="top">
   <div class="wrap">
     <span class="eyebrow"><img src="../luna/assets/Luna_logo_180.png" width="34" height="34" alt="">Luna Reader</span>
@@ -335,13 +332,12 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
   <div class="hero-stage" aria-hidden="true">
-    <div class="phone p-left"><img src="../luna/assets/app/tr/reader-night.webp" width="780" height="1696" alt="" decoding="async"></div>
-    <div class="phone p-center glow"><img src="../luna/assets/app/tr/library.webp" width="780" height="1696" alt="" fetchpriority="high" decoding="async"></div>
-    <div class="phone p-right"><img src="../luna/assets/app/tr/home.webp" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-left"><img src="../luna/assets/app/tr/reader-night.webp" srcset="../luna/assets/app/tr/reader-night-390.webp 390w, ../luna/assets/app/tr/reader-night-520.webp 520w, ../luna/assets/app/tr/reader-night.webp 780w" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-center glow"><img src="../luna/assets/app/tr/library.webp" srcset="../luna/assets/app/tr/library-390.webp 390w, ../luna/assets/app/tr/library-520.webp 520w, ../luna/assets/app/tr/library.webp 780w" sizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" width="780" height="1696" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="phone p-right"><img src="../luna/assets/app/tr/home.webp" srcset="../luna/assets/app/tr/home-390.webp 390w, ../luna/assets/app/tr/home-520.webp 520w, ../luna/assets/app/tr/home.webp 780w" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
     <div class="hero-fade"></div>
   </div>
 </section>
-
 <section class="statement" id="read"><span id="features" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="h2 rv">Koca bir kütüphane.<br><span class="grad">Senin seviyende.</span></h2>
@@ -350,7 +346,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     <div class="levels-caption rv d2" aria-hidden="true"><span>Başlangıç</span><span>Orta</span><span>İleri</span></div>
   </div>
 </section>
-
 <section class="sec">
   <div class="wrap split">
     <div class="split-copy">
@@ -363,10 +358,9 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
         <li class="rv d2"><span class="ic" aria-hidden="true">✓</span><div><b>Bildiklerini işaretle</b><span>Hangi kelimeleri zaten bildiğini Luna’ya söyle.</span></div></li>
       </ul>
     </div>
-    <div class="split-media rv d1"><div class="phone glow"><img src="../luna/assets/app/tr/word-night.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader: hikâyedeki Rusça физик kelimesine dokununca anlamı (fizikçi) açılıyor; dinleme, ifadeyi kaydetme ve Kelimelerim’e ekleme butonları görünüyor"></div></div>
+    <div class="split-media rv d1"><div class="phone glow"><img src="../luna/assets/app/tr/word-night.webp" srcset="../luna/assets/app/tr/word-night-390.webp 390w, ../luna/assets/app/tr/word-night-520.webp 520w, ../luna/assets/app/tr/word-night.webp 780w" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader: hikâyedeki Rusça физик kelimesine dokununca anlamı (fizikçi) açılıyor; dinleme, ifadeyi kaydetme ve Kelimelerim’e ekleme butonları görünüyor"></div></div>
   </div>
 </section>
-
 <section class="sec light">
   <div class="wrap split rev">
     <div class="split-copy">
@@ -379,10 +373,9 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
         <li class="rv d2"><span class="ic" aria-hidden="true">Aa</span><div><b>Sana göre okuma</b><span>Beş farklı okuma teması ve ayarlanabilir yazı boyutu.</span></div></li>
       </ul>
     </div>
-    <div class="split-media rv d1"><div class="phone"><img src="../luna/assets/app/tr/translate.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader: Richard Feynman hakkındaki Rusça bir hikâye; her paragrafın altında Türkçe çevirisi ve altta ses oynatıcı"></div></div>
+    <div class="split-media rv d1"><div class="phone"><img src="../luna/assets/app/tr/translate.webp" srcset="../luna/assets/app/tr/translate-390.webp 390w, ../luna/assets/app/tr/translate-520.webp 520w, ../luna/assets/app/tr/translate.webp 780w" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader: Richard Feynman hakkındaki Rusça bir hikâye; her paragrafın altında Türkçe çevirisi ve altta ses oynatıcı"></div></div>
   </div>
 </section>
-
 <section class="sec" id="practice">
   <div class="wrap">
     <div class="center">
@@ -395,30 +388,29 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
         <span class="tag">Hikâyelerinden</span>
         <h3>Cümleyi kur.</h3>
         <p>Kelimeleri doğru sıraya koyarak hikâyedeki cümleleri yeniden kur. Boşluk doldurma ve paragraf sıralama alıştırmaları da var.</p>
-        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/build-sentence.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader cümle kurma alıştırması: hikâyedeki Rusça bir cümleyi kelime kartlarıyla yeniden kurmak"></div></div>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/build-sentence.webp" srcset="../luna/assets/app/tr/build-sentence-390.webp 390w, ../luna/assets/app/tr/build-sentence-520.webp 520w, ../luna/assets/app/tr/build-sentence.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader cümle kurma alıştırması: hikâyedeki Rusça bir cümleyi kelime kartlarıyla yeniden kurmak"></div></div>
       </article>
       <article class="tile w3 rv d1">
         <span class="tag">Kelimelerim</span>
         <h3>Kaydettiğin kelimeler, senin için düzenli.</h3>
         <p>Neyin tekrar beklediğini, neyi neredeyse öğrendiğini ve neyi bildiğini gör. Kartlar, sınav, eşleştirme ya da dinleme ile çalış.</p>
-        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/mywords.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader Kelimelerim ekranı: Gözden geçirilecek, Biraz biliyorum ve Bildiklerim grupları ile Kartlar, Sınav, Eşleştirme ve Dinleme modları"></div></div>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/mywords.webp" srcset="../luna/assets/app/tr/mywords-390.webp 390w, ../luna/assets/app/tr/mywords-520.webp 520w, ../luna/assets/app/tr/mywords.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader Kelimelerim ekranı: Gözden geçirilecek, Biraz biliyorum ve Bildiklerim grupları ile Kartlar, Sınav, Eşleştirme ve Dinleme modları"></div></div>
       </article>
       <article class="tile w3 rv">
         <span class="tag">Kartlar</span>
         <h3>Gör. Dinle. Hatırla.</h3>
         <p>Her kart kelimeyi bir örnek cümleyle gösterir. Anlamını görmek için dokun, sonra ne kadar hatırladığını işaretle.</p>
-        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/flashcard.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader kelime kartı: Rusça физик kelimesi ve örnek cümlesi"></div></div>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/flashcard.webp" srcset="../luna/assets/app/tr/flashcard-390.webp 390w, ../luna/assets/app/tr/flashcard-520.webp 520w, ../luna/assets/app/tr/flashcard.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader kelime kartı: Rusça физик kelimesi ve örnek cümlesi"></div></div>
       </article>
       <article class="tile w3 rv d1">
         <span class="tag">Rusça dilbilgisi</span>
         <h3>Dilbilgisi, konu konu.</h3>
         <p>Rusça için dilbilgisi alıştırmaları konuya ve seviyeye göre düzenlenmiştir; sırada ne olduğunu görürsün.</p>
-        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/grammar.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader B2 seviyesinde Rusça dilbilgisi konuları: etken ve edilgen sıfat-fiiller gibi"></div></div>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/tr/grammar.webp" srcset="../luna/assets/app/tr/grammar-390.webp 390w, ../luna/assets/app/tr/grammar-520.webp 520w, ../luna/assets/app/tr/grammar.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader B2 seviyesinde Rusça dilbilgisi konuları: etken ve edilgen sıfat-fiiller gibi"></div></div>
       </article>
     </div>
   </div>
 </section>
-
 <section class="sec-tight" id="music">
   <div class="wrap">
     <div class="center">
@@ -445,7 +437,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
 </section>
-
 <section class="sec light" id="languages">
   <div class="wrap">
     <div class="center">
@@ -461,7 +452,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
 </section>
-
 <section class="sec" id="stories">
   <div class="wrap">
     <div class="center">
@@ -470,11 +460,11 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
       <p class="lead rv d2">Kısa bir okuma örneği. Anlamını görmek için vurgulanan bir kelimeyi seç.</p>
     </div>
     <div class="try rv">
-      <div class="story-tabs" role="group" aria-label="Hikâye dili"><button data-story="en" aria-pressed="false">English</button><button data-story="tr" aria-pressed="false">Türkçe</button><button data-story="ru" aria-pressed="false">Русский</button><button data-story="de" aria-pressed="false">Deutsch</button><button data-story="es" aria-pressed="false">Español</button></div>
+      <div class="story-tabs" role="group" aria-label="Hikâye dili"><button data-story="en" aria-pressed="false">English</button><button class="active" data-story="tr" aria-pressed="true">Türkçe</button><button data-story="ru" aria-pressed="false">Русский</button><button data-story="de" aria-pressed="false">Deutsch</button><button data-story="es" aria-pressed="false">Español</button></div>
       <div class="reading-meta"><span>Etkileşimli okuma örneği</span><span aria-hidden="true">☾</span></div>
-      <h3 id="story-name"></h3>
-      <p id="story-body"></p>
-      <div id="translation" role="status" aria-live="polite"></div>
+      <h3 id="story-name">Küçük kitapçı</h3>
+      <p id="story-body" lang="tr">Anna her sabah küçük bir kitapçının önünden geçer. Bugün kapı açıktır. İçeride uzak bir şehir hakkında bir hikâye bulur. Pencerenin yanına oturur ve okumaya başlar.</p>
+      <div id="translation" role="status" aria-live="polite">Anlamını keşfetmek için vurgulanan kelimeye dokun.</div>
     </div>
 <div class="practice-grid" id="exercises">
     <article class="practice-card rv">
@@ -492,7 +482,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
   </div>
   </div>
 </section>
-
 <section class="sec light" id="faq"><span id="about" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="h2 center rv">Sorular? Cevaplar.</h2>
@@ -501,7 +490,6 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     </div>
   </div>
 </section>
-
 <section class="final" id="download">
   <div class="wrap">
     <img class="logo rv" src="../luna/assets/Luna_logo_180.png" width="96" height="96" alt="Luna Reader">
@@ -513,13 +501,12 @@ src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></
     <p class="fine">Ücretsiz indirilebilir. İsteğe bağlı ücretli özellikler ve abonelikler bulunur.</p>
   </div>
 </section>
-
 <section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
 <h2>Öğrenmenin farklı yollarını keşfet</h2><p>Okuma, dinleme ve kelimeleri bağlamıyla keşfetmek için uygulanabilir fikirler.</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>Sevdiğin şarkılarla dil öğren</h3><p>Luna Reader ile müzik dinlerken şarkı sözlerini çevir. Dinleme, kelime anlamı ve telaffuzu bir araya getiren kısa bir çalışma rutini keşfet.</p></a><a href="learn/learn-english-with-news/"><h3>İngilizce haberleri okuma pratiğine dönüştür</h3><p>Luna Reader ile İngilizce haberler oku. Konu seçme, ana fikri anlama ve kelimeleri bağlamıyla öğrenme için sürdürülebilir bir okuma rutini oluştur.</p></a><a href="learn/learn-russian-with-stories/"><h3>Rusça hikâyeleri cümle cümle keşfet</h3><p>Luna Reader’da sesli Rusça hikâyeler oku ve kelimelere dokunarak çevirilerini gör. Özgün bir okuma örneği ve uygulanabilir bir çalışma rutini keşfet.</p></a><a href="learn/learn-turkish-with-stories/"><h3>Türkçe hikâyeler oku, kelimelerin nasıl kurulduğunu gör</h3><p>Luna Reader’da sesli Türkçe hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-english-with-stories/"><h3>İngilizce hikâyeler oku, kelimelerin nasıl söylendiğini duy</h3><p>Luna Reader’da sesli İngilizce hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-german-with-stories/"><h3>Almanca hikâyeler oku, uzun kelimeleri parçalarına ayır</h3><p>Luna Reader’da sesli Almanca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-spanish-with-stories/"><h3>İspanyolca hikâyeler oku, fiillerin nasıl değiştiğini gör</h3><p>Luna Reader’da sesli İspanyolca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a></div>
 </div></section>
 <p class="tracking-notice">Bu sayfa analiz ve reklam ölçümü için çerez kullanır. <a href="../privacy.html">Gizlilik Politikası</a></p>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html" data-i="privacy">Gizlilik Politikası</a><nav class="locale-links" aria-label="Site dili"><a data-locale-link href=".././" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">Gizlilik Politikası</a><a href="../support.html">Destek</a><nav class="locale-links" aria-label="Site dili"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="./" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
@@ -622,7 +609,6 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   // Reuse the id the <head> already handed to fbq('init') so pixel and CAPI always carry the
   // SAME external_id — even when localStorage.setItem throws and nothing was persisted.
   window.__lunaEid = window.__lunaEid || getExternalId();
-
   function sendCAPI(eventName, eventId, extra){
     try {
       var payload = {
@@ -689,7 +675,6 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   // openStoreFromLink + openStore are defined EARLY in the <head> so a tap that lands
   // before this script runs still opens the store. On iOS they fire itms-apps://, which
   // iOS routes to the App Store app itself — never a web page inside the in-app browser.
-
   try {
     var pvId = 'pv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
     if (window.fbq) fbq('track', 'PageView', {}, { eventID: pvId });
@@ -697,10 +682,7 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   } catch(e){}
 })();
 </script>
-
-
-
-<script src="../luna/seo-navigation.js"></script>
-<script src="../luna/redesign-ui.js"></script>
+<script src="../luna/seo-navigation.js?v=9bc0f035a3"></script>
+<script src="../luna/redesign-ui.js?v=c7af8604f0"></script>
 </body>
 </html>

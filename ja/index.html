@@ -2,18 +2,14 @@
 <html lang="ja" data-site-language="ja">
 <head>
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luna Reader — 物語・音楽 &amp; ニュースで言語を学ぶ</title>
 <meta name="theme-color" content="#000000">
-
 <link rel="icon" type="image/png" href="../luna/assets/Luna_logo_180.png">
 <link rel="apple-touch-icon" href="../luna/assets/Luna_logo_180.png">
-
 <link rel="preconnect" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.clarity.ms">
-
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQJTF2X9K"></script>
 <script>
@@ -25,7 +21,6 @@
     anonymize_ip: true
   });
 </script>
-
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -34,7 +29,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wy9i734ovj");
 </script>
-
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -69,7 +63,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 })();
 // PageView aşağıda event_id ile fire ediliyor (sendCAPI ile birlikte) — burada tekrar etmiyoruz, deduplication için
 </script>
-
 <!-- Store redirect defined EARLY: the first tap is never a "dead click", it shows
      instant feedback, and works even before the bottom script runs / inside the
      Instagram & Facebook in-app browsers. -->
@@ -101,7 +94,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     var sr = document.getElementById('sr-status');
     if (sr) sr.textContent = 'Opening ' + (store === 'AppStore' ? 'the App Store' : 'Google Play') + '…';
   }
-
   // Click handler for the store <a> tags. On iOS in-app browsers it drives the
   // navigation itself: itms-apps:// first (claimed directly by the App Store app, so
   // the webview's universal-link block doesn't apply), plain https 1s later if that
@@ -200,7 +192,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     return (nativeScheme ? 'itms-apps' : 'https') +
       '://apps.apple.com/app/id6740998772?pt=10625926&ct=' + src + '_' + route + '&mt=8';
   };
-
   // Google Play install attribution: '&referrer=…' on every Play URL. Play Console's
   // acquisition reports (and the Install Referrer API) then split installs by ad source /
   // campaign / ad (copied from the landing URL's utm_*) and by HOW the user got to the
@@ -220,7 +211,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
       return '&referrer=' + encodeURIComponent(ref);
     } catch(e){ return ''; }
   };
-
   // Opens the store reliably (native scheme first, https fallback). Defined here so a
   // tap before the bottom script is ready still works. trackStoreClick is guarded — it
   // just no-ops on an ultra-early tap; the full version below adds tracking.
@@ -277,8 +267,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     if (!popup) { window.location.href = fallbackUrl; }
   };
 </script>
-
-<link rel="stylesheet" href="../luna/redesign.css">
+<link rel="stylesheet" href="../luna/home.css?v=992c0b0d31">
+<link rel="preload" as="image" href="../luna/assets/app/library.webp" imagesrcset="../luna/assets/app/library-390.webp 390w, ../luna/assets/app/library-520.webp 520w, ../luna/assets/app/library.webp 780w" imagesizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" fetchpriority="high">
 <meta name="description" content="ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。">
 <link rel="canonical" href="https://lunasoft.com.tr/ja/">
 <meta property="og:title" content="Luna Reader — 物語・音楽 &amp; ニュースで言語を学ぶ">
@@ -295,88 +285,18 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="el_GR">
 <meta property="og:locale:alternate" content="es_ES">
-<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Luna Reader — 物語・音楽 &amp; ニュースで言語を学ぶ">
 <meta name="twitter:description" content="ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。">
 <meta name="twitter:image" content="https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png">
 <meta name="twitter:image:alt" content="Luna Reader">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lunasoft.com.tr/#organization", "name": "Lunasoft", "url": "https://lunasoft.com.tr/", "logo": "https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png", "sameAs": ["https://www.instagram.com/luna._reader/", "https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "legalName": "LUNASOFT DİJİTAL HİZMETLER"}, {"@type": "WebSite", "@id": "https://lunasoft.com.tr/#website", "name": "Luna Reader", "url": "https://lunasoft.com.tr/", "publisher": {"@id": "https://lunasoft.com.tr/#organization"}}, {"@type": "SoftwareApplication", "@id": "https://lunasoft.com.tr/#app", "name": "Luna Reader", "url": "https://lunasoft.com.tr/", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, Android", "description": "ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。", "image": "https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png", "downloadUrl": ["https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "featureList": ["物語と音声", "タップで翻訳できる単語", "音楽と歌詞の翻訳", "学んでいる言語のニュース", "ロシア語、英語、トルコ語、ドイツ語、スペイン語の学習コンテンツ"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "ダウンロードは無料です。任意の有料機能とサブスクリプションがあります。"}, "publisher": {"@id": "https://lunasoft.com.tr/#organization"}, "sameAs": ["https://apps.apple.com/app/id6740998772", "https://play.google.com/store/apps/details?id=com.luna.russianstories"], "softwareHelp": {"@type": "CreativeWork", "url": "https://lunasoft.com.tr/support.html"}}, {"@type": "WebPage", "@id": "https://lunasoft.com.tr/ja/#page", "url": "https://lunasoft.com.tr/ja/", "name": "Luna Reader — 物語・音楽 & ニュースで言語を学ぶ", "description": "ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。", "inLanguage": "ja", "isPartOf": {"@id": "https://lunasoft.com.tr/#website"}, "about": {"@id": "https://lunasoft.com.tr/#app"}}, {"@type": "FAQPage", "@id": "https://lunasoft.com.tr/ja/#faq", "inLanguage": "ja", "isPartOf": {"@id": "https://lunasoft.com.tr/ja/#page"}, "mainEntity": [{"@type": "Question", "name": "Luna Readerとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Luna Readerは、読むことを中心にしたiOS・Android向けの言語学習アプリです。学んでいる言語で物語を読んで聴き、どの単語でもタップして意味を確認し、保存した単語を練習できます。"}}, {"@type": "Question", "name": "Luna Readerではどの言語を学べますか？", "acceptedAnswer": {"@type": "Answer", "text": "ロシア語、英語、トルコ語、ドイツ語、スペイン語で読むことができます。アプリの画面表示と単語の翻訳は30以上の言語に対応しているので、あなたの言語の訳を見ながらそれぞれの文章を読み進められます。"}}, {"@type": "Question", "name": "Luna Readerは無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Luna Readerは無料でダウンロードでき、すべてのレベルに無料の物語が含まれています。Luna Premiumは、もっと読みたい方のための任意の月額または年額サブスクリプションです。"}}, {"@type": "Question", "name": "どのレベルから始められますか？", "acceptedAnswer": {"@type": "Answer", "text": "物語はA1から始まるレベル別に分かれています。いまの自分が読める文章を選び、楽に読めるようになってきたら次のレベルに進みましょう。"}}, {"@type": "Question", "name": "単語の翻訳はどのように使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "読んでいる途中で単語をタップすると、あなたの言語で意味が表示されます。単語は保存でき、読んだ物語から作られるフラッシュカード、穴埋め、文の組み立て、リスニングの練習問題であとから復習できます。"}}, {"@type": "Question", "name": "歌やニュースでも学べますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。物語のほかに、翻訳された歌詞を追いながら歌を聴いたり、学んでいる言語でニュースを読んだりできます。"}}, {"@type": "Question", "name": "Luna Readerはどんな人に向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "ロシア語、英語、トルコ語、ドイツ語、スペイン語を読みながら学びたいすべての人に向いています。A1レベルから始める人から、長めの文章で練習したい人まで使えます。アプリと単語の翻訳は30以上の言語に対応しています。"}}, {"@type": "Question", "name": "Luna ReaderはiOSとAndroidで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。iPhoneとiPadはApp Storeから、AndroidはGoogle PlayからLuna Readerをダウンロードできます。"}}]}]}</script>
-<style id="homepage-polish">
-/* Homepage presentation. */
-body { background: #07080c; }
-.header { border-bottom: 1px solid #ffffff12; }
-.header nav a { padding-block: 12px; }
-.header .brand img { border-radius: 10px; }
-.hero { isolation: isolate; }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 76% 42%, #42305d35, transparent 65%);
-  pointer-events: none;
-}
-.hero h1 { text-wrap: balance; }
-.hero .intro { color: #cbc7d1; }
-.store { min-height: 52px; }
-.store:active { transform: scale(.98); }
-.store:focus-visible, .language-card:focus-visible, .seo-guide-grid a:focus-visible {
-  outline: 2px solid #f2d9ae;
-  outline-offset: 4px;
-}
-.languages-section { padding-block: clamp(38px, 6vw, 72px); }
-.language-card, .seo-guide-grid > a {
-  background: linear-gradient(145deg, #181822, #101117);
-  border-color: #ffffff24;
-}
-.language-card .card-copy { padding-bottom: 20px; }
-.feature-showcase, .experience { gap: clamp(28px, 6vw, 76px); }
-.download {
-  background: radial-gradient(ellipse at top, #382b4b 0%, #15131e 58%, #101116);
-  border-color: #d8bb8845;
-}
-.faq summary { min-height: 44px; padding-block: 10px; }
-@media (max-width: 800px) {
-  .hero { min-height: 0; padding-bottom: 26px; }
-  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-  .hero-art {
-    position: relative;
-    inset: auto;
-    transform: none;
-    width: min(100%, 480px);
-    height: auto;
-    aspect-ratio: 1;
-    margin: 24px auto 0;
-    opacity: 1;
-  }
-  .hero-art img { width: 184.46%; height: auto; left: -84.46%; top: -10.77%; }
-  .feature-strip { margin-top: 28px; width: 100%; padding-top: 0; }
-  .feature-strip p { text-wrap: balance; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .store, .language-card { transition: none; }
-  .store:hover, .store:active, .language-card:hover { transform: none; }
-}
-</style>
-
-<style id="practice-styles">
-.practice { padding-block: clamp(32px, 6vw, 72px); }
-.practice > p { color: var(--muted); max-width: 62ch; margin-top: 16px; }
-.practice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 24px; }
-.practice-card { padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: #15151e; }
-.practice-card p { margin-top: 14px; }
-.practice-card details { margin-top: 12px; }
-.practice-card summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--gold); }
-.practice-words { display: flex; flex-wrap: wrap; gap: 8px; }
-.practice-words span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; }
-@media (max-width: 650px) { .practice-grid { grid-template-columns: 1fr; } }
-</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunasoft.com.tr/#organization","name":"Lunasoft","url":"https://lunasoft.com.tr/","logo":"https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png","sameAs":["https://www.instagram.com/luna._reader/","https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"legalName":"LUNASOFT DİJİTAL HİZMETLER"},{"@type":"WebSite","@id":"https://lunasoft.com.tr/#website","name":"Luna Reader","url":"https://lunasoft.com.tr/","publisher":{"@id":"https://lunasoft.com.tr/#organization"}},{"@type":"SoftwareApplication","@id":"https://lunasoft.com.tr/#app","name":"Luna Reader","url":"https://lunasoft.com.tr/","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android","description":"ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。","image":"https://lunasoft.com.tr/luna/assets/Luna_logo_1024.png","downloadUrl":["https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"featureList":["物語と音声","タップで翻訳できる単語","音楽と歌詞の翻訳","学んでいる言語のニュース","ロシア語、英語、トルコ語、ドイツ語、スペイン語の学習コンテンツ"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"ダウンロードは無料です。任意の有料機能とサブスクリプションがあります。"},"publisher":{"@id":"https://lunasoft.com.tr/#organization"},"sameAs":["https://apps.apple.com/app/id6740998772","https://play.google.com/store/apps/details?id=com.luna.russianstories"],"softwareHelp":{"@type":"CreativeWork","url":"https://lunasoft.com.tr/support.html"}},{"@type":"WebPage","@id":"https://lunasoft.com.tr/ja/#page","url":"https://lunasoft.com.tr/ja/","name":"Luna Reader — 物語・音楽 & ニュースで言語を学ぶ","description":"ロシア語、英語、トルコ語、ドイツ語、スペイン語を、物語、音声、歌詞の翻訳、ニュースで学びましょう。Luna ReaderをiOSとAndroidでダウンロードできます。","inLanguage":"ja","isPartOf":{"@id":"https://lunasoft.com.tr/#website"},"about":{"@id":"https://lunasoft.com.tr/#app"}},{"@type":"FAQPage","@id":"https://lunasoft.com.tr/ja/#faq","inLanguage":"ja","isPartOf":{"@id":"https://lunasoft.com.tr/ja/#page"},"mainEntity":[{"@type":"Question","name":"Luna Reader とは？","acceptedAnswer":{"@type":"Answer","text":"Luna Reader は、読むことを中心にした iOS・Android 向けの語学アプリです。学んでいる言語でストーリーを読んで聴き、単語をタップして意味を確かめ、保存した単語を練習できます。"}},{"@type":"Question","name":"Luna Reader ではどの言語を学べますか？","acceptedAnswer":{"@type":"Answer","text":"ロシア語、英語、トルコ語、ドイツ語、スペイン語で読めます。アプリの表示と単語の翻訳は30以上の言語に対応しているので、どの文章もあなたの言語の翻訳と一緒に読めます。"}},{"@type":"Question","name":"Luna Reader は無料ですか？","acceptedAnswer":{"@type":"Answer","text":"Luna Reader は無料でダウンロードでき、どのレベルにも無料のストーリーがあります。Luna Premium は、もっと読みたい人向けの任意の月額・年額サブスクリプションです。"}},{"@type":"Question","name":"始めるにはどのくらいのレベルが必要ですか？","acceptedAnswer":{"@type":"Answer","text":"ストーリーは A1 からレベル別に分かれています。いま読める程度に合った文章を選び、楽に感じるようになったら次のレベルへ進みましょう。"}},{"@type":"Question","name":"単語の翻訳はどのように使いますか？","acceptedAnswer":{"@type":"Answer","text":"読みながら単語をタップすると、あなたの言語での意味が表示されます。単語を保存して、読んだストーリーから作られた単語カード、穴埋め、文の組み立て、リスニングの練習であとから復習できます。"}},{"@type":"Question","name":"歌やニュースでも学べますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ストーリーのほかに、翻訳された歌詞を追いながら歌を聴いたり、学んでいる言語でニュースを読んだりできます。"}},{"@type":"Question","name":"Luna Reader はどんな人向けですか？","acceptedAnswer":{"@type":"Answer","text":"ロシア語、英語、トルコ語、ドイツ語、スペイン語を読んで学びたいすべての人に向けたアプリです。A1 から始める人から、長めの文章でもっと練習したい人まで使えます。アプリと単語の翻訳は30以上の言語に対応しています。"}},{"@type":"Question","name":"Luna Reader は iOS と Android で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。iPhone・iPad は App Store から、Android は Google Play からダウンロードできます。"}}]}]}</script>
 <link rel="alternate" hreflang="en" href="https://lunasoft.com.tr/">
 <link rel="alternate" hreflang="tr" href="https://lunasoft.com.tr/tr/">
 <link rel="alternate" hreflang="ru" href="https://lunasoft.com.tr/ru/">
@@ -390,62 +310,211 @@ body { background: #07080c; }
 <link rel="alternate" hreflang="ko" href="https://lunasoft.com.tr/ko/">
 <link rel="alternate" hreflang="x-default" href="https://lunasoft.com.tr/">
 </head>
-<body>
+<body class="no-js">
 <noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=2013897989521001&ev=PageView&noscript=1"/></noscript>
+<script>document.body.classList.remove('no-js')</script>
 <p id="sr-status" class="sr-only" aria-live="polite"></p>
-<header class="header wrap"><a class="brand" href="#" aria-label="Luna Reader ホーム"><img src="../luna/assets/Luna_logo_180.png" width="42" height="42" alt="">Luna Reader</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="メニューを開く">☰</button><nav id="navigation" aria-label="メインナビゲーション"><a href="#features" data-i="features">機能</a><a href="#languages" data-i="languages">言語</a><a href="#stories" data-i="stories">無料の物語</a><a href="#journal" data-i="blog">ブログ</a><a href="#about" data-i="about">Luna Readerについて</a></nav><div class="header-actions"><label class="language-label"><span aria-hidden="true">◎</span><span class="sr-only">サイトの表示言語</span><select id="site-language" aria-label="サイトの表示言語"><option value="en" data-url=".././">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/" selected>日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="button small" href="#download" data-i="get">アプリを入手</a></div></header>
+<header class="gnav"><div class="wrap">
+<a class="brand" href="#" aria-label="Luna Reader ホーム"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">☰</button>
+<nav id="navigation" aria-label="メインナビゲーション"><a href="#read">読む</a><a href="#practice">練習</a><a href="#music">音楽とニュース</a><a href="#languages">言語</a><a href="#stories">試してみる</a><a href="#faq">よくある質問</a><div class="nav-langs" role="group" aria-label="サイトの表示言語"><span class="nav-langs-title" aria-hidden="true">◎ サイトの表示言語</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">サイトの表示言語</span><select id="site-language" aria-label="サイトの表示言語"><option value="en" data-url="../">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="./" selected>日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">アプリを入手</a></div>
+</div></header>
 <main>
-<section class="hero wrap"><div class="hero-copy"><h1 data-i="headline">読む。聴く。<br><em>練習する。</em></h1><p class="intro" data-i="intro">言語の旅を、ひとつのアプリで。物語、音楽、ニュースを通して言語に出会いましょう。読んで、聴いて、ひとつひとつの言葉の意味を見つけてください。</p><div class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','main',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','main',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>Google Play</strong></span></a></div><div class="feature-strip"><div><span>♧</span><p data-i="f1">毎日読める<br>物語</p></div><div><span>♬</span><p data-i="f2">音声付き<br>コンテンツ</p></div><div><span>文</span><p data-i="f3">タップで<br>翻訳</p></div><div><span>▥</span><p data-i="f4">自分のレベルで<br>学べる</p></div></div></div><div class="hero-art" role="img" aria-label="星柄の青い帽子をかぶり、魔法の本を読んでいる親しみやすい魔法使い"><img src="../luna/assets/design-reference.webp" alt="星柄の青い帽子をかぶり、魔法の本を読んでいる親しみやすい魔法使い" width="1199" height="1312" fetchpriority="high"></div></section>
-<section class="languages-section" id="languages"><div class="wrap"><div class="section-heading"><h2 data-i="explore">言語を選ぶ</h2><p data-i="exploreText">ロシア語、英語、トルコ語、ドイツ語、スペイン語を、引き込まれる物語で学べます。</p></div><div class="language-grid"><a class="language-card" href="learn/learn-russian-with-stories/" data-language="ru"><div class="landmark russian"></div><div class="card-copy"><span class="flag">🇷🇺</span><h3 data-i="russian">ロシア語を学ぶ</h3><p data-i="readListen">読む · 聴く · 発見する</p><span class="circle">↗</span></div></a><a class="language-card" href="learn/learn-english-with-stories/" data-language="en"><div class="landmark english"></div><div class="card-copy"><span class="flag">🇬🇧</span><h3 data-i="english">英語を学ぶ</h3><p data-i="readListen">読む · 聴く · 発見する</p><span class="circle">↗</span></div></a><a class="language-card" href="learn/learn-turkish-with-stories/" data-language="tr"><div class="landmark turkish"></div><div class="card-copy"><span class="flag">🇹🇷</span><h3 data-i="turkish">トルコ語を学ぶ</h3><p data-i="readListen">読む · 聴く · 発見する</p><span class="circle">↗</span></div></a><a class="language-card" href="learn/learn-german-with-stories/" data-language="de"><div class="landmark german"></div><div class="card-copy"><span class="flag">🇩🇪</span><h3 data-i="german">ドイツ語を学ぶ</h3><p data-i="readListen">読む · 聴く · 発見する</p><span class="circle">↗</span></div></a><a class="language-card" href="learn/learn-spanish-with-stories/" data-language="es"><div class="landmark spanish" aria-hidden="true"><span>¡Hola!</span></div><div class="card-copy"><span class="flag">🇪🇸</span><h3 data-i="spanish">スペイン語を学ぶ</h3><p data-i="readListen">読む · 聴く · 発見する</p><span class="circle">↗</span></div></a></div></section>
-<nav class="feature-jump wrap" aria-label="アプリの機能を見る"><a href="#features" data-i="jumpStories">物語と音声</a><a href="#music" data-i="jumpMusic">音楽と歌詞</a><a href="#news" data-i="jumpNews">ニュースと読みもの</a></nav><section class="experience wrap" id="features"><div class="reading-mascot" role="img" aria-label="絵本を読んでいるLunaの魔法使い"></div><div class="experience-copy"><span class="eyebrow" data-i="magic">毎日、少しずつ</span><h2 data-i="featureTitle">物語に夢中になる。<br>自分の言葉が見つかる。</h2><p data-i="featureText">物語を追い、言葉の響きに耳を傾け、少し助けがほしいときは単語をタップ。読むことを、毎日の暮らしの一部にしましょう。</p><div class="feature-detail"><span>01</span><div><h3 data-i="featureOne">好奇心のままに読む</h3><p data-i="featureOneText">物語をひとつずつ読みながら、文脈の中で言葉に出会えます。</p></div></div><div class="feature-detail"><span>02</span><div><h3 data-i="featureTwo">読みながら聴く</h3><p data-i="featureTwoText">ページの上の言葉と、その音を結びつけましょう。</p></div></div><a class="text-link" href="learn/learn-russian-with-stories/" data-i="start">次の章を始めましょう</a></div></section>
-
-<section class="feature-showcase music-feature wrap" id="music">
-  <div class="showcase-copy"><span class="eyebrow" data-i="musicEyebrow">言葉にはリズムがある</span>
-    <h2 data-i="musicTitle">お気に入りの曲に、<br>まったく新しい意味を。</h2>
-    <p data-i="musicText">音楽を聴きながら、歌詞を翻訳できます。大好きな曲の言葉が何を意味しているのか、確かめてみましょう。</p>
-    <div class="feature-pills"><span data-i="musicPill1">音楽を聴く</span><span data-i="musicPill2">歌詞を翻訳する</span></div>
-    <div class="lyric-preview"><span class="preview-label" data-i="lyricLabel">たとえば、こんなふうに</span><p>“Every day, a new beginning.”</p><p class="lyric-translation">“毎日が、新しい始まり。”</p><span class="preview-note" data-i="lyricNote">これは説明用のフレーズで、アプリのスクリーンショットではありません。</span></div>
-    <a class="text-link" href="learn/learn-languages-with-music/" data-i="musicCta">音楽で学ぶ楽しさを見つける</a>
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><img src="../luna/assets/Luna_logo_180.png" width="34" height="34" alt="">Luna Reader</span>
+    <h1 class="headline">読む。聴く。<br><span class="grad">練習する。</span></h1>
+    <p class="lead">語学の旅を、ひとつのアプリで。<strong>ロシア語・英語・トルコ語・ドイツ語・スペイン語</strong>のストーリーを読んで聴き、気になる単語をタップすれば意味がわかります。</p>
+    <div>
+<div class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','main',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','main',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>Google Play</strong></span></a></div>
+    </div>
   </div>
-  <figure class="showcase-art"><img src="../luna/assets/wizard-music.webp" srcset="../luna/assets/wizard-music-640.webp 640w, ../luna/assets/wizard-music-800.webp 800w, ../luna/assets/wizard-music.webp 1254w" sizes="(max-width: 800px) 92vw, 500px" width="1254" height="1254" loading="lazy" decoding="async" alt="ヘッドホンで音楽を聴きながらスマートフォンを持っているLunaの魔法使い"></figure>
-</section>
-<section class="feature-showcase news-feature wrap" id="news">
-  <figure class="showcase-art"><img src="../luna/assets/wizard-news.webp" srcset="../luna/assets/wizard-news-640.webp 640w, ../luna/assets/wizard-news-800.webp 800w, ../luna/assets/wizard-news.webp 1254w" sizes="(max-width: 800px) 92vw, 500px" width="1254" height="1254" loading="lazy" decoding="async" alt="新聞を読んでいる同じLunaの魔法使い"></figure>
-  <div class="showcase-copy"><span class="eyebrow" data-i="newsEyebrow">世界の新しい見方</span>
-    <h2 data-i="newsTitle">世界を読もう。<br>いま学んでいる言語で。</h2>
-    <p data-i="newsText">学んでいる言語でニュースを読みましょう。関心のある話題を、毎日の読む練習に取り入れられます。</p>
-    <div class="feature-pills"><span data-i="newsPill1">ニュースを読む</span><span data-i="newsPill2">文脈の中で学ぶ</span></div>
-    <div class="news-note"><span aria-hidden="true">◎</span><p data-i="newsNote">物語は、あなたを新しい世界へつなぎます。ニュースは、いまのこの世界へつなぎます。</p></div>
-    <a class="text-link" href="learn/learn-english-with-news/" data-i="newsCta">Lunaでニュースを読んでみる</a>
+  <div class="hero-stage" aria-hidden="true">
+    <div class="phone p-left"><img src="../luna/assets/app/reader-night.webp" srcset="../luna/assets/app/reader-night-390.webp 390w, ../luna/assets/app/reader-night-520.webp 520w, ../luna/assets/app/reader-night.webp 780w" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="phone p-center glow"><img src="../luna/assets/app/library.webp" srcset="../luna/assets/app/library-390.webp 390w, ../luna/assets/app/library-520.webp 520w, ../luna/assets/app/library.webp 780w" sizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" width="780" height="1696" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="phone p-right"><img src="../luna/assets/app/practice.webp" srcset="../luna/assets/app/practice-390.webp 390w, ../luna/assets/app/practice-520.webp 520w, ../luna/assets/app/practice.webp 780w" sizes="(max-width:700px) 36vw, (max-width:1240px) 19vw, 236px" width="780" height="1696" alt="" decoding="async"></div>
+    <div class="hero-fade"></div>
   </div>
 </section>
-<section class="stories-section wrap" id="stories"><div class="section-heading"><span class="eyebrow" data-i="try">Lunaをちょっと体験</span><h2 data-i="storyTitle">あなたの最初の物語は、ここから始まります。</h2><p data-i="storyText">短い読みもののサンプルを試してみましょう。ハイライトされた単語を選ぶと、意味が表示されます。</p></div><div class="story-tabs" role="group" aria-label="物語の言語"><button class="active" data-story="en" aria-pressed="true">English</button><button data-story="tr" aria-pressed="false">Türkçe</button><button data-story="ru" aria-pressed="false">Русский</button><button data-story="de" aria-pressed="false">Deutsch</button><button data-story="es" aria-pressed="false">Español</button></div><article class="reading-card"><div class="reading-meta"><span data-i="sample">インタラクティブな読書サンプル</span><span>☾</span></div><h3 id="story-name">The little bookshop</h3><p id="story-body" lang="en">Every morning, Anna walks past a small bookshop. Today, the door is open. Inside, she finds a story about a distant city. She sits by the window and begins to read.</p><div id="translation" role="status" aria-live="polite" data-i="hint">ハイライトされた単語をタップして、意味を確かめましょう。</div></article></section>
-<section class="wrap practice" id="exercises">
-  <h2>読んだことを実際に使ってみる</h2>
-  <p>Luna Readerで読んだ物語をもとに、抜けている単語を埋めたり、文を組み立てたりできます。下の短いロシア語の例を2つ試してみてください。</p>
-  <div class="practice-grid">
-    <article class="practice-card">
+<section class="statement" id="read"><span id="features" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="h2 rv">豊富なライブラリー。<br><span class="grad">あなたのレベルで。</span></h2>
+    <p class="lead rv d1">ストーリーは初級から上級までレベル別に分かれています。短くやさしい文章から始めて、読むのが楽になったら次のレベルへ進みましょう。</p>
+    <div class="levels rv d2" aria-label="ストーリーのレベル"><span>A1–A2</span><span>B1–B2</span><span>C1–C2</span></div>
+    <div class="levels-caption rv d2" aria-hidden="true"><span>初級</span><span>中級</span><span>上級</span></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div class="split-copy">
+      <span class="eyebrow rv">タップで翻訳</span>
+      <h2 class="h2 rv d1">単語をタップ。<br>そのまま読み進める。</h2>
+      <p class="lead rv d2">意味は、その単語が出てきた文と一緒に、読んでいる場所にそのまま表示されます。アプリを切り替える必要も、読んでいた場所を見失うこともありません。</p>
+      <ul class="points">
+        <li class="rv"><span class="ic" aria-hidden="true">🔊</span><div><b>聴く</b><span>単語を再生して発音を確かめましょう。</span></div></li>
+        <li class="rv d1"><span class="ic" aria-hidden="true">＋</span><div><b>保存する</b><span>単語やフレーズをマイ単語に追加して、あとで練習できます。</span></div></li>
+        <li class="rv d2"><span class="ic" aria-hidden="true">✓</span><div><b>知っている単語をマーク</b><span>すでに知っている単語を Luna に伝えましょう。</span></div></li>
+      </ul>
+    </div>
+    <div class="split-media rv d1"><div class="phone glow"><img src="../luna/assets/app/word-night.webp" srcset="../luna/assets/app/word-night-390.webp 390w, ../luna/assets/app/word-night-520.webp 520w, ../luna/assets/app/word-night.webp 780w" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader：ストーリー中のロシア語の単語 физик をタップすると意味（physicist）が表示され、再生、フレーズの保存、マイ単語への追加ボタンが並ぶ画面"></div></div>
+  </div>
+</section>
+<section class="sec light">
+  <div class="wrap split rev">
+    <div class="split-copy">
+      <span class="eyebrow rv" style="color:#8a5a12">読んで聴く</span>
+      <h2 class="h2 rv d1">ストーリーを<br>読みながら聴く。</h2>
+      <p class="lead rv d2">すべてのストーリーに音声があります。読み上げ中の文がハイライトされるので、目と耳が一緒に進みます。難しい箇所があれば、<strong>翻訳をオン</strong>にすると、各段落のすぐ下に意味が表示されます。</p>
+      <ul class="points">
+        <li class="rv"><span class="ic" aria-hidden="true">▶︎</span><div><b>すべてのストーリーに音声</b><span>10秒戻したり、再生速度を変えたりできます。</span></div></li>
+        <li class="rv d1"><span class="ic" aria-hidden="true">文</span><div><b>段落翻訳</b><span>ワンタップで段落全体をあなたの言語で表示。</span></div></li>
+        <li class="rv d2"><span class="ic" aria-hidden="true">Aa</span><div><b>自分好みに読む</b><span>5つの読書テーマと、調整できる文字サイズ。</span></div></li>
+      </ul>
+    </div>
+    <div class="split-media rv d1"><div class="phone"><img src="../luna/assets/app/translate.webp" srcset="../luna/assets/app/translate-390.webp 390w, ../luna/assets/app/translate-520.webp 520w, ../luna/assets/app/translate.webp 780w" sizes="(max-width:700px) 66vw, 332px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader：リチャード・ファインマンについてのロシア語のストーリー。各段落の下に英語訳があり、画面下部に音声プレーヤーがある"></div></div>
+  </div>
+</section>
+<section class="sec" id="practice">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">練習</span>
+      <h2 class="h2 rv d1">読んだものが、<br><span class="grad">そのまま練習に。</span></h2>
+      <p class="lead rv d2">ストーリーを読み終えると、いま読んだ文章から作られた練習問題が用意されています。保存した単語は、覚えるまで繰り返し出てきます。</p>
+    </div>
+    <div class="bento">
+      <article class="tile w3 rv">
+        <span class="tag">あなたのストーリーから</span>
+        <h3>文を組み立てる。</h3>
+        <p>単語を正しい順番に並べて、ストーリーの文を組み立て直しましょう。穴埋めや段落の並べ替えの練習もあります。</p>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/build-sentence.webp" srcset="../luna/assets/app/build-sentence-390.webp 390w, ../luna/assets/app/build-sentence-520.webp 520w, ../luna/assets/app/build-sentence.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader の文の組み立て練習：単語タイルを使ってストーリーのロシア語の文を組み立て直す画面"></div></div>
+      </article>
+      <article class="tile w3 rv d1">
+        <span class="tag">マイ単語</span>
+        <h3>保存した単語を、わかりやすく整理。</h3>
+        <p>復習するもの、もう少しで覚えられるもの、覚えたものがひと目でわかります。単語カード、クイズ、マッチング、リスニングで練習できます。</p>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/mywords.webp" srcset="../luna/assets/app/mywords-390.webp 390w, ../luna/assets/app/mywords-520.webp 520w, ../luna/assets/app/mywords.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader のマイ単語画面。復習、もう少し、覚えたのグループと、単語カード、クイズ、マッチング、リスニングのモードがある"></div></div>
+      </article>
+      <article class="tile w3 rv">
+        <span class="tag">単語カード</span>
+        <h3>見る。聴く。覚える。</h3>
+        <p>各カードには単語と例文が表示されます。タップして意味を確認し、覚えた度合いをマークしましょう。</p>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/flashcard.webp" srcset="../luna/assets/app/flashcard-390.webp 390w, ../luna/assets/app/flashcard-520.webp 520w, ../luna/assets/app/flashcard.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="ロシア語の単語 под と例文 Кошка спит под столом を表示した Luna Reader の単語カード"></div></div>
+      </article>
+      <article class="tile w3 rv d1">
+        <span class="tag">ロシア語文法</span>
+        <h3>文法を、ひとつずつ。</h3>
+        <p>ロシア語の文法練習はトピックとレベル別に整理されているので、次に何を練習すればいいかがわかります。</p>
+        <div class="shot"><div class="phone"><img src="../luna/assets/app/grammar.webp" srcset="../luna/assets/app/grammar-390.webp 390w, ../luna/assets/app/grammar-520.webp 520w, ../luna/assets/app/grammar.webp 780w" sizes="(max-width:700px) 56vw, 293px" width="780" height="1696" loading="lazy" decoding="async" alt="Luna Reader の B2 レベルのロシア語文法トピック（能動形動詞、被動形動詞など）"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec-tight" id="music">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">ストーリーのその先へ</span>
+      <h2 class="h2 rv d1">歌とニュースも、<br>学んでいる言語で。</h2>
+    </div>
+    <div class="media-grid">
+      <article class="media-card rv" id="music-card">
+        <div class="copy">
+          <h3>お気に入りの歌に、<br><span class="grad">まったく新しい意味を。</span></h3>
+          <p>音楽を聴きながら、歌詞とその翻訳を追いかけましょう。</p>
+          <a class="link" href="learn/learn-languages-with-music/">音楽で学ぶ</a>
+        </div>
+        <img src="../luna/assets/wizard-music.webp" srcset="../luna/assets/wizard-music-640.webp 640w, ../luna/assets/wizard-music-800.webp 800w, ../luna/assets/wizard-music.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="ヘッドホンで音楽を聴く Luna の魔法使い">
+      </article>
+      <article class="media-card rv d1" id="news">
+        <div class="copy">
+          <h3>世界を読む。<br><span class="grad-blue">一語ずつ。</span></h3>
+          <p>学んでいる言語でニュースを読み、ストーリーと同じように気になる単語をタップできます。</p>
+          <a class="link" href="learn/learn-english-with-news/">Luna でニュースを読む</a>
+        </div>
+        <img src="../luna/assets/wizard-news.webp" srcset="../luna/assets/wizard-news-640.webp 640w, ../luna/assets/wizard-news-800.webp 800w, ../luna/assets/wizard-news.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="新聞を読む Luna の魔法使い">
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec light" id="languages">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2 rv">5つの言語。<br>翻訳言語は30以上。</h2>
+      <p class="lead rv d1">ロシア語・英語・トルコ語・ドイツ語・スペイン語で読めて、アプリと単語の翻訳は30以上の言語に対応しています。</p>
+    </div>
+    <div class="lang-grid">
+      <a class="lang-card rv" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>ロシア語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d1" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>英語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d2" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>トルコ語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>ドイツ語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>スペイン語を学ぶ</h3><span class="go">見てみる ›</span></a>
+    </div>
+  </div>
+</section>
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">ここで試す</span>
+      <h2 class="h2 rv d1">はじめてのストーリーが、<br>ここから始まる。</h2>
+      <p class="lead rv d2">短い読み物のサンプルです。ハイライトされた単語を選ぶと意味が表示されます。</p>
+    </div>
+    <div class="try rv">
+      <div class="story-tabs" role="group" aria-label="物語の言語"><button class="active" data-story="en" aria-pressed="true">English</button><button data-story="tr" aria-pressed="false">Türkçe</button><button data-story="ru" aria-pressed="false">Русский</button><button data-story="de" aria-pressed="false">Deutsch</button><button data-story="es" aria-pressed="false">Español</button></div>
+      <div class="reading-meta"><span>インタラクティブな読み物サンプル</span><span aria-hidden="true">☾</span></div>
+      <h3 id="story-name">The little bookshop</h3>
+      <p id="story-body" lang="en">Every morning, Anna walks past a small bookshop. Today, the door is open. Inside, she finds a story about a distant city. She sits by the window and begins to read.</p>
+      <div id="translation" role="status" aria-live="polite">ハイライトされた単語をタップして、意味を確かめましょう。</div>
+    </div>
+<div class="practice-grid" id="exercises">
+    <article class="practice-card rv">
       <h3>穴埋め</h3>
       <p lang="ru">Анна ___ книгу.</p>
       <p>アンナは本を読んでいます。</p>
       <details><summary>答えを見る</summary><p lang="ru">Анна <strong>читает</strong> книгу.</p></details>
     </article>
-    <article class="practice-card">
+    <article class="practice-card rv d1">
       <h3>文の組み立て</h3>
       <p>単語を並べ替えて「私は家で読みます。」という文を作りましょう。</p>
       <p class="practice-words" lang="ru"><span>дома</span><span>читаю</span><span>Я</span></p>
       <details><summary>答えを見る</summary><p lang="ru"><strong>Я читаю дома.</strong></p></details>
     </article>
   </div>
-  <a class="text-link" href="#download">Luna Readerで練習問題を試す</a>
+  </div>
 </section>
-<section class="journal wrap" id="journal"><div><span class="eyebrow">LUNAジャーナル</span><h2 data-i="journalTitle">小さな習慣。新しい世界。</h2></div><details><summary data-i="tip1">毎日の読書習慣をつくるには</summary><p data-i="tip1Text">短い物語と、一日の中の決まった時間を選びましょう。少しだけ読んで、また明日戻ってくる。すべての単語を理解しようとするより、物語を楽しむことを大切にしてください。</p></details><details><summary data-i="tip2">読むことと聴くことを組み合わせる</summary><p data-i="tip2Text">まず一節を読み、それから音声を聴きながら文字を追いましょう。気に入った文に戻って、自分のペースで声に出してみてください。</p></details></section>
-<section class="about wrap" id="about"><img src="../luna/assets/Luna_logo_180.png" width="56" height="56" alt="Luna Reader"><h2 data-i="aboutTitle">物語の世界を、ポケットの中に。</h2><p data-i="aboutText">Luna Readerは、物語、音声、単語の翻訳をひとつにまとめました。楽しめるものを通して、言語の世界を探ることができます。</p></section>
-<section class="journal faq wrap" id="faq"><div><span class="eyebrow">よくある質問</span><h2>Luna Readerについての質問</h2></div><details><summary>Luna Readerとは何ですか？</summary><p>Luna Readerは、読むことを中心にしたiOS・Android向けの言語学習アプリです。学んでいる言語で物語を読んで聴き、どの単語でもタップして意味を確認し、保存した単語を練習できます。</p></details><details><summary>Luna Readerではどの言語を学べますか？</summary><p>ロシア語、英語、トルコ語、ドイツ語、スペイン語で読むことができます。アプリの画面表示と単語の翻訳は30以上の言語に対応しているので、あなたの言語の訳を見ながらそれぞれの文章を読み進められます。</p></details><details><summary>Luna Readerは無料ですか？</summary><p>Luna Readerは無料でダウンロードでき、すべてのレベルに無料の物語が含まれています。Luna Premiumは、もっと読みたい方のための任意の月額または年額サブスクリプションです。</p></details><details><summary>どのレベルから始められますか？</summary><p>物語はA1から始まるレベル別に分かれています。いまの自分が読める文章を選び、楽に読めるようになってきたら次のレベルに進みましょう。</p></details><details><summary>単語の翻訳はどのように使いますか？</summary><p>読んでいる途中で単語をタップすると、あなたの言語で意味が表示されます。単語は保存でき、読んだ物語から作られるフラッシュカード、穴埋め、文の組み立て、リスニングの練習問題であとから復習できます。</p></details><details><summary>歌やニュースでも学べますか？</summary><p>はい。物語のほかに、翻訳された歌詞を追いながら歌を聴いたり、学んでいる言語でニュースを読んだりできます。</p></details><details><summary>Luna Readerはどんな人に向いていますか？</summary><p>ロシア語、英語、トルコ語、ドイツ語、スペイン語を読みながら学びたいすべての人に向いています。A1レベルから始める人から、長めの文章で練習したい人まで使えます。アプリと単語の翻訳は30以上の言語に対応しています。</p></details><details><summary>Luna ReaderはiOSとAndroidで使えますか？</summary><p>はい。iPhoneとiPadはApp Storeから、AndroidはGoogle PlayからLuna Readerをダウンロードできます。</p></details></section>
-<section class="download wrap" id="download"><span class="eyebrow" data-i="next">次の章があなたを待っています</span><h2 data-i="downloadTitle">あなたの物語を始めましょう。</h2><p data-i="downloadText">Luna ReaderはApp StoreとGoogle Playで入手できます。</p><div id="download-links" class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','footer',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','footer',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>Google Play</strong></span></a></div><p class="download-note">ダウンロードは無料です。任意の有料機能とサブスクリプションがあります。</p></section>
-<p class="tracking-notice">このページでは、アクセス解析と広告効果の測定のためにCookieを使用しています。 <a href="../privacy.html">プライバシーポリシー</a></p><section class="seo-guides wrap"><h2>学び方を探す</h2><p>読む、聴く、文脈の中で言葉に出会うための実践的なアイデア。</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>大好きな曲で言語を学ぶ</h3><p>Luna Readerで音楽を聴き、歌詞を翻訳しましょう。言葉と意味と発音を結びつける、シンプルなリスニングの習慣を紹介します。</p></a><a href="learn/learn-english-with-news/"><h3>英語のニュースを読む練習に取り入れる</h3><p>Luna Readerで英語のニュースを読み、無理なく続けられる毎日の読書習慣をつくりましょう。話題の選び方と、文脈の中で単語を理解する方法を紹介します。</p></a><a href="learn/learn-russian-with-stories/"><h3>ロシア語の物語を、一文ずつ読む</h3><p>Luna Readerで、音声とタップで翻訳できる単語を使ってロシア語の物語を読んでみましょう。短いオリジナルの読書サンプルと、実践的な学習の進め方を紹介します。</p></a><a href="learn/learn-turkish-with-stories/"><h3>トルコ語の物語を読んで、言葉の成り立ちを知る</h3><p>Luna Readerでトルコ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-english-with-stories/"><h3>英語の物語を読んで、言葉の響きを聴く</h3><p>Luna Readerで英語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-german-with-stories/"><h3>ドイツ語の物語を読んで、長い単語を分解する</h3><p>Luna Readerでドイツ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-spanish-with-stories/"><h3>スペイン語の物語を読んで、動詞の変化を見る</h3><p>Luna Readerでスペイン語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a></div></section></main><footer class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="30" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html" data-i="privacy">プライバシーポリシー</a><nav class="locale-links" aria-label="サイトの表示言語"><a data-locale-link href=".././" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></footer>
-
+<section class="sec light" id="faq"><span id="about" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="h2 center rv">質問と答え。</h2>
+    <div class="faq">
+<details><summary>Luna Reader とは？</summary><p>Luna Reader は、読むことを中心にした iOS・Android 向けの語学アプリです。学んでいる言語でストーリーを読んで聴き、単語をタップして意味を確かめ、保存した単語を練習できます。</p></details><details><summary>Luna Reader ではどの言語を学べますか？</summary><p>ロシア語、英語、トルコ語、ドイツ語、スペイン語で読めます。アプリの表示と単語の翻訳は30以上の言語に対応しているので、どの文章もあなたの言語の翻訳と一緒に読めます。</p></details><details><summary>Luna Reader は無料ですか？</summary><p>Luna Reader は無料でダウンロードでき、どのレベルにも無料のストーリーがあります。Luna Premium は、もっと読みたい人向けの任意の月額・年額サブスクリプションです。</p></details><details><summary>始めるにはどのくらいのレベルが必要ですか？</summary><p>ストーリーは A1 からレベル別に分かれています。いま読める程度に合った文章を選び、楽に感じるようになったら次のレベルへ進みましょう。</p></details><details><summary>単語の翻訳はどのように使いますか？</summary><p>読みながら単語をタップすると、あなたの言語での意味が表示されます。単語を保存して、読んだストーリーから作られた単語カード、穴埋め、文の組み立て、リスニングの練習であとから復習できます。</p></details><details><summary>歌やニュースでも学べますか？</summary><p>はい。ストーリーのほかに、翻訳された歌詞を追いながら歌を聴いたり、学んでいる言語でニュースを読んだりできます。</p></details><details><summary>Luna Reader はどんな人向けですか？</summary><p>ロシア語、英語、トルコ語、ドイツ語、スペイン語を読んで学びたいすべての人に向けたアプリです。A1 から始める人から、長めの文章でもっと練習したい人まで使えます。アプリと単語の翻訳は30以上の言語に対応しています。</p></details><details><summary>Luna Reader は iOS と Android で使えますか？</summary><p>はい。iPhone・iPad は App Store から、Android は Google Play からダウンロードできます。</p></details>
+    </div>
+  </div>
+</section>
+<section class="final" id="download">
+  <div class="wrap">
+    <img class="logo rv" src="../luna/assets/Luna_logo_180.png" width="96" height="96" alt="Luna Reader">
+    <h2 class="headline rv d1">あなたのストーリーを、<br><span class="grad">はじめよう。</span></h2>
+    <p class="lead rv d2">Luna ReaderはApp StoreとGoogle Playで入手できます。</p>
+    <div class="rv d3">
+<div id="download-links" class="store-links"><a class="badge store apple" data-store="ios" href="https://apps.apple.com/app/id6740998772?pt=10625926&amp;ct=web_nojs&amp;mt=8"  onclick="return openStoreFromLink('AppStore','footer',this);"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M16 5c1.6-1.8 1.5-3.6 1.4-4.2-1.5.1-3.3 1-4.3 2.2-1.1 1.3-1.8 2.8-1.6 4.2 1.7.1 3.3-.7 4.5-2.2ZM20 15c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.2 0-4.3 1.3-5.4 3.2-2.3 4 .6 10 2.8 13.2 1.1 1.5 2.3 3.1 3.9 3 1.5-.1 2.1-1 4-1s2.4 1 4.1 1c1.7 0 2.8-1.5 3.8-3 .9-1.2 1.5-2.6 1.8-3.3-3.5-1.4-4.4-4.4-4.4-6.1Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>App Store</strong></span></a><a class="badge store play" data-store="android" href="https://play.google.com/store/apps/details?id=com.luna.russianstories&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dno_js"  onclick="return openStoreFromLink('GooglePlay','footer',this);"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#d9e4ed" d="M1 1 18 17 1 33Z"/><path fill="#fff" d="m1 1 22 12-5 4Z"/><path fill="#b1b7c1" d="m1 33 22-12-5-4Z"/><path fill="#ead6b2" d="m18 17 5-4 6 4-6 4Z"/></svg><span><small><span class="default">ダウンロードは</span><span class="opening">開いています…</span></small><strong>Google Play</strong></span></a></div>
+    </div>
+    <p class="fine">ダウンロードは無料です。任意の有料機能とサブスクリプションがあります。</p>
+  </div>
+</section>
+<section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
+<h2>学び方を探す</h2><p>読む、聴く、文脈の中で言葉に出会うための実践的なアイデア。</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>大好きな曲で言語を学ぶ</h3><p>Luna Readerで音楽を聴き、歌詞を翻訳しましょう。言葉と意味と発音を結びつける、シンプルなリスニングの習慣を紹介します。</p></a><a href="learn/learn-english-with-news/"><h3>英語のニュースを読む練習に取り入れる</h3><p>Luna Readerで英語のニュースを読み、無理なく続けられる毎日の読書習慣をつくりましょう。話題の選び方と、文脈の中で単語を理解する方法を紹介します。</p></a><a href="learn/learn-russian-with-stories/"><h3>ロシア語の物語を、一文ずつ読む</h3><p>Luna Readerで、音声とタップで翻訳できる単語を使ってロシア語の物語を読んでみましょう。短いオリジナルの読書サンプルと、実践的な学習の進め方を紹介します。</p></a><a href="learn/learn-turkish-with-stories/"><h3>トルコ語の物語を読んで、言葉の成り立ちを知る</h3><p>Luna Readerでトルコ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-english-with-stories/"><h3>英語の物語を読んで、言葉の響きを聴く</h3><p>Luna Readerで英語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-german-with-stories/"><h3>ドイツ語の物語を読んで、長い単語を分解する</h3><p>Luna Readerでドイツ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-spanish-with-stories/"><h3>スペイン語の物語を読んで、動詞の変化を見る</h3><p>Luna Readerでスペイン語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a></div>
+</div></section>
+<p class="tracking-notice">このページでは、アクセス解析と広告効果の測定のためにCookieを使用しています。 <a href="../privacy.html">プライバシーポリシー</a></p>
+</main>
+<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">プライバシーポリシー</a><a href="../support.html">サポート</a><nav class="locale-links" aria-label="サイトの表示言語"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 <!-- Page locale for ad measurement and UI -->
 <script>
 var adLang = window.location.search.match(/[?&]lang=(tr|en|ru)(?:&|$)/i);
@@ -540,7 +609,6 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   // Reuse the id the <head> already handed to fbq('init') so pixel and CAPI always carry the
   // SAME external_id — even when localStorage.setItem throws and nothing was persisted.
   window.__lunaEid = window.__lunaEid || getExternalId();
-
   function sendCAPI(eventName, eventId, extra){
     try {
       var payload = {
@@ -607,7 +675,6 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   // openStoreFromLink + openStore are defined EARLY in the <head> so a tap that lands
   // before this script runs still opens the store. On iOS they fire itms-apps://, which
   // iOS routes to the App Store app itself — never a web page inside the in-app browser.
-
   try {
     var pvId = 'pv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
     if (window.fbq) fbq('track', 'PageView', {}, { eventID: pvId });
@@ -615,10 +682,7 @@ try { localStorage.setItem('luna_lang', window.__lunaLang); } catch(e){}
   } catch(e){}
 })();
 </script>
-
-
-
-<script src="../luna/seo-navigation.js"></script>
-<script src="../luna/redesign-ui.js"></script>
+<script src="../luna/seo-navigation.js?v=9bc0f035a3"></script>
+<script src="../luna/redesign-ui.js?v=c7af8604f0"></script>
 </body>
 </html>

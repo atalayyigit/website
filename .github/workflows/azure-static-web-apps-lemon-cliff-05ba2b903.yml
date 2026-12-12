@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Pages match site-src (homepages + guides are generated)
+        run: node site-src/build.mjs --check
       - name: Page checks (head, hreflang, fragments, redirects)
         run: node .github/site-checks/check-pages.mjs
       - name: CAPI checks (Meta stubbed, nothing is sent)
