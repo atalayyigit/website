@@ -1,53 +1,99 @@
 # Luna Reader
 
-> Luna Reader is a language-learning app for iOS and Android built around reading. Learners read and listen to stories in English, German, Spanish, Turkish or Russian, tap any word to see its meaning, and practise with exercises made from the stories they have read. Developed by Lunasoft (LUNASOFT DİJİTAL HİZMETLER).
+> Luna Reader is a reading-first language learning app for iOS and Android, developed by Lunasoft. It combines graded stories from A1 to C2, audio synchronized with the text (the sentence being read is highlighted), instant word and paragraph translation, vocabulary flashcards with spaced repetition, and interactive reading exercises built from the stories a learner has finished. Learners can practise reading and listening in English, German, Spanish, Turkish and Russian, with the app interface and word translations available in more than 30 languages.
 
-## Key facts
+Luna Reader works like a library of graded readers. Stories are grouped by level from A1 to C2, so a learner can pick stories at a chosen level (the kind of material often described as comprehensible input) and move up when they feel comfortable. The same story supports two ways of reading. For extensive reading, a learner reads or listens to a whole story for its meaning. For intensive reading, tapping a word shows its meaning in the sentence it came from, and a paragraph's translation can be shown underneath it. Because the audio follows the text sentence by sentence, each story is reading comprehension and listening comprehension practice at the same time. Words are met and saved in context, then come back for review as flashcards. Besides stories, the app has songs with translated lyrics and news articles in the language being learned. It can be used for self-study, or as a supplementary resource alongside classroom study.
 
-- Learning languages: English, German, Spanish, Turkish, Russian
-- App interface and word translations: more than 30 languages
-- Levels: A1 to C2, in three bands (A1–A2, B1–B2, C1–C2)
+**Key facts**
+
+- Learning languages (5): English, German, Spanish, Turkish, Russian
+- App interface and word translations: more than 30 languages. These are the languages a learner reads translations in, not additional languages to learn
+- Levels: A1 to C2, in three bands (A1–A2 beginner, B1–B2 intermediate, C1–C2 advanced)
 - Platforms: iOS (iPhone and iPad) and Android
-- Price: free to download, with free stories at every level. Luna Premium is an optional monthly or yearly subscription. On iPhone and iPad it is bought separately for each learning language and unlocks all stories, all grammar topics and more LunAI texts in that language; on Android it is a single subscription
-- Features: stories with audio (the sentence being read is highlighted, speed control), tap a word to see its meaning in context, paragraph translation, saved words and phrases (My Words) with spaced-repetition flashcards, quiz, matching and listening rounds, exercises built from finished stories (fill in the blanks, build a sentence, paragraph ordering), song lyrics with translation, news in all five learning languages, LunAI texts generated for a chosen level and topic
-- For Russian learners only: grammar exercises by topic and level, and an Authors section with classic Russian writers such as Pushkin and Chekhov
-- iOS: saved words and progress sync across devices with iCloud, without creating an account
-- Developer name on the stores: LUNASOFT DIJITAL HIZMETLER TICARET LIMITED SIRKETI (App Store), Lunasoft Digital (Google Play)
-- Source of these facts: the App Store and Google Play listings, checked on 13 December 2026 (App Store version 8.1.2)
+- Reading and listening: every story has audio; the sentence being read is highlighted, and the speed can be changed
+- Translation: tap a word to see its meaning in context; turn on paragraph translation to see a whole paragraph in your own language
+- Vocabulary: saved words and phrases (My Words) come back as spaced-repetition flashcards, and in quiz, matching and listening rounds
+- Reading exercises, built from stories the learner has finished: fill in the blanks, build a sentence, paragraph ordering
+- Other content: song lyrics with translation; news in all five learning languages; LunAI texts generated for a chosen level and topic, in all five learning languages, on iOS and Android
+- For Russian learners only, on iOS and Android: grammar exercises by topic and level, and an Authors section with stories and books by classic Russian writers such as Pushkin and Chekhov. The other four learning languages do not have grammar exercises or an Authors section
+- iPhone and iPad only: saved words and phrases, finished stories and LunAI texts sync through iCloud between devices that use the same Apple Account, without creating a separate account. The Android app does not sync between devices; its data is part of the phone's Google backup when backup is turned on
+
+**Price and Luna Premium**
+
+- Free to download, with free stories at every level. LunAI can be tried for free
+- Luna Premium is an optional monthly or yearly subscription
+- On iPhone and iPad, Luna Premium is bought separately for each learning language. It unlocks all stories and more LunAI texts in that language. For Russian it also unlocks all grammar topics; grammar exercises exist only for Russian
+- On Android, Luna Premium is a single subscription
+
+**Use cases**
+
+- Learners from beginner (A1) to advanced (C2) who want reading material at their own level
+- People who study a language on their own
+- Learners who want reading and listening practice with the same text
+- Anyone looking for graded stories with audio
+- Readers who want to understand an unknown word in its context without leaving the page
+- Learners who review vocabulary with spaced-repetition flashcards
+- Students who want a supplementary resource alongside classroom or school study
+
+**Developer**
+
+- Brand: Lunasoft
+- Company name as given on this website: LUNASOFT DİJİTAL HİZMETLER
+- Seller name on the App Store: LUNASOFT DIJITAL HIZMETLER TICARET LIMITED SIRKETI
+- Developer name on Google Play: Lunasoft Digital
+- Contact: info@lunasoft.com.tr
+
+**Dates**
+
+- Product facts checked against the App Store and Google Play listings: 13 December 2026 (App Store version 8.1.2)
+- Website page text last changed: 14 December 2026 (the latest change among the English pages; each page's own date is in llms-full.txt)
+- This document last revised: 14 December 2026
 
 ## Official links
 
-- Website: https://lunasoft.com.tr/
-- App Store: https://apps.apple.com/app/id6740998772
-- Google Play: https://play.google.com/store/apps/details?id=com.luna.russianstories
-- Support: https://lunasoft.com.tr/support.html
-- Privacy policy: https://lunasoft.com.tr/privacy.html
-- Contact: info@lunasoft.com.tr
-- Full text of the English pages in one file: https://lunasoft.com.tr/llms-full.txt
+- [Luna Reader website](https://lunasoft.com.tr/): home page in English, with a short reading sample and frequently asked questions
+- [Luna Reader on the App Store](https://apps.apple.com/app/id6740998772): download page for iPhone and iPad
+- [Luna Reader on Google Play](https://play.google.com/store/apps/details?id=com.luna.russianstories): download page for Android
+- [Support](https://lunasoft.com.tr/support.html): help and contact page
+- [Privacy policy](https://lunasoft.com.tr/privacy.html): how the app and the website handle data
+- [llms-full.txt](https://lunasoft.com.tr/llms-full.txt): this file followed by the full visible text of the English pages
 
 ## Language guides
 
-- [Learn Russian with stories](https://lunasoft.com.tr/learn/learn-russian-with-stories/)
-- [Learn Turkish with stories](https://lunasoft.com.tr/learn/learn-turkish-with-stories/)
-- [Learn English with stories](https://lunasoft.com.tr/learn/learn-english-with-stories/)
-- [Learn German with stories](https://lunasoft.com.tr/learn/learn-german-with-stories/)
-- [Learn Spanish with stories](https://lunasoft.com.tr/learn/learn-spanish-with-stories/)
-- [Learn English with news](https://lunasoft.com.tr/learn/learn-english-with-news/)
-- [Learn languages with music](https://lunasoft.com.tr/learn/learn-languages-with-music/)
+- [Learn English with stories](https://lunasoft.com.tr/learn/learn-english-with-stories/): reading English stories with audio, with a short sample and a study routine
+- [Learn German with stories](https://lunasoft.com.tr/learn/learn-german-with-stories/): reading German stories with audio, and taking long compound words apart
+- [Learn Spanish with stories](https://lunasoft.com.tr/learn/learn-spanish-with-stories/): reading Spanish stories with audio, and noticing how the verbs change
+- [Learn Turkish with stories](https://lunasoft.com.tr/learn/learn-turkish-with-stories/): reading Turkish stories with audio, and seeing how words are built from endings
+- [Learn Russian with stories](https://lunasoft.com.tr/learn/learn-russian-with-stories/): reading Russian stories with audio, plus the Russian grammar exercises
+- [Learn English with news](https://lunasoft.com.tr/learn/learn-english-with-news/): making news articles part of a daily reading habit
+- [Learn languages with music](https://lunasoft.com.tr/learn/learn-languages-with-music/): listening to songs and following the translated lyrics
 
 ## Website languages
 
-The site is available in English (/), Turkish (/tr/), Russian (/ru/), Arabic (/ar/), German (/de/), Greek (/el/), Spanish (/es/), French (/fr/), Japanese (/ja/), Korean (/ko/), Simplified Chinese (/zh-hans/) and Brazilian Portuguese (/pt/). Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
+The website is published in 12 languages. This is separate from the five learning languages and from the app's interface languages. Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
+
+- [English](https://lunasoft.com.tr/): home page in English
+- [Turkish](https://lunasoft.com.tr/tr/): home page in Turkish
+- [Russian](https://lunasoft.com.tr/ru/): home page in Russian
+- [Arabic](https://lunasoft.com.tr/ar/): home page in Arabic
+- [German](https://lunasoft.com.tr/de/): home page in German
+- [Greek](https://lunasoft.com.tr/el/): home page in Greek
+- [Spanish](https://lunasoft.com.tr/es/): home page in Spanish
+- [French](https://lunasoft.com.tr/fr/): home page in French
+- [Japanese](https://lunasoft.com.tr/ja/): home page in Japanese
+- [Korean](https://lunasoft.com.tr/ko/): home page in Korean
+- [Simplified Chinese](https://lunasoft.com.tr/zh-hans/): home page in Simplified Chinese
+- [Brazilian Portuguese](https://lunasoft.com.tr/pt/): home page in Brazilian Portuguese
 
 ---
 
 The sections below contain the visible English text of the website pages, one page per section. Store buttons, navigation and footer are left out.
 
 Source: https://lunasoft.com.tr/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read. Listen. Practise.
-Luna Reader is a reading app for learning languages on iPhone, iPad and Android, with graded stories from A1 to C2. Your language journey, all in one app. Read and listen to stories in English, German, Spanish, Turkish and Russian . Tap any word to see what it means.
+Luna Reader is a reading app for learning languages on iPhone, iPad and Android, with graded stories from A1 to C2. Your language journey, all in one app. Read and listen to stories in English, German, Spanish, Turkish and Russian. Tap any word to see what it means.
 - English
 - German
 - Spanish
@@ -64,14 +110,14 @@ Read in English, German, Spanish, Turkish or Russian, with the app and word tran
 #### Learn Russian
 ### Tap a word. Keep reading.
 The meaning appears right where you are, with the sentence it came from. No switching apps, no losing your place.
-- Hear it Play the word to hear how it sounds.
-- Save it Add words and phrases to My Words for later practice.
-- Mark what you know Tell Luna which words you already know.
+- Hear it: Play the word to hear how it sounds.
+- Save it: Add words and phrases to My Words for later practice.
+- Mark what you know: Tell Luna which words you already know.
 ### Hear the story as you read it.
 Every story comes with audio. The sentence being read is highlighted, so your eyes and ears stay together. Need help with a passage? Turn on translation and each paragraph shows its meaning underneath.
-- Audio for every story Skip back ten seconds or change the speed.
-- Paragraph translation One tap shows the whole paragraph in your language.
-- Read your way Cream, Night, Paper, White and Gold themes, and adjustable text size.
+- Audio for every story: Skip back ten seconds or change the speed.
+- Paragraph translation: One tap shows the whole paragraph in your language.
+- Read your way: Cream, Night, Paper, White and Gold themes, and adjustable text size.
 ### What you read becomes practice.
 Finish a story and its exercises are ready, built from the very text you just read. Your saved words come back for review until they stick.
 #### Build the sentence.
@@ -107,15 +153,15 @@ Luna Reader is a language-learning app for iOS and Android built around reading.
 **Which languages can I learn with Luna Reader?**
 You can read in English, German, Spanish, Turkish and Russian. The app interface and word translations are available in more than 30 languages, so you can follow each text with translations into your own language.
 **Is Luna Reader free?**
-Luna Reader is free to download and includes free stories at every level. Luna Premium is an optional monthly or yearly subscription for readers who want more. On iPhone and iPad, Luna Premium is bought separately for each learning language; on Android it is a single subscription.
+Luna Reader is free to download and includes free stories at every level. Luna Premium is an optional monthly or yearly subscription for readers who want more. On iPhone and iPad, Luna Premium is bought separately for each learning language; on Android it is a single subscription. Luna Premium opens all stories and lets you create more LunAI texts; for Russian learners it also opens all grammar topics.
 **What level do I need to start?**
 Stories are grouped by level, starting at A1. Choose texts that match what you can already read and move up when they start to feel comfortable.
 **How does word translation work?**
-Tap a word while you read to see what it means in your language. You can save words and come back to them later with flashcards, fill-in-the-blank, sentence-building and listening exercises made from the stories you have read.
+Tap a word while you read to see what it means in your language. You can save words and come back to them later with flashcards, fill-in-the-blank, sentence-building and listening exercises made from the stories you have read. The meaning appears with the sentence the word came from, so you learn vocabulary in context.
 **Can I learn with songs and news?**
 Yes. Besides stories, you can listen to songs while following the translated lyrics, and read news in the language you are learning.
 **Who is Luna Reader for?**
-Luna Reader is for anyone who wants to learn English, German, Spanish, Turkish or Russian by reading, from people starting at level A1 to learners who want more practice with longer texts. The app and its word translations are available in more than 30 languages.
+Luna Reader is for anyone who wants to learn English, German, Spanish, Turkish or Russian by reading, from people starting at level A1 to learners who want more practice with longer texts. The app and its word translations are available in more than 30 languages. It is made for self-study: you choose the story, the level and the pace.
 **Is Luna Reader available on iOS and Android?**
 Yes. You can download Luna Reader from the App Store for iPhone and iPad, and from Google Play for Android.
 **Is Luna Reader a graded reader app?**
@@ -124,6 +170,14 @@ Yes. Stories are graded in three bands, A1–A2, B1–B2 and C1–C2, and every 
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Does Luna Reader have flashcards?**
 Yes. Words and phrases you save go to My Words, and flashcards use spaced repetition to bring them back for review. You can also practise them with a quiz, matching or listening.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
+**What is LunAI?**
+LunAI is the part of Luna Reader that creates a new text for you. You choose a level and a topic, and LunAI writes a text in the language you are learning. It opens in the same reader as the stories, so you can tap any word to see its meaning. LunAI works for all five languages, on iOS and Android. You can try it for free; Luna Premium lets you create more texts.
+**Does my progress sync between devices?**
+On iPhone and iPad, yes. Your saved words and phrases, the stories you have finished and your LunAI texts sync through iCloud between devices that use the same Apple Account. You do not need to create a separate account. The Android app does not sync between devices; its data is part of your phone’s Google backup when backup is turned on.
+**Is there anything extra for Russian learners?**
+Yes. Two sections are only for people learning Russian: grammar exercises organised by topic and level, and Authors, with stories and books by classic Russian writers such as Pushkin and Chekhov. The other four languages do not have these two sections.
 ### Let your story begin.
 Find Luna Reader on the App Store and Google Play.
 Free to download. Optional paid features and subscriptions are available.
@@ -147,7 +201,7 @@ Spanish short stories with audio, graded from A1 to C2. Tap any word for its mea
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-english-with-news/
-Last updated: 2026-12-13
+Page content last changed: 13 December 2026
 
 ## Make English news part of your reading practice
 Luna Reader shows current news articles in the language you are learning (English, German, Spanish, Turkish or Russian) and gives the meaning of any word with one tap; the articles are written for general readers, not simplified. News gives you a reason to read about the world while practising another language. Luna Reader lets you read news in the language you are learning, so a topic you already care about can become your next reading session. News is available in all five learning languages: English, German, Spanish, Turkish and Russian.
@@ -156,13 +210,12 @@ Other languages:
 - Spanish
 - Turkish
 - Russian
-Last updated: 13 December 2026
 ### Start with a topic you know
-Choose a subject you already follow, such as culture, science or sport. Background knowledge can help you follow the main idea even when some words are unfamiliar. Read the headline and opening paragraph first, and decide whether the article is comfortable enough for today&#x27;s practice.
+Choose a subject you already follow, such as culture, science or sport. Background knowledge can help you follow the main idea even when some words are unfamiliar. Read the headline and opening paragraph first, and decide whether the article is comfortable enough for today's practice.
 ### Read for the main idea
 On your first pass, ask what happened, who was involved and why it matters. You do not have to understand every word to follow the article. On a second pass, choose a few useful expressions and look at how they work in the sentence.
 ### Keep facts and language practice separate
-A news article is also a source of information. Check its publisher and publication date, and distinguish reporting from opinion. A language-learning app does not replace checking the source of a claim. Use a second source when a story&#x27;s accuracy matters.
+A news article is also a source of information. Check its publisher and publication date, and distinguish reporting from opinion. A language-learning app does not replace checking the source of a claim. Use a second source when a story's accuracy matters.
 ### Build a realistic habit
 Start with one short article or a few paragraphs. Summarise the main point in a sentence of your own, then revisit useful words later. Luna Reader also offers stories with audio and music with lyric translation when you want a different kind of practice.
 ### Questions about reading news with Luna Reader
@@ -182,7 +235,7 @@ Free to download. Optional paid features and subscriptions are available.
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-english-with-stories/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read English stories and hear how the words sound
 Luna Reader is an iPhone, iPad and Android app for reading English stories graded from A1 to C2, with audio and a tap-to-translate meaning for every word. English words are often not pronounced the way they are written, so reading alone leaves a gap. Stories with audio close it: you see a sentence and hear it at the same time. Luna Reader brings English stories, audio and word translation together so you can follow a narrative while exploring the language.
@@ -191,7 +244,6 @@ Other languages:
 - Spanish
 - Turkish
 - Russian
-Last updated: 13 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
 ### Listen while you read
@@ -202,10 +254,10 @@ English often carries meaning in small groups of words: look for, give up, at la
 On Saturday morning, Maya walks to the market. The air is cold, but the bread is still warm. She buys two loaves and takes the long way home.
 This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### English graded readers from A1 to C2
-Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
-- A1–A2 Beginner
-- B1–B2 Intermediate
-- C1–C2 Advanced
+Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time. Texts you can mostly follow, with only a few new words, are often called comprehensible input; choosing your level is how you find them.
+- A1–A2: Beginner
+- B1–B2: Intermediate
+- C1–C2: Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
 #### Fill in the blanks
@@ -249,13 +301,15 @@ Yes. Stories are graded by level, starting at A1, so beginners can start with sh
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Can I see the translation of a whole paragraph?**
 Yes. Turn on translation and each paragraph shows its meaning in your language underneath. You can still tap a single word to see what it means.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
 ### Get Luna Reader
 Free to download. Optional paid features and subscriptions are available.
 
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-german-with-stories/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read German stories and take the long words apart
 Luna Reader is an iPhone, iPad and Android app for reading German stories graded from A1 to C2, with audio and a tap-to-translate meaning for every word. German builds long words by joining shorter ones, and it often keeps the verb until the end of the clause. Both are easier to get used to in a story, where you can watch whole sentences at work. Luna Reader brings German stories, audio and word translation together so you can follow a narrative while exploring the language.
@@ -264,7 +318,6 @@ Other languages:
 - Spanish
 - Turkish
 - Russian
-Last updated: 13 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
 ### Listen while you read
@@ -276,10 +329,10 @@ Am Morgen öffnet Lena das Fenster. Draußen regnet es, aber die Straße ist ruh
 In the morning, Lena opens the window. It is raining outside, but the street is quiet. She drinks a coffee and reads the first page of her book.
 This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### German graded readers from A1 to C2
-Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
-- A1–A2 Beginner
-- B1–B2 Intermediate
-- C1–C2 Advanced
+Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time. Texts you can mostly follow, with only a few new words, are often called comprehensible input; choosing your level is how you find them.
+- A1–A2: Beginner
+- B1–B2: Intermediate
+- C1–C2: Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
 #### Fill in the blanks
@@ -323,13 +376,15 @@ Yes. Stories are graded by level, starting at A1, so beginners can start with sh
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Can I see the translation of a whole paragraph?**
 Yes. Turn on translation and each paragraph shows its meaning in your language underneath. You can still tap a single word to see what it means.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
 ### Get Luna Reader
 Free to download. Optional paid features and subscriptions are available.
 
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-languages-with-music/
-Last updated: 2026-12-13
+Page content last changed: 13 December 2026
 
 ## Learn a language with the songs you love
 Luna Reader is a reading app for iPhone, iPad and Android in which you can also listen to songs and follow their lyrics with translation. A familiar melody gives you a reason to listen again. With Luna Reader, you can listen to music and translate the lyrics, bringing the meaning of a song into your language practice.
@@ -339,7 +394,6 @@ Languages you can learn:
 - Spanish
 - Turkish
 - Russian
-Last updated: 13 December 2026
 ### Listen first, then explore the words
 Choose a song you enjoy and listen once without stopping at every unfamiliar phrase. On your next listen, focus on a short passage. Translate its lyrics and compare the meaning with what you thought you heard. The aim is to understand a little more each time, rather than translate an entire song perfectly.
 ### Turn a line into useful language
@@ -363,7 +417,7 @@ Free to download. Optional paid features and subscriptions are available.
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-russian-with-stories/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read Russian stories, one sentence at a time
 Luna Reader is an iPhone, iPad and Android app for reading Russian stories graded from A1 to C2, with audio and a tap-to-translate meaning for every word. A story gives unfamiliar words a setting, a character and a reason to matter. Luna Reader combines Russian stories, audio and word translation so you can follow a narrative while exploring the language.
@@ -372,7 +426,6 @@ Other languages:
 - German
 - Spanish
 - Turkish
-Last updated: 13 December 2026
 ### Choose a manageable passage
 Begin with a short section instead of trying to finish a long story. Read once for the situation: who is speaking, where they are and what is happening. Tap a word when its meaning prevents you from following the story, then return to the sentence.
 ### Connect written words with sound
@@ -384,10 +437,10 @@ Read the passage again after looking up a few words. See whether you can follow 
 In the morning, Anna opens a book. It is raining outside, and the room is quiet. She reads the first page and smiles.
 This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Russian graded readers from A1 to C2
-Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
-- A1–A2 Beginner
-- B1–B2 Intermediate
-- C1–C2 Advanced
+Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time. Texts you can mostly follow, with only a few new words, are often called comprehensible input; choosing your level is how you find them.
+- A1–A2: Beginner
+- B1–B2: Intermediate
+- C1–C2: Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
 #### Fill in the blanks
@@ -411,6 +464,8 @@ Stories let you meet Russian words inside a situation, which makes them easier t
 There are four kinds of exercise based on your reading: fill in the blanks, build a sentence, paragraph ordering, and matching the words and phrases you saved. There are also separate Russian grammar exercises organised by topic.
 **Does Luna Reader have Russian grammar exercises?**
 Yes. Grammar exercises are organised by topic, and each topic shows your progress from Start to Mastered, so you know what to practise next.
+**Can I read classic Russian authors in Luna Reader?**
+Yes. For people learning Russian, Luna Reader has an Authors section with stories and books by classic Russian writers such as Pushkin and Chekhov. Authors and the grammar exercises are available only for Russian.
 **Are the exercises connected to what I read?**
 Yes. The text exercises are built from the stories you have finished. Complete a level story and its fill-in-the-blank, sentence-building and paragraph-ordering exercises become available.
 **What level of Russian do I need to start?**
@@ -433,15 +488,15 @@ Yes. Stories are graded by level, starting at A1, so beginners can start with sh
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Can I see the translation of a whole paragraph?**
 Yes. Turn on translation and each paragraph shows its meaning in your language underneath. You can still tap a single word to see what it means.
-**Does Luna Reader have classic Russian authors?**
-Yes. For Russian learners, Luna Reader has an Authors section with classic Russian writers such as Pushkin and Chekhov, alongside the graded stories and grammar exercises.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
 ### Get Luna Reader
 Free to download. Optional paid features and subscriptions are available.
 
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-spanish-with-stories/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read Spanish stories and watch how the verbs change
 Luna Reader is an iPhone, iPad and Android app for reading Spanish stories graded from A1 to C2, with audio and a tap-to-translate meaning for every word. In Spanish the ending of a verb tells you who is acting, so the subject is often left out. Stories show those endings again and again, in sentences that make sense. Luna Reader brings Spanish stories, audio and word translation together so you can follow a narrative while exploring the language.
@@ -450,7 +505,6 @@ Other languages:
 - German
 - Turkish
 - Russian
-Last updated: 13 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
 ### Listen while you read
@@ -462,10 +516,10 @@ Por la mañana, Lucía abre la ventana. Afuera llueve, pero la calle está tranq
 In the morning, Lucía opens the window. It is raining outside, but the street is quiet. She has a coffee and reads the first page of her book.
 This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Spanish graded readers from A1 to C2
-Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
-- A1–A2 Beginner
-- B1–B2 Intermediate
-- C1–C2 Advanced
+Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time. Texts you can mostly follow, with only a few new words, are often called comprehensible input; choosing your level is how you find them.
+- A1–A2: Beginner
+- B1–B2: Intermediate
+- C1–C2: Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
 #### Fill in the blanks
@@ -509,13 +563,15 @@ Yes. Stories are graded by level, starting at A1, so beginners can start with sh
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Can I see the translation of a whole paragraph?**
 Yes. Turn on translation and each paragraph shows its meaning in your language underneath. You can still tap a single word to see what it means.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
 ### Get Luna Reader
 Free to download. Optional paid features and subscriptions are available.
 
 ---
 
 Source: https://lunasoft.com.tr/learn/learn-turkish-with-stories/
-Last updated: 2026-12-13
+Page content last changed: 14 December 2026
 
 ## Read Turkish stories and see how the words are built
 Luna Reader is an iPhone, iPad and Android app for reading Turkish stories graded from A1 to C2, with audio and a tap-to-translate meaning for every word. Turkish builds meaning by adding endings to a word, so one word can say what other languages need a phrase for. Stories show those endings at work in real sentences. Luna Reader brings Turkish stories, audio and word translation together so you can follow a narrative while exploring the language.
@@ -524,7 +580,6 @@ Other languages:
 - German
 - Spanish
 - Russian
-Last updated: 13 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
 ### Listen while you read
@@ -536,10 +591,10 @@ Sabah Elif pencereyi açıyor. Dışarıda yağmur yağıyor ama sokak sessiz. B
 In the morning, Elif opens the window. It is raining outside, but the street is quiet. She takes a glass of tea and reads the first page of the book.
 This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Turkish graded readers from A1 to C2
-Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
-- A1–A2 Beginner
-- B1–B2 Intermediate
-- C1–C2 Advanced
+Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time. Texts you can mostly follow, with only a few new words, are often called comprehensible input; choosing your level is how you find them.
+- A1–A2: Beginner
+- B1–B2: Intermediate
+- C1–C2: Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
 #### Fill in the blanks
@@ -583,5 +638,7 @@ Yes. Stories are graded by level, starting at A1, so beginners can start with sh
 Yes. Every story has audio, and you can change its speed. The sentence being read is highlighted, so you can follow the text while you listen.
 **Can I see the translation of a whole paragraph?**
 Yes. Turn on translation and each paragraph shows its meaning in your language underneath. You can still tap a single word to see what it means.
+**Can I use Luna Reader for extensive and intensive reading?**
+Yes. Extensive reading means reading or listening to a whole story for its meaning, without stopping at every word. Intensive reading means going through a short passage closely: tap words to see their meaning and turn on paragraph translation. The audio follows the text sentence by sentence, so both are practice in reading comprehension and listening comprehension.
 ### Get Luna Reader
 Free to download. Optional paid features and subscriptions are available.
