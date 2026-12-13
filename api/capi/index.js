@@ -65,6 +65,7 @@ const CUSTOM_KEYS = ['content_name', 'location', 'lang', 'wrong_store', 'cta', '
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX = 120;
 const rateLimited = require('./rate-limit')(RATE_MAX, RATE_WINDOW_MS, 5000);
+const clientIpFrom = require('./client-ip');
 
 function cleanSourceUrl(raw) {
     try {
@@ -150,51 +151,8 @@ module.exports = async function (context, req) {
         }
         body = body || {};
 
-        function pickFirstIp(h) {
-            if (!h) return '';
-            var ip = String(h).split(',')[0].trim();
-            // KRITIK: Azure x-forwarded-for IPv4'ü "1.2.3.4:56789" (port'lu) verir.
-            // Meta port'lu string'i GEÇERSIZ IP sayıp sessizce düşürür → EMQ'da IP hiç
-            // görünmez. Port'u ayıkla.
-            var v6 = ip.match(/^\[(.+)\]:\d+$/);                 // [2001:db8::1]:443
-            if (v6) return v6[1];
-            if (ip.indexOf('.') !== -1 && (ip.match(/:/g) || []).length === 1) {
-                return ip.split(':')[0];                          // 1.2.3.4:5678 -> 1.2.3.4
-            }
-            return ip;                                            // düz IPv4 veya bare IPv6
-        }
-        const clientIp =
-            pickFirstIp(req.headers['x-forwarded-for']) ||
-            pickFirstIp(req.headers['x-azure-clientip']) ||
-            pickFirstIp(req.headers['x-azure-socketip']) ||
-            pickFirstIp(req.headers['x-real-ip']) ||
-            pickFirstIp(req.headers['client-ip']) ||
-            pickFirstIp(req.headers['cf-connecting-ip']) ||
-            '';
-
-        // TEŞHİS (geçici): hangi IP başlığı platform tarafından yazılıyor? IP'nin kendisi
-        // loglanmaz — sadece yapı. Birkaç gün sonra Azure loglarına bakıp doğru başlığa geçilecek:
-        // x-azure-clientip her zaman XFF'nin SON elemanına eşitse platform sona ekliyor demektir
-        // (en soldaki eleman istemci tarafından taklit edilebilir). Karar verilince kaldır.
-        try {
-            const xffParts = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
-            const az = pickFirstIp(req.headers['x-azure-clientip']);
-            const sock = pickFirstIp(req.headers['x-azure-socketip']);
-            const first = xffParts.length ? pickFirstIp(xffParts[0]) : '';
-            const last = xffParts.length ? pickFirstIp(xffParts[xffParts.length - 1]) : '';
-            // Sadece xffCount >= 2 olan satırlar karar verdirir (tek elemanda first === last).
-            context.log('[CAPI] ip-headers', {
-                xffCount: xffParts.length,
-                hasAzureClientIp: !!az,
-                azureEqualsXffFirst: !!az && az === first,
-                azureEqualsXffLast: !!az && az === last,
-                hasAzureSocketIp: !!sock,
-                socketEqualsXffFirst: !!sock && sock === first,
-                socketEqualsXffLast: !!sock && sock === last,
-                socketEqualsAzureClientIp: !!sock && sock === az,
-                chosenIsIpv6: clientIp.indexOf(':') !== -1
-            });
-        } catch (e) { /* teşhis asla isteği bozmasın */ }
+        // Platform-appended visitor entry of X-Forwarded-For; see client-ip.js for the evidence.
+        const clientIp = clientIpFrom(req.headers);
 
         if (rateLimited(clientIp)) {
             context.log.warn('[CAPI] Rate limited');
