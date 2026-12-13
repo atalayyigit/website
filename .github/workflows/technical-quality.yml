@@ -1,5 +1,10 @@
-name: Technical quality (manual)
+name: Technical quality
 on:
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       check_live:
@@ -15,16 +20,26 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
       - run: node site-src/build.mjs --check
       - run: node .github/site-checks/check-pages.mjs
       - run: node .github/site-checks/capi.test.mjs
-      - run: node .github/site-checks/csp.test.mjs
+      # Older approved releases can predate CSP reporting. Never skip a present endpoint.
+      - name: Check CSP reporting when included in the release
+        if: hashFiles('api/csp-report/**', '.github/site-checks/csp.test.mjs') != ''
+        run: node .github/site-checks/csp.test.mjs
       - run: node .github/site-checks/technical/consent.mjs
       - run: node .github/site-checks/technical/paint.mjs
       - run: python3 .github/site-checks/technical/audit.py
-      - run: node .github/deploy/stage-site.test.mjs
-      - run: node .github/deploy/stage-site.mjs "$RUNNER_TEMP/_site"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .deploy-tools
+          persist-credentials: false
+          sparse-checkout: .github/deploy
+      - run: node .deploy-tools/.github/deploy/stage-site.test.mjs
+      - run: node .deploy-tools/.github/deploy/stage-site.mjs "$RUNNER_TEMP/_site"
       - run: git diff --exit-code
 
       - name: Check published revision
@@ -41,6 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
       - name: Prepare isolated test tools outside the site
         run: |

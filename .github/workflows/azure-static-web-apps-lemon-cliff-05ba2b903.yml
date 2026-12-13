@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: 'Commit SHA (or tag) to deploy, e.g. the last known-good release'
+        description: 'Full 40-character SHA already on main'
         required: true
 
 # One production deploy at a time; a newer push waits instead of racing an older one.
@@ -25,7 +25,39 @@ permissions:
   contents: read
 
 jobs:
+  resolve:
+    name: Resolve release revision
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.target.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: target
+        env:
+          ROLLBACK: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          revision="$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$GITHUB_REF" == refs/heads/main && "$ROLLBACK" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            git merge-base --is-ancestor "$ROLLBACK" "$GITHUB_SHA" || exit 1
+            revision="$ROLLBACK"
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+  quality:
+    name: Required quality
+    needs: resolve
+    uses: ./.github/workflows/technical-quality.yml
+    with:
+      revision: ${{ needs.resolve.outputs.revision }}
+
   site_checks:
+    needs: resolve
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
     runs-on: ubuntu-latest
     name: Site checks
@@ -35,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.ref || '' }}
+          ref: ${{ needs.resolve.outputs.revision }}
           persist-credentials: false
       - name: Node version
         run: node --version
@@ -65,10 +97,10 @@ jobs:
           if [ -n "$bad" ]; then echo "Refusing to deploy:"; echo "$bad"; exit 1; fi
 
   build_and_deploy_job:
-    needs: site_checks
-    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    needs: [resolve, site_checks, quality]
+    if: success() && (github.event_name != 'pull_request' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
-    name: Build and Deploy Job
+    name: Deploy ${{ needs.resolve.outputs.revision }}
     timeout-minutes: 15
     # Production deploys (push to main, manual rollback) go through the "production" environment.
     # Add required reviewers / branch rule to it in Settings → Environments to gate releases.
@@ -79,19 +111,16 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.ref || '' }}
+          ref: ${{ needs.resolve.outputs.revision }}
           persist-credentials: false
-          submodules: true
+          submodules: false
           lfs: false
-      - name: Install OIDC Client from Core Package
-        run: npm install --no-save @actions/core@1.6.0 @actions/http-client@1.0.11
       - name: Get Id Token
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         id: idtoken
         with:
            script: |
-               const coredemo = require('@actions/core')
-               return await coredemo.getIDToken()
+               return await core.getIDToken()
            result-encoding: string
       # The packer comes from this workflow's own revision, not from inputs.ref: a rollback target
       # may predate it. It runs against the target revision checked out in the workspace root.
@@ -121,7 +150,10 @@ jobs:
           ###### End of Repository/Build Configurations ######
 
   close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    environment: preview
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     name: Close Pull Request Job
     steps:
@@ -129,4 +161,5 @@ jobs:
         id: closepullrequest
         uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
         with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LEMON_CLIFF_05BA2B903 }}
           action: "close"

@@ -4,6 +4,8 @@ import { createRequire } from 'module';
 import https from 'https';
 import { EventEmitter } from 'events';
 import path from 'path';
+import fs from 'node:fs';
+import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
 let sent = [], responseCode = 200;
@@ -80,6 +82,32 @@ for (const origin of ['https://other.6.azurestaticapps.net','https://lemon-cliff
 }
 const filtered = await call(ORIGIN, { ...good, url: ORIGIN.origin + '/?utm_extra=unexpected&utm_medium=paid&lang=tr&gclid=test#top' });
 expect('limited attribution fields', filtered.event.event_source_url === ORIGIN.origin + '/?utm_medium=paid&lang=tr');
+// Characterize the current proxy selection and duplicate handling offline.
+const chain = await call({...ORIGIN, 'x-forwarded-for':'192.0.2.1, 192.0.2.2', 'x-azure-clientip':'192.0.2.3'}, good);
+expect('first forwarded IP currently wins', chain.event.user_data.client_ip_address === '192.0.2.1');
+expect('missing IP omitted', !(await call({...ORIGIN,'x-forwarded-for':''}, good)).event.user_data.client_ip_address);
+for (let n=0; n<2; n++) {
+  const replay = await call(ORIGIN, good);
+  expect('event ID preserved on retry', replay.event?.event_id === good.event_id);
+}
+// Execute only the tracking partial, with no browser or network access.
+const tracking = fs.readFileSync('site-src/partials/body-tracking.html','utf8').split('<script>')[2].split('</script>')[0];
+for (const m of [false, true]) {
+  const pixel = [], server = [], storage = new Map();
+  const ctx = {
+    LunaConsent:{granted:{m},externalId:()=>'',initial:true}, URL,
+    location:new URL(ORIGIN.origin), document:{cookie:''}, navigator:{userAgent:'test'},
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    fbq:(_,name,data,opts)=>pixel.push([name,opts.eventID]),
+    fetch:async (url,opts)=>{const e=JSON.parse(opts.body);server.push([e.event_name,e.event_id]);}
+  };
+  ctx.window=ctx;
+  vm.runInNewContext(tracking,ctx,{timeout:1000});
+  ctx.trackStoreClick('AppStore','hero');
+  ctx.trackStoreClick('AppStore','hero');
+  expect('ad consent and repeat suppression', pixel.map(x=>x[0]).join(',') === (m?'PageView,Lead,AppStoreClick,AppStoreClick':''));
+  expect('paired Pixel/CAPI IDs', JSON.stringify(pixel)===JSON.stringify(server) && pixel.every(x=>x[1]));
+}
 responseCode = 400;
 const upstream = await call(ORIGIN, good);
 expect('upstream error counted without provider text', upstream.status === 400 &&
