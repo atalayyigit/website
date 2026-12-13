@@ -128,6 +128,39 @@ module.exports = async function (context, req) {
             reply(403, { error: 'Forbidden' });
             return;
         }
+        // TEMPORARY PREVIEW DIAGNOSTIC (never merged): describes each X-Forwarded-For entry by
+        // family, port, address class and whether its SHA-256 matches a hash the tester supplied.
+        // No raw IP is logged or returned, and the request ends here: nothing reaches Meta.
+        const diagHashes = String(req.headers['x-luna-ip-diag'] || '').split(',').map(s => s.trim()).filter(h => /^[0-9a-f]{64}$/.test(h));
+        if (diagHashes.length) {
+            const entries = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
+            const describe = (raw) => {
+                let ip = raw, port = false;
+                const b = ip.match(/^\[(.+)\]:(\d+)$/);
+                if (b) { ip = b[1]; port = true; }
+                else if (/^\d+\.\d+\.\d+\.\d+:\d+$/.test(ip)) { ip = ip.split(':')[0]; port = true; }
+                let family = 'invalid', cls = 'invalid';
+                const m = ip.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+                if (m) {
+                    family = 'v4';
+                    const [a, c] = [+m[1], +m[2]];
+                    cls = a === 10 || (a === 172 && c >= 16 && c <= 31) || (a === 192 && c === 168) ? 'private'
+                        : a === 100 && c >= 64 && c <= 127 ? 'cgnat'
+                        : a === 127 ? 'loopback' : a === 169 && c === 254 ? 'linklocal' : 'public';
+                } else if (ip.includes(':') && /^[0-9a-f:.]+$/i.test(ip)) {
+                    family = 'v6';
+                    const l = ip.toLowerCase();
+                    cls = l === '::1' ? 'loopback' : /^f[cd]/.test(l) ? 'ula' : /^fe[89ab]/.test(l) ? 'linklocal' : 'public';
+                }
+                const h = crypto.createHash('sha256').update(ip).digest('hex');
+                return { family, port, cls, match: diagHashes.indexOf(h) };
+            };
+            context.log('[CAPI] ip-diag', JSON.stringify({ count: entries.length, entries: entries.map(describe),
+                hasAzureClientIp: !!req.headers['x-azure-clientip'], hasAzureSocketIp: !!req.headers['x-azure-socketip'],
+                hasXRealIp: !!req.headers['x-real-ip'], hasClientIp: !!req.headers['client-ip'] }));
+            reply(200, { count: entries.length, entries: entries.map(describe) });
+            return;
+        }
         const rawLen = typeof req.rawBody === 'string' ? Buffer.byteLength(req.rawBody)
             : (typeof req.body === 'string' ? Buffer.byteLength(req.body) : Buffer.byteLength(safeJson(req.body || {})));
         if (rawLen > MAX_BODY_BYTES) {
