@@ -9,5 +9,6 @@
   {"code": "el", "dir": "el/", "lang": "el", "hreflang": "el", "og": "el_GR", "label": "Ελληνικά"},
   {"code": "es", "dir": "es/", "lang": "es", "hreflang": "es", "og": "es_ES", "label": "Español"},
   {"code": "ja", "dir": "ja/", "lang": "ja", "hreflang": "ja", "og": "ja_JP", "label": "日本語"},
-  {"code": "ko", "dir": "ko/", "lang": "ko", "hreflang": "ko", "og": "ko_KR", "label": "한국어"}
+  {"code": "ko", "dir": "ko/", "lang": "ko", "hreflang": "ko", "og": "ko_KR", "label": "한국어"},
+  {"code": "pt", "dir": "pt/", "lang": "pt-BR", "hreflang": "pt-BR", "og": "pt_BR", "label": "Português"}
 ]

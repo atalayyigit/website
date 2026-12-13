@@ -47,7 +47,8 @@ def request(p, headers=False):
 
 def check(rows, raw, assets, match):
     failures=[]
-    if len(set(paths))!=88 or not assets:
+    # Every locale in site-src/locales.json: homepage + 7 guides.
+    if len(set(paths))!=len(json.loads((root/'site-src/locales.json').read_text()))*8 or not assets:
         failures.append('incomplete manifest')
     for p,err,info,digest,equal in rows:
         parts=info.split()

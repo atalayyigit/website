@@ -1,9 +1,11 @@
-// Static checks for the 88 Luna locale pages. No dependencies; run from the repo root:
+// Static checks for the Luna locale pages (every locale in site-src/locales.json x homepage + 7 guides).
+// No dependencies; run from the repo root:
 //   node .github/site-checks/check-pages.mjs
 import fs from 'fs';
 import path from 'path';
 
-const LOCALES = ['', 'tr', 'ru', 'ar', 'fr', 'zh-hans', 'de', 'el', 'es', 'ja', 'ko'];
+const LOCALE_LIST = JSON.parse(fs.readFileSync('site-src/locales.json', 'utf8'));
+const LOCALES = LOCALE_LIST.map(l => l.dir.replace(/\/$/, ''));
 const GUIDES = ['learn-english-with-news', 'learn-english-with-stories', 'learn-german-with-stories',
   'learn-languages-with-music', 'learn-russian-with-stories', 'learn-spanish-with-stories', 'learn-turkish-with-stories'];
 const pages = [];
@@ -53,7 +55,8 @@ for (const f of pages) {
   if (/<noscript/i.test(head)) fail(f, '<noscript> inside <head> (ends the head early when JS is off)');
   if (!/<link rel="canonical" href="https:\/\/lunasoft\.com\.tr\//.test(head)) fail(f, 'canonical missing from head');
   const hreflangs = (head.match(/rel="alternate" hreflang=/g) || []).length;
-  if (hreflangs < 11) fail(f, `only ${hreflangs} hreflang links in head`);
+  // One alternate per locale plus x-default.
+  if (hreflangs !== LOCALE_LIST.length + 1) fail(f, `${hreflangs} hreflang links in head, expected ${LOCALE_LIST.length + 1}`);
   for (const m of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch (e) { fail(f, 'invalid JSON-LD: ' + e.message); }
   }

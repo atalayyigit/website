@@ -11,7 +11,8 @@ const engines={chromium,webkit,firefox};
 const name=process.argv[3]||'chromium';
 const browser=await engines[name].launch(name==='chromium'?{channel:'chrome'}:{});
 const routes=[...fs.readFileSync(root+'/sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunasoft\.com\.tr(\/[^<]*?\/|\/)<\/loc>/g)].map(m=>m[1]);
-assert.equal(routes.length,88);
+const localeCount=JSON.parse(fs.readFileSync(path.join(root,'site-src/locales.json'))).length;
+assert.equal(routes.length,localeCount*8);
 let failures=[],count=0,checks=0;
 try{
 for(const js of [true,false]){
@@ -33,7 +34,7 @@ for(const js of [true,false]){
   current=route;
   await p.goto(origin+route);count++;
   const result=await p.evaluate(()=>[document.querySelector('link[rel=canonical]')?.href,document.head.querySelectorAll('link[hreflang]').length,document.documentElement.scrollWidth>innerWidth,document.querySelectorAll('h1').length]);
-  if(JSON.stringify(result)!==JSON.stringify([origin+route,12,false,1]))fail('document',result);
+  if(JSON.stringify(result)!==JSON.stringify([origin+route,localeCount+1,false,1]))fail('document',result);
   if(!js)continue;
   if(process.env.CAPTURES && ['/', '/ar/', '/tr/', '/de/learn/learn-german-with-stories/'].includes(route)){
    fs.mkdirSync(process.env.CAPTURES,{recursive:true});
