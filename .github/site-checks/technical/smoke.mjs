@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const root=fs.realpathSync(process.argv[2]||'.'), origin='https://lunasoft.com.tr';
+const headers=JSON.parse(fs.readFileSync(path.join(root,'staticwebapp.config.json'))).globalHeaders;
 const engines={chromium,webkit,firefox};
 const name=process.argv[3]||'chromium';
 const browser=await engines[name].launch(name==='chromium'?{channel:'chrome'}:{});
@@ -21,7 +22,7 @@ for(const js of [true,false]){
  const fail=(...args)=>failures.push([current,js,...args]);
  await c.route('**/*', r=>{
   const u=new URL(r.request().url()),f=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
-  if(u.origin===origin&&f.startsWith(root+path.sep)&&fs.statSync(f,{throwIfNoEntry:false})?.isFile())return r.fulfill({path:f});
+  if(u.origin===origin&&f.startsWith(root+path.sep)&&fs.statSync(f,{throwIfNoEntry:false})?.isFile())return r.fulfill({path:f,headers:f.endsWith('.html')?headers:undefined});
   if(allowMocks&&u.origin!==origin)return r.fulfill({body:'',contentType:'application/javascript'});
   fail('request',u.pathname);return r.abort();
  });
@@ -57,6 +58,13 @@ for(const js of [true,false]){
    }
   }
   if(!route.includes('/learn/')){
+   // The footer check above leaves the page scrolled to the bottom. Bring the demo back into view
+   // and let the page finish painting before clicking: on a cold page, Linux WebKit's software
+   // renderer needs 1-3 s for that first paint, which otherwise eats the click's 3 s budget.
+   // The click itself still has to complete within the normal timeout.
+   const settle=Date.now();
+   await p.evaluate(()=>new Promise(r=>{document.querySelector('[data-story]').scrollIntoView({block:'center'});requestAnimationFrame(()=>requestAnimationFrame(r));}));
+   if(process.env.LOG_SETTLE)console.log('settle',route,Date.now()-settle);
    for(const lang of ['en','tr','ru','de','es']){
     await p.locator('[data-story="'+lang+'"]').click();
     if(!await p.locator('#story-body[lang="'+lang+'"] .word').count()||!await p.locator('#drill-blank[lang="'+lang+'"]').count())fail('demo',lang);
