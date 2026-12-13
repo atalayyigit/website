@@ -1,14 +1,13 @@
 'use strict';
 
 const createLimiter = require('../capi/rate-limit');
-const { randomBytes, createHmac } = require('node:crypto');
-const { isIP } = require('node:net');
 
-// Soft limits per warm worker. A missing or untrusted client header cannot
-// disable the worker budget. Never use a reported URL or a cookie as a key.
+// One soft budget per warm worker. No per-client key: Azure does not give this
+// function a verified client address (x-azure-clientip was absent in all 354 logged /api/capi
+// requests, and the first X-Forwarded-For entry is client-controlled), so a header
+// key could be spoofed to dodge or split the budget. Never key on a reported URL,
+// a cookie or any request header.
 const perWorker = createLimiter(300, 60000, 1);
-const perSource = createLimiter(30, 60000, 512);
-const ephemeralKey = randomBytes(32);
 const bytes = 32768;
 const allowed = new Set([
   'default-src', 'script-src', 'script-src-elem', 'script-src-attr', 'connect-src',
@@ -25,10 +24,6 @@ module.exports = async function (context, req) {
   if (req.method !== 'POST') return reply(405);
   const h = req.headers || {};
   if (perWorker('reports')) return reply(429);
-  // Advisory only, until Azure's proxy header behavior has been established.
-  const ip = h['x-azure-clientip'];
-  if (typeof ip === 'string' && ip.length <= 45 && isIP(ip) &&
-      perSource(createHmac('sha256', ephemeralKey).update(ip).digest('hex'))) return reply(429);
   if (h['sec-fetch-site'] && h['sec-fetch-site'] !== 'same-origin') return reply(403);
   const single = /^application\/csp-report(?:\s*;\s*charset=(?:"utf-8"|utf-8))?$/i.test(h['content-type'] || '');
   if (!single && !/^application\/reports\+json(?:\s*;\s*charset=(?:"utf-8"|utf-8))?$/i.test(h['content-type'] || '')) return reply(415);

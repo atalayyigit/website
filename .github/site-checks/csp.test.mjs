@@ -47,10 +47,10 @@ await check(Buffer.from(JSON.stringify(r)),204,wk);
 await check([r],400,wk);
 await check({type:'unknown'},400,wk);
 await check(r,400);
-const ip = {'x-azure-clientip':'192.0.2.1'};
-for (let i=0;i<30;i++) await check([r],204,ip);
-await check([r],429,ip);
-await check([r],204,{'x-azure-clientip':'2001:db8::1'});
+// Client-supplied address headers neither create a separate budget nor trigger a
+// per-address limit: 40 requests from one claimed address all succeed.
+const claimed = {'x-azure-clientip':'192.0.2.1','x-forwarded-for':'192.0.2.1, 198.51.100.7'};
+for (let i=0;i<40;i++) await check([r],204,claimed);
 // Even when no client address is provided, the total request count is bounded.
 let rejected = false;
 for (let i=0;i<301;i++) {
@@ -62,4 +62,4 @@ assert.ok(rejected);
 assert.equal(sample.res.headers['Retry-After'],'60');
 assert.ok(logs.every(([key, counts]) => key==='[CSP] counts' &&
   Object.keys(counts).join()==='script-src-elem' && Number.isInteger(counts['script-src-elem'])));
-console.log('OK: CSP malformed, raw body, source and worker limits, log allowlist');
+console.log('OK: CSP malformed, raw body, worker limit, spoofed address headers ignored, log allowlist');
