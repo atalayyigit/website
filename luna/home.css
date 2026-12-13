@@ -152,6 +152,8 @@ section{position:relative}
 .lang-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 22px 50px -20px #00000040}
 .lang-card .flag{font-size:44px;line-height:1}
 .lang-card .hello{margin-top:auto;font-size:28px;font-weight:700;letter-spacing:-.03em}
+[dir=rtl] .lang-card .hello{text-align:right}
+@media (max-width:350px){.lang-card .hello{font-size:22px}}
 .lang-card h3{font-size:17px;font-weight:600;margin:0;letter-spacing:-.015em}
 .lang-card .go{color:var(--blue);font-size:15px}
 .note{color:#6e6e73;font-size:15px;margin-top:28px;text-align:center}

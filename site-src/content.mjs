@@ -23,7 +23,9 @@ export function mainText(html) {
   let m = pick(html, /<main[^>]*>([\s\S]*?)<\/main>/)
     .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/g, '')
     .replace(/<(a|div)[^>]*class="[^"]*\bbadge\b[^"]*"[\s\S]*?<\/\1>/g, '') // store badges
-    .replace(/<[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/(span|div)>/g, '');
+    .replace(/<[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/(span|div)>/g, '')
+    // A list item that holds its own heading or paragraphs is read as those blocks, not as one run-on line.
+    .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/g, (li, inner) => /<(h[1-4]|p)\b/.test(inner) ? inner : li);
   const out = [];
   const re = /<(h[1-4]|p|li|summary|figcaption|blockquote|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g;
   let x;

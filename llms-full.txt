@@ -178,15 +178,23 @@ Play the audio for a passage and follow the words on the page. Notice where the 
 ### Notice words that travel together
 English often carries meaning in small groups of words: look for, give up, at last. Watch for them as you read. In Luna Reader you can save phrases as well as single words, and practise both later.
 ### Try an original English example
-On Saturday morning, Maya walks to the market. The air is cold, but the bread is still warm. She buys two loaves and takes the long way home. This original example illustrates the reading approach; it is not a promise of a particular in-app title.
+On Saturday morning, Maya walks to the market. The air is cold, but the bread is still warm. She buys two loaves and takes the long way home.
+This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Graded stories for every level
 Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
+- A1–A2 Beginner
+- B1–B2 Intermediate
+- C1–C2 Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
-- Fill in the blanks: complete the missing words in stories you have read.
-- Build a sentence: put the words back in order to rebuild up to 10 sentences from a story.
-- Paragraph ordering: arrange the paragraphs of a story in the right order.
-- Word practice: match the words and phrases you saved while reading with their meanings.
+#### Fill in the blanks
+Complete the missing words in stories you have read.
+#### Build a sentence
+Put the words back in order to rebuild up to 10 sentences from a story.
+#### Paragraph ordering
+Arrange the paragraphs of a story in the right order.
+#### Word practice
+Match the words and phrases you saved while reading with their meanings.
 ### Read English news as well
 When English is your learning language, the news section of Luna Reader shows articles in English. You read them the same way as a story: tap a word to see its meaning and save the ones you want to practise later. It brings current topics into your English reading alongside the stories.
 ### Listen to English songs with the lyrics
@@ -234,15 +242,24 @@ Play the audio for a passage and follow the words on the page. German spelling i
 ### Take long words apart
 German often joins words into one: Handschuh is Hand (hand) plus Schuh (shoe), a glove. When a long word stops you, look for the parts you already know, then tap it in Luna Reader to check its meaning. Nouns are written with a capital letter, which makes them easy to spot.
 ### Try an original German example
-Am Morgen öffnet Lena das Fenster. Draußen regnet es, aber die Straße ist ruhig. Sie trinkt einen Kaffee und liest die erste Seite ihres Buches. — In the morning, Lena opens the window. It is raining outside, but the street is quiet. She drinks a coffee and reads the first page of her book. This original example illustrates the reading approach; it is not a promise of a particular in-app title.
+Am Morgen öffnet Lena das Fenster. Draußen regnet es, aber die Straße ist ruhig. Sie trinkt einen Kaffee und liest die erste Seite ihres Buches.
+In the morning, Lena opens the window. It is raining outside, but the street is quiet. She drinks a coffee and reads the first page of her book.
+This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Graded stories for every level
 Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
+- A1–A2 Beginner
+- B1–B2 Intermediate
+- C1–C2 Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
-- Fill in the blanks: complete the missing words in stories you have read.
-- Build a sentence: put the words back in order to rebuild up to 10 sentences from a story.
-- Paragraph ordering: arrange the paragraphs of a story in the right order.
-- Word practice: match the words and phrases you saved while reading with their meanings.
+#### Fill in the blanks
+Complete the missing words in stories you have read.
+#### Build a sentence
+Put the words back in order to rebuild up to 10 sentences from a story.
+#### Paragraph ordering
+Arrange the paragraphs of a story in the right order.
+#### Word practice
+Match the words and phrases you saved while reading with their meanings.
 ### Read German news as well
 When German is your learning language, the news section of Luna Reader shows articles in German. You read them the same way as a story: tap a word to see its meaning and save the ones you want to practise later. It brings current topics into your German reading alongside the stories.
 ### Listen to German songs with the lyrics
@@ -315,19 +332,28 @@ Last updated: 6 December 2026
 Begin with a short section instead of trying to finish a long story. Read once for the situation: who is speaking, where they are and what is happening. Tap a word when its meaning prevents you from following the story, then return to the sentence.
 ### Connect written words with sound
 Listen to the passage and follow the text. Notice where a word begins and ends, and how the sentence sounds as a whole. You can repeat a short sentence aloud at your own pace. Listening supports your reading practice; you do not need to imitate every sound perfectly before moving on.
-### Try an original Russian example
-Утром Анна открывает книгу. За окном идёт дождь, а в комнате тихо. Она читает первую страницу и улыбается. — In the morning, Anna opens a book. It is raining outside, and the room is quiet. She reads the first page and smiles. This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Return to the story
 Read the passage again after looking up a few words. See whether you can follow more of it without stopping. Luna Reader supports English, German, Spanish, Turkish and Russian learning content, with music and news as other ways to explore language.
+### Try an original Russian example
+Утром Анна открывает книгу. За окном идёт дождь, а в комнате тихо. Она читает первую страницу и улыбается.
+In the morning, Anna opens a book. It is raining outside, and the room is quiet. She reads the first page and smiles.
+This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Graded stories for every level
 Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
+- A1–A2 Beginner
+- B1–B2 Intermediate
+- C1–C2 Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
-- Fill in the blanks: complete the missing words in stories you have read.
-- Build a sentence: put the words back in order to rebuild up to 10 sentences from a story.
-- Paragraph ordering: arrange the paragraphs of a story in the right order.
-- Word practice: match the words and phrases you saved while reading with their meanings.
-### Russian grammar exercises
+#### Fill in the blanks
+Complete the missing words in stories you have read.
+#### Build a sentence
+Put the words back in order to rebuild up to 10 sentences from a story.
+#### Paragraph ordering
+Arrange the paragraphs of a story in the right order.
+#### Word practice
+Match the words and phrases you saved while reading with their meanings.
+#### Russian grammar exercises
 Luna Reader also includes Russian grammar exercises organised by topic. Each topic shows how you are doing, from Start to Mastered, so you can see which areas need more practice and come back to them.
 ### Read Russian news as well
 When Russian is your learning language, the news section of Luna Reader shows articles in Russian. You read them the same way as a story: tap a word to see its meaning and save the ones you want to practise later. It is a way to bring current topics into your Russian reading alongside the stories.
@@ -376,15 +402,24 @@ Spanish is written much as it is spoken, so following the text while you listen 
 ### Watch the verb endings
 Spanish verbs change their ending with the person: leo is “I read”, lees is “you read”, lee is “he or she reads”. Because the ending carries that information, the subject is often missing from the sentence. Tap a word in Luna Reader to see its meaning, keep reading, and let the patterns become familiar.
 ### Try an original Spanish example
-Por la mañana, Lucía abre la ventana. Afuera llueve, pero la calle está tranquila. Toma un café y lee la primera página de su libro. — In the morning, Lucía opens the window. It is raining outside, but the street is quiet. She has a coffee and reads the first page of her book. This original example illustrates the reading approach; it is not a promise of a particular in-app title.
+Por la mañana, Lucía abre la ventana. Afuera llueve, pero la calle está tranquila. Toma un café y lee la primera página de su libro.
+In the morning, Lucía opens the window. It is raining outside, but the street is quiet. She has a coffee and reads the first page of her book.
+This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Graded stories for every level
 Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
+- A1–A2 Beginner
+- B1–B2 Intermediate
+- C1–C2 Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
-- Fill in the blanks: complete the missing words in stories you have read.
-- Build a sentence: put the words back in order to rebuild up to 10 sentences from a story.
-- Paragraph ordering: arrange the paragraphs of a story in the right order.
-- Word practice: match the words and phrases you saved while reading with their meanings.
+#### Fill in the blanks
+Complete the missing words in stories you have read.
+#### Build a sentence
+Put the words back in order to rebuild up to 10 sentences from a story.
+#### Paragraph ordering
+Arrange the paragraphs of a story in the right order.
+#### Word practice
+Match the words and phrases you saved while reading with their meanings.
 ### Read Spanish news as well
 When Spanish is your learning language, the news section of Luna Reader shows articles in Spanish. You read them the same way as a story: tap a word to see its meaning and save the ones you want to practise later. It brings current topics into your Spanish reading alongside the stories.
 ### Listen to Spanish songs with the lyrics
@@ -432,15 +467,24 @@ Turkish is written much as it is spoken, so following the text while you listen 
 ### Notice the endings
 A Turkish word often changes its ending rather than adding a separate word: ev is “house”, evde is “in the house”, evden is “from the house”. When you tap a word in Luna Reader you see the meaning of the form in front of you, so you can keep reading and let the patterns become familiar.
 ### Try an original Turkish example
-Sabah Elif pencereyi açıyor. Dışarıda yağmur yağıyor ama sokak sessiz. Bir bardak çay alıyor ve kitabın ilk sayfasını okuyor. — In the morning, Elif opens the window. It is raining outside, but the street is quiet. She takes a glass of tea and reads the first page of the book. This original example illustrates the reading approach; it is not a promise of a particular in-app title.
+Sabah Elif pencereyi açıyor. Dışarıda yağmur yağıyor ama sokak sessiz. Bir bardak çay alıyor ve kitabın ilk sayfasını okuyor.
+In the morning, Elif opens the window. It is raining outside, but the street is quiet. She takes a glass of tea and reads the first page of the book.
+This original example illustrates the reading approach; it is not a promise of a particular in-app title.
 ### Graded stories for every level
 Luna Reader works like a library of graded readers. Stories are grouped by level, starting at A1, so beginners can begin with short, simple texts and move on to longer ones as their reading improves. Every story has audio and tap-to-translate words, so each one is reading and listening practice at the same time.
+- A1–A2 Beginner
+- B1–B2 Intermediate
+- C1–C2 Advanced
 ### Practise with the stories you have read
 Finishing a story is where practice begins. When you complete a level story in Luna Reader, its exercises appear in the practice area, built from the text you have just read.
-- Fill in the blanks: complete the missing words in stories you have read.
-- Build a sentence: put the words back in order to rebuild up to 10 sentences from a story.
-- Paragraph ordering: arrange the paragraphs of a story in the right order.
-- Word practice: match the words and phrases you saved while reading with their meanings.
+#### Fill in the blanks
+Complete the missing words in stories you have read.
+#### Build a sentence
+Put the words back in order to rebuild up to 10 sentences from a story.
+#### Paragraph ordering
+Arrange the paragraphs of a story in the right order.
+#### Word practice
+Match the words and phrases you saved while reading with their meanings.
 ### Read Turkish news as well
 When Turkish is your learning language, the news section of Luna Reader shows articles in Turkish. You read them the same way as a story: tap a word to see its meaning and save the ones you want to practise later. It brings current topics into your Turkish reading alongside the stories.
 ### Listen to Turkish songs with the lyrics
