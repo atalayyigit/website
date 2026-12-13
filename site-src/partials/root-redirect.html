@@ -1,6 +1,6 @@
 <script>
 (function () {
-  const routes = {en: '', tr: 'tr/', ru: 'ru/', ar: 'ar/', fr: 'fr/', zh: 'zh-hans/', de: 'de/', el: 'el/', es: 'es/', ja: 'ja/', ko: 'ko/'};
+  const routes = {en: '', tr: 'tr/', ru: 'ru/', ar: 'ar/', fr: 'fr/', zh: 'zh-hans/', de: 'de/', el: 'el/', es: 'es/', ja: 'ja/', ko: 'ko/', pt: 'pt/'};
   const supported = value => {
     const key = String(value || '').toLowerCase().split('-')[0];
     return Object.prototype.hasOwnProperty.call(routes, key) ? key : null;

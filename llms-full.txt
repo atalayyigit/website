@@ -37,7 +37,7 @@
 
 ## Website languages
 
-The site is available in English (/), Turkish (/tr/), Russian (/ru/), Arabic (/ar/), German (/de/), Greek (/el/), Spanish (/es/), French (/fr/), Japanese (/ja/), Korean (/ko/) and Simplified Chinese (/zh-hans/). Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
+The site is available in English (/), Turkish (/tr/), Russian (/ru/), Arabic (/ar/), German (/de/), Greek (/el/), Spanish (/es/), French (/fr/), Japanese (/ja/), Korean (/ko/), Simplified Chinese (/zh-hans/) and Brazilian Portuguese (/pt/). Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
 
 ---
 

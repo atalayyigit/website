@@ -16,7 +16,9 @@ def check(ok, msg):
         errors.append(f'{current} {msg}')
 
 current = 'site'
-check(len(pages)==88 and len(set(sitemap))==len(sitemap)==90, 'sitemap')
+# Every locale has a homepage and 7 guides; the sitemap also lists support.html and privacy.html.
+expected_pages = len(languages)*8
+check(len(pages)==expected_pages and len(set(sitemap))==len(sitemap)==expected_pages+2, 'sitemap')
 check(set(sitemap)-set(pages)=={BASE+'support.html', BASE+'privacy.html'},'unexpected extras')
 headers = json.loads(Path('staticwebapp.config.json').read_text())['globalHeaders']
 check(headers.get('X-Content-Type-Options')=='nosniff' and headers.get('X-Frame-Options') in ['DENY','SAMEORIGIN'],'headers')
@@ -67,7 +69,7 @@ for current,f in pages.items():
     expected={l['hreflang']:BASE+l['dir']+suffix for l in languages}
     expected['x-default']=BASE+suffix
     alternates=[a for t,a in d.tags if t=='link' and 'hreflang' in a]
-    check(len(alternates)==12 and {a['hreflang']:a['href'] for a in alternates}==expected and set(expected.values())<=pages.keys(),'hreflang')
+    check(len(alternates)==len(languages)+1 and {a['hreflang']:a['href'] for a in alternates}==expected and set(expected.values())<=pages.keys(),'hreflang')
     check([a['href'] for t,a in d.tags if t=='link' and a.get('rel')=='canonical']==[current],'canonical')
     meta={a.get('property',a.get('name')):a.get('content','') for t,a in d.tags if t=='meta'}
     check('noindex' not in meta.get('robots','').lower() and meta.get('og:url')==current,'indexability')

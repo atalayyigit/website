@@ -7,7 +7,8 @@ const engine=process.argv[2] || 'chromium';
 const browser=await ({chromium,webkit,firefox})[engine].launch(engine==='chromium'?{channel:'chrome'}:{});
 const site='https://lunasoft.com.tr';
 const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunasoft\.com\.tr(\/[^<]+\/)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,87);
+// Every locale has a homepage and 7 guides; the English homepage (/) is not matched here.
+assert.equal(urls.length,JSON.parse(fs.readFileSync('site-src/locales.json','utf8')).length*8-1);
 const query='?utm_source=instagram&utm_campaign=qa%20sample&noredirect=1#top';
 const cfg=JSON.parse(fs.readFileSync('staticwebapp.config.json'));
 const errors=[];

@@ -1,4 +1,4 @@
-// Builds the 11 Luna homepages and 77 guides from shared templates.
+// Builds the Luna homepage and 7 guides for every locale in site-src/locales.json from shared templates.
 //   node site-src/build.mjs          write the pages
 //   node site-src/build.mjs --check  fail if a committed page, sitemap.xml or llms-full.txt differs from the build
 // Also writes sitemap.xml and llms-full.txt. A page's lastmod / Article dateModified comes from
@@ -258,6 +258,7 @@ for (const job of jobs) {
   if (check) {
     if (!fs.existsSync(job.out) || fs.readFileSync(job.out, 'utf8') !== html) stale.push(path.relative(ROOT, job.out));
   } else if (!fs.existsSync(job.out) || fs.readFileSync(job.out, 'utf8') !== html) {
+    fs.mkdirSync(path.dirname(job.out), { recursive: true });
     fs.writeFileSync(job.out, html); written++;
   }
 }
