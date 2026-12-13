@@ -24,6 +24,8 @@ export function mainText(html) {
     .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/g, '')
     .replace(/<(a|div)[^>]*class="[^"]*\bbadge\b[^"]*"[\s\S]*?<\/\1>/g, '') // store badges
     .replace(/<[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/(span|div)>/g, '')
+    // The label above a guide's language chips is a span; read it as its own line so the list keeps its heading.
+    .replace(/<span class="gp-langs-label">([\s\S]*?)<\/span>/g, '<p>$1:</p>')
     // A list item that holds its own heading or paragraphs is read as those blocks, not as one run-on line.
     .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/g, (li, inner) => /<(h[1-4]|p)\b/.test(inner) ? inner : li);
   const out = [];
