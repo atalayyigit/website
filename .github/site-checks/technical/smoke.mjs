@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const root=fs.realpathSync(process.argv[2]||'.'), origin='https://lunasoft.com.tr';
+const headers=JSON.parse(fs.readFileSync(path.join(root,'staticwebapp.config.json'))).globalHeaders;
 const engines={chromium,webkit,firefox};
 const name=process.argv[3]||'chromium';
 const browser=await engines[name].launch(name==='chromium'?{channel:'chrome'}:{});
@@ -21,7 +22,7 @@ for(const js of [true,false]){
  const fail=(...args)=>failures.push([current,js,...args]);
  await c.route('**/*', r=>{
   const u=new URL(r.request().url()),f=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
-  if(u.origin===origin&&f.startsWith(root+path.sep)&&fs.statSync(f,{throwIfNoEntry:false})?.isFile())return r.fulfill({path:f});
+  if(u.origin===origin&&f.startsWith(root+path.sep)&&fs.statSync(f,{throwIfNoEntry:false})?.isFile())return r.fulfill({path:f,headers:f.endsWith('.html')?headers:undefined});
   if(allowMocks&&u.origin!==origin)return r.fulfill({body:'',contentType:'application/javascript'});
   fail('request',u.pathname);return r.abort();
  });

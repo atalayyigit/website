@@ -19,6 +19,7 @@ jobs:
       - run: node site-src/build.mjs --check
       - run: node .github/site-checks/check-pages.mjs
       - run: node .github/site-checks/capi.test.mjs
+      - run: node .github/site-checks/csp.test.mjs
       - run: node .github/site-checks/technical/consent.mjs
       - run: node .github/site-checks/technical/paint.mjs
       - run: python3 .github/site-checks/technical/audit.py
