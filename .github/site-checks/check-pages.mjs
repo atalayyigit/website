@@ -42,7 +42,9 @@ for (const f of pages) {
     for (const n of ld?.['@graph'] || []) {
       if (n['@type'] === 'Article') {
         if (n.headline !== h1) fail(f, 'Article headline differs from H1');
-        if (lastmods.has(url) && n.dateModified !== lastmods.get(url)) fail(f, `Article dateModified ${n.dateModified} != sitemap ${lastmods.get(url)}`);
+        if (lastmods.has(url) && String(n.dateModified).slice(0, 10) !== lastmods.get(url)) fail(f, `Article dateModified ${n.dateModified} != sitemap ${lastmods.get(url)}`);
+        for (const k of ['datePublished', 'dateModified']) if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(n[k] || '')) fail(f, `Article ${k} needs a time zone: ${n[k]}`);
+        if (!(Array.isArray(n.image) ? n.image[0] : n.image)) fail(f, 'Article image missing');
       }
       if (n['@type'] === 'BreadcrumbList' && n.itemListElement.at(-1).name !== h1) fail(f, 'breadcrumb name differs from H1');
     }

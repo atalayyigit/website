@@ -222,6 +222,15 @@ for (const loc of locales) {
   for (const slug of GUIDES) jobs.push({ out: path.join(ROOT, loc.dir, 'learn', slug, 'index.html'), make: () => buildGuide(loc, slug), code: loc.code });
 }
 const check = process.argv.includes('--check');
+// Article structured data, applied after the content fingerprint so it does not move any page's date.
+// Google asks for an image and for dates with a time zone: the Article gets the page's own share
+// image, and its real publish/update days are written as midnight Istanbul time (+03:00).
+function articleMarkup(html) {
+  if (!html.includes('"@type": "Article"') && !html.includes('"@type":"Article"')) return html;
+  const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
+  return html.replace(/"@type": ?"Article",/, m => og ? `${m} "image": ["${og}"],` : m)
+    .replace(/"(datePublished|dateModified)": ?"(\d{4}-\d{2}-\d{2})"/g, '"$1":"$2T00:00:00+03:00"');
+}
 const only = process.argv.filter(a => !a.startsWith('--')).slice(2);
 let stale = [];
 let written = 0;
@@ -242,6 +251,7 @@ for (const job of jobs) {
   }
   const date = (lastmod[page] || {}).date || TODAY;
   html = html.replace(/"dateModified":"[^"]*"/, `"dateModified":"${date}"`);
+  html = articleMarkup(html);
   // Output-only normalization does not change the destination or the content date.
   html = stableLinks(html, page);
   built.set(page, { html, date });
