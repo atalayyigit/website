@@ -41,10 +41,14 @@
     try { localStorage.removeItem(KEY); } catch(e){}
     return null;
   }
+  // Public suffixes of the hosts this site runs on (production, Azure previews); no cookie can be set on them.
+  var PUBLIC_SUFFIX = /^(?:tr|com\.tr|net|azurestaticapps\.net)$/i;
+  C.PUBLIC_SUFFIX = PUBLIC_SUFFIX;
   function dropCookie(name){
     var host = location.hostname.split('.');
     document.cookie = name + '=;max-age=0;path=/';
-    for (var i = 0; i < host.length; i++) document.cookie = name + '=;max-age=0;path=/;domain=.' + host.slice(i).join('.');
+    // Skip public suffixes ('.com.tr', '.tr'): browsers reject them and Firefox logs an error each time.
+    for (var i = 0; i < host.length; i++) { var d = host.slice(i).join('.'); if (!PUBLIC_SUFFIX.test(d)) document.cookie = name + '=;max-age=0;path=/;domain=.' + d; }
   }
   // Remove what a purpose left behind: earlier visits, a withdrawn "yes", or the old always-on setup.
   function wipe(p){

@@ -29,6 +29,9 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
         var parts = window.location.hostname.split('.');
         for (var i = 0; i < parts.length; i++) {
           var dom = parts.slice(parts.length - 1 - i).join('.');
+          // Public suffixes are never accepted: skip the write (Firefox logs each rejection) but keep
+          // counting, so the index still matches fbevents.js (fb.2 on .lunasoft.com.tr).
+          if (MKT.PUBLIC_SUFFIX && MKT.PUBLIC_SUFFIX.test(dom)) continue;
           document.cookie = '__luna_ck=1;path=/;domain=.' + dom;
           if (/(?:^|; )__luna_ck=1/.test(document.cookie)) {
             document.cookie = '__luna_ck=;max-age=0;path=/;domain=.' + dom;

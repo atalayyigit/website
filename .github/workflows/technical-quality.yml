@@ -22,6 +22,8 @@ jobs:
       - run: node .github/site-checks/technical/consent.mjs
       - run: node .github/site-checks/technical/paint.mjs
       - run: python3 .github/site-checks/technical/audit.py
+      - run: node .github/deploy/stage-site.test.mjs
+      - run: node .github/deploy/stage-site.mjs "$RUNNER_TEMP/_site"
       - run: git diff --exit-code
 
       - name: Check published revision
@@ -51,11 +53,17 @@ jobs:
         env:
           ALL_LOCALES: "1"
           CHECK_LABELS: "1"
+        # Every suite runs even if an earlier one fails; the step fails if any suite failed.
         run: |
+          failed=""
           for suite in smoke aliases consent-navigation; do
+            echo "::group::$suite (${{ matrix.engine }})"
             if [ "$suite" = smoke ]; then
-              node "$RUNNER_TEMP/luna-qa/smoke.mjs" . "${{ matrix.engine }}"
+              node "$RUNNER_TEMP/luna-qa/smoke.mjs" . "${{ matrix.engine }}" || failed="$failed $suite"
             else
-              node "$RUNNER_TEMP/luna-qa/$suite.mjs" "${{ matrix.engine }}"
+              node "$RUNNER_TEMP/luna-qa/$suite.mjs" "${{ matrix.engine }}" || failed="$failed $suite"
             fi
+            echo "::endgroup::"
           done
+          if [ -n "$failed" ]; then echo "::error::failed suites:$failed"; exit 1; fi
+          echo "all suites passed on ${{ matrix.engine }}"

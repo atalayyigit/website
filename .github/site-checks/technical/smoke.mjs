@@ -45,7 +45,7 @@ for(const js of [true,false]){
   if(!route.includes('/learn/')||route.includes('/ru/learn/')){
    await p.locator('.menu-toggle').focus();await p.keyboard.press('Enter');
    await p.keyboard.press(name==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');
-   if(!await p.locator('#navigation :focus').count())fail('tab');
+   if(!await p.locator('#navigation :focus').count())fail('tab',await p.evaluate(()=>{const e=document.activeElement,n=document.getElementById('navigation');return [e&&(e.tagName+(e.id?'#'+e.id:'')+(e.className?'.'+e.className:'')),n.getAttribute('aria-expanded')??document.querySelector('.menu-toggle').getAttribute('aria-expanded'),getComputedStyle(n).display,n.scrollHeight>n.clientHeight]}));
    await p.keyboard.press('Escape');
    if(!await p.locator('.menu-toggle:focus').count())fail('escape');
    const target=p.locator('a[data-store=ios]').last();

@@ -48,7 +48,7 @@
 <link rel="alternate" hreflang="ja" href="https://lunasoft.com.tr/ja/">
 <link rel="alternate" hreflang="ko" href="https://lunasoft.com.tr/ko/">
 <link rel="alternate" hreflang="x-default" href="https://lunasoft.com.tr/">
-<link rel="stylesheet" href="../luna/home.css?v=74e8b6d611">
+<link rel="stylesheet" href="../luna/home.css?v=efef86d6a4">
 <link rel="preload" as="image" href="../luna/assets/app/library.webp" imagesrcset="../luna/assets/app/library-390.webp 390w, ../luna/assets/app/library-520.webp 520w, ../luna/assets/app/library.webp 780w" imagesizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" fetchpriority="high">
 <!-- Consent (SEC-01). Optional measurement is OFF until the visitor chooses. Purposes:
      a = analytics (Google Analytics 4), r = session recording (Microsoft Clarity),
@@ -93,10 +93,14 @@
     try { localStorage.removeItem(KEY); } catch(e){}
     return null;
   }
+  // Public suffixes of the hosts this site runs on (production, Azure previews); no cookie can be set on them.
+  var PUBLIC_SUFFIX = /^(?:tr|com\.tr|net|azurestaticapps\.net)$/i;
+  C.PUBLIC_SUFFIX = PUBLIC_SUFFIX;
   function dropCookie(name){
     var host = location.hostname.split('.');
     document.cookie = name + '=;max-age=0;path=/';
-    for (var i = 0; i < host.length; i++) document.cookie = name + '=;max-age=0;path=/;domain=.' + host.slice(i).join('.');
+    // Skip public suffixes ('.com.tr', '.tr'): browsers reject them and Firefox logs an error each time.
+    for (var i = 0; i < host.length; i++) { var d = host.slice(i).join('.'); if (!PUBLIC_SUFFIX.test(d)) document.cookie = name + '=;max-age=0;path=/;domain=.' + d; }
   }
   // Remove what a purpose left behind: earlier visits, a withdrawn "yes", or the old always-on setup.
   function wipe(p){
@@ -485,7 +489,7 @@
 <header class="gnav"><div class="wrap">
 <a class="brand" href="#" aria-label="Luna Reader ホーム"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">☰</button>
-<nav id="navigation" aria-label="メインナビゲーション"><a href="#read">読む</a><a href="#practice">練習</a><a href="#music">音楽とニュース</a><a href="#languages">言語</a><a href="#stories">試してみる</a><a href="#faq">よくある質問</a><div class="nav-langs" role="group" aria-label="サイトの表示言語"><span class="nav-langs-title" aria-hidden="true">◎ サイトの表示言語</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<nav id="navigation" tabindex="-1" aria-label="メインナビゲーション"><a href="#read">読む</a><a href="#practice">練習</a><a href="#music">音楽とニュース</a><a href="#languages">言語</a><a href="#stories">試してみる</a><a href="#faq">よくある質問</a><div class="nav-langs" role="group" aria-label="サイトの表示言語"><span class="nav-langs-title" aria-hidden="true">◎ サイトの表示言語</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
 <div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">サイトの表示言語</span><select id="site-language" aria-label="サイトの表示言語"><option value="en" data-url="../">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="/ja/" selected>日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">アプリを入手</a></div>
 </div></header>
 <main>
@@ -712,6 +716,9 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
         var parts = window.location.hostname.split('.');
         for (var i = 0; i < parts.length; i++) {
           var dom = parts.slice(parts.length - 1 - i).join('.');
+          // Public suffixes are never accepted: skip the write (Firefox logs each rejection) but keep
+          // counting, so the index still matches fbevents.js (fb.2 on .lunasoft.com.tr).
+          if (MKT.PUBLIC_SUFFIX && MKT.PUBLIC_SUFFIX.test(dom)) continue;
           document.cookie = '__luna_ck=1;path=/;domain=.' + dom;
           if (/(?:^|; )__luna_ck=1/.test(document.cookie)) {
             document.cookie = '__luna_ck=;max-age=0;path=/;domain=.' + dom;

@@ -48,7 +48,7 @@
 <link rel="alternate" hreflang="ja" href="https://lunasoft.com.tr/ja/learn/learn-english-with-news/">
 <link rel="alternate" hreflang="ko" href="https://lunasoft.com.tr/ko/learn/learn-english-with-news/">
 <link rel="alternate" hreflang="x-default" href="https://lunasoft.com.tr/learn/learn-english-with-news/">
-<link rel="stylesheet" href="../../../luna/home.css?v=74e8b6d611">
+<link rel="stylesheet" href="../../../luna/home.css?v=efef86d6a4">
 <link rel="stylesheet" href="../../../luna/guide.css?v=a13ad44c75">
 <!-- Consent (SEC-01). Optional measurement is OFF until the visitor chooses. Purposes:
      a = analytics (Google Analytics 4), r = session recording (Microsoft Clarity),
@@ -93,10 +93,14 @@
     try { localStorage.removeItem(KEY); } catch(e){}
     return null;
   }
+  // Public suffixes of the hosts this site runs on (production, Azure previews); no cookie can be set on them.
+  var PUBLIC_SUFFIX = /^(?:tr|com\.tr|net|azurestaticapps\.net)$/i;
+  C.PUBLIC_SUFFIX = PUBLIC_SUFFIX;
   function dropCookie(name){
     var host = location.hostname.split('.');
     document.cookie = name + '=;max-age=0;path=/';
-    for (var i = 0; i < host.length; i++) document.cookie = name + '=;max-age=0;path=/;domain=.' + host.slice(i).join('.');
+    // Skip public suffixes ('.com.tr', '.tr'): browsers reject them and Firefox logs an error each time.
+    for (var i = 0; i < host.length; i++) { var d = host.slice(i).join('.'); if (!PUBLIC_SUFFIX.test(d)) document.cookie = name + '=;max-age=0;path=/;domain=.' + d; }
   }
   // Remove what a purpose left behind: earlier visits, a withdrawn "yes", or the old always-on setup.
   function wipe(p){
@@ -485,7 +489,7 @@
 <header class="gnav"><div class="wrap">
 <a class="brand" href="../../../tr/" aria-label="Luna Reader"><img src="../../../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç" data-label-open="Menüyü aç" data-label-close="Menüyü kapat">☰</button>
-<nav id="navigation" aria-label="Ana menü"><a href="../../../tr/#read">Okuma</a><a href="../../../tr/#practice">Alıştırmalar</a><a href="../../../tr/#music">Müzik ve Haberler</a><a href="../../../tr/#languages">Diller</a><a href="../../../tr/#stories">Hikâyeyi dene</a><a href="../../../tr/#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../../../learn/learn-english-with-news/" lang="en" hreflang="en">English</a><a data-locale-link href="/tr/learn/learn-english-with-news/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../../../ru/learn/learn-english-with-news/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../../../ar/learn/learn-english-with-news/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../../../fr/learn/learn-english-with-news/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../../../zh-hans/learn/learn-english-with-news/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../../../de/learn/learn-english-with-news/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../../../el/learn/learn-english-with-news/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../../../es/learn/learn-english-with-news/" lang="es" hreflang="es">Español</a><a data-locale-link href="../../../ja/learn/learn-english-with-news/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../../../ko/learn/learn-english-with-news/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<nav id="navigation" tabindex="-1" aria-label="Ana menü"><a href="../../../tr/#read">Okuma</a><a href="../../../tr/#practice">Alıştırmalar</a><a href="../../../tr/#music">Müzik ve Haberler</a><a href="../../../tr/#languages">Diller</a><a href="../../../tr/#stories">Hikâyeyi dene</a><a href="../../../tr/#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../../../learn/learn-english-with-news/" lang="en" hreflang="en">English</a><a data-locale-link href="/tr/learn/learn-english-with-news/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../../../ru/learn/learn-english-with-news/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../../../ar/learn/learn-english-with-news/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../../../fr/learn/learn-english-with-news/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../../../zh-hans/learn/learn-english-with-news/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../../../de/learn/learn-english-with-news/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../../../el/learn/learn-english-with-news/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../../../es/learn/learn-english-with-news/" lang="es" hreflang="es">Español</a><a data-locale-link href="../../../ja/learn/learn-english-with-news/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../../../ko/learn/learn-english-with-news/" lang="ko" hreflang="ko">한국어</a></div></nav>
 <div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Site dili</span><select id="site-language" aria-label="Site dili"><option value="en" data-url="../../../learn/learn-english-with-news/">English</option><option value="tr" data-url="/tr/learn/learn-english-with-news/" selected>Türkçe</option><option value="ru" data-url="../../../ru/learn/learn-english-with-news/">Русский</option><option value="ar" data-url="../../../ar/learn/learn-english-with-news/">العربية</option><option value="fr" data-url="../../../fr/learn/learn-english-with-news/">Français</option><option value="zh-Hans" data-url="../../../zh-hans/learn/learn-english-with-news/">简体中文</option><option value="de" data-url="../../../de/learn/learn-english-with-news/">Deutsch</option><option value="el" data-url="../../../el/learn/learn-english-with-news/">Ελληνικά</option><option value="es" data-url="../../../es/learn/learn-english-with-news/">Español</option><option value="ja" data-url="../../../ja/learn/learn-english-with-news/">日本語</option><option value="ko" data-url="../../../ko/learn/learn-english-with-news/">한국어</option></select></label><a class="pill" href="#download">Uygulamayı indir</a></div>
 </div></header>
 <main class="guide-page">
@@ -526,6 +530,9 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
         var parts = window.location.hostname.split('.');
         for (var i = 0; i < parts.length; i++) {
           var dom = parts.slice(parts.length - 1 - i).join('.');
+          // Public suffixes are never accepted: skip the write (Firefox logs each rejection) but keep
+          // counting, so the index still matches fbevents.js (fb.2 on .lunasoft.com.tr).
+          if (MKT.PUBLIC_SUFFIX && MKT.PUBLIC_SUFFIX.test(dom)) continue;
           document.cookie = '__luna_ck=1;path=/;domain=.' + dom;
           if (/(?:^|; )__luna_ck=1/.test(document.cookie)) {
             document.cookie = '__luna_ck=;max-age=0;path=/;domain=.' + dom;

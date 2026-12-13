@@ -75,7 +75,33 @@ def check(rows, raw, assets, match):
         failures.append('HSTS')
     if not headers.get('permissions-policy') or not any(headers.get(h) for h in ('content-security-policy','content-security-policy-report-only')):
         failures.append('CSP/Permissions-Policy')
+    # Browsers ignore (and log a console error for) these directives in a report-only policy.
+    for d in ('upgrade-insecure-requests','block-all-mixed-content','sandbox'):
+        if re.search(r'(^|;)\s*'+d+r'\b',headers.get('content-security-policy-report-only','')):
+            failures.append('directive ignored in report-only CSP: '+d)
     return failures
+
+# Repository-only files that must never be served, whatever the status code (a 404 status
+# with the file as its body is still a leak). Checked with GET and HEAD.
+private = ['/site-src/build.mjs','/site-src/locales.json','/site-src/ppid.json','/site-src/lastmod.json',
+           '/site-src/','/.github/site-checks/check-pages.mjs','/.github/workflows/technical-quality.yml','/api/capi/index.js']
+
+def private_files():
+    failures=[]
+    for p in private:
+        args=['curl','-q','-sS','--compressed','--max-time','18','--proto','=https','-o','-','-w','\n%{http_code}']
+        for method in ('GET','HEAD'):
+            r=subprocess.run(args+(['-I'] if method=='HEAD' else [])+[base+p],capture_output=True)
+            body,_,code=r.stdout.rpartition(b'\n')
+            file=root/p.lstrip('/')
+            leaked=method=='GET' and file.is_file() and body.strip()==file.read_bytes().strip()
+            if r.returncode or code.decode()!='404' or leaked:
+                failures.append(f'private file reachable: {method} {p} {code.decode()}'+(' (source body served)' if leaked else ''))
+    return failures
+
+def csp_mode(raw):
+    h={k.lower() for k,_ in (s.split(':',1) for s in raw.splitlines() if ':' in s)}
+    return 'enforced' if 'content-security-policy' in h else 'report-only' if 'content-security-policy-report-only' in h else 'none'
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -85,8 +111,10 @@ if __name__=='__main__':
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         rows=list(pool.map(request,paths+metadata+aliases+assets))
     print(json.dumps(rows))
-    problems=check(rows,request('/',True),assets,args.match)
-    print(f'{len(paths)} pages, {len(metadata)} metadata, {len(aliases)} variants, {len(assets)} assets, {len(problems)} failures',file=sys.stderr)
+    raw=request('/',True)
+    problems=check(rows,raw,assets,args.match)+private_files()
+    print('CSP mode: '+csp_mode(raw),file=sys.stderr)
+    print(f'{len(private)*2} private-file requests, {len(paths)} pages, {len(metadata)} metadata, {len(aliases)} variants, {len(assets)} assets, {len(problems)} failures',file=sys.stderr)
     if problems:
         print(*problems,sep='\n',file=sys.stderr)
         sys.exit(1)
