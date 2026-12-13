@@ -72,7 +72,7 @@ for (const f of pages) {
     const cards = [...rel.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
     if (new Set(cards).size !== cards.length) fail(f, 'duplicate guide card');
     for (const h of cards) {
-      const t = path.normalize(path.join(path.dirname(f), h)).replace(/[\/]+$/, '');
+      const t = path.normalize(h.startsWith('/') ? h.slice(1) : path.join(path.dirname(f), h)).replace(/[\/]+$/, '');
       if (t === path.dirname(f)) fail(f, `guide card links to itself (${h})`);
       else if (!fs.existsSync(path.join(t, 'index.html'))) fail(f, `guide card target missing (${h})`);
       else if (path.dirname(path.dirname(t)) !== path.dirname(path.dirname(path.dirname(f)))) fail(f, `guide card leaves the locale (${h})`);

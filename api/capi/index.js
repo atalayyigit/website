@@ -52,36 +52,24 @@ function postJson(host, path, payload) {
 // The page calls this endpoint same-origin. Browsers attach an Origin header to POSTs, so a
 // foreign site's page can be refused here; a non-browser client can still forge it, so this
 // is one layer, not authentication.
-const ALLOWED_ORIGIN_RE = /^https:\/\/(?:www\.)?lunasoft\.com\.tr$|^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.azurestaticapps\.net$/;
-const ALLOWED_PAGE_HOST_RE = /^(?:www\.)?lunasoft\.com\.tr$|^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.azurestaticapps\.net$/;
+// Production host confirmed from Azure deploy 49088432435. PR previews use
+// <site>-<number>.<region>.<stamp>.azurestaticapps.net. Other tenants are unrelated.
+const ALLOWED_ORIGIN_RE = /^https:\/\/(?:(?:www\.)?lunasoft\.com\.tr|lemon-cliff-05ba2b903(?:-[1-9]\d*(?:\.[a-z0-9-]+)?)?\.6\.azurestaticapps\.net)$/;
 const MAX_BODY_BYTES = 8 * 1024;
 // Query keys that may reach Meta in event_source_url. Everything else (and the #fragment) is
 // dropped before forwarding. fbc is derived from the raw URL first, so attribution is unchanged.
-const URL_KEEP_RE = /^(?:utm_[a-z_]+|fbclid|brid|gclid|ttclid|lang)$/;
+const URL_KEEP_RE = /^(?:utm_(?:source|medium|campaign|content|id)|lang)$/;
 // custom_data keys the pages actually send (content_name/location/lang/wrong_store/cta/target_lang).
 const CUSTOM_KEYS = ['content_name', 'location', 'lang', 'wrong_store', 'cta', 'target_lang'];
 // Per-instance soft limit. Generous on purpose: many mobile users share one carrier IP (CGNAT).
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX = 120;
-const rateHits = new Map();
-
-function rateLimited(key) {
-    if (!key) return false;
-    const now = Date.now();
-    let e = rateHits.get(key);
-    if (!e || now - e.start > RATE_WINDOW_MS) { e = { start: now, n: 0 }; rateHits.set(key, e); }
-    e.n++;
-    if (rateHits.size > 5000) {               // keep memory bounded
-        for (const [k, v] of rateHits) { if (now - v.start > RATE_WINDOW_MS) rateHits.delete(k); }
-    }
-    return e.n > RATE_MAX;
-}
+const rateLimited = require('./rate-limit')(RATE_MAX, RATE_WINDOW_MS, 5000);
 
 function cleanSourceUrl(raw) {
     try {
         const u = new URL(String(raw || ''));
-        if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
-        if (!ALLOWED_PAGE_HOST_RE.test(u.hostname)) return '';
+        if (!ALLOWED_ORIGIN_RE.test(u.origin) || u.protocol !== 'https:' || u.username || u.password) return '';
         const keep = new URLSearchParams();
         for (const [k, v] of u.searchParams) { if (URL_KEEP_RE.test(k) && v.length <= 500) keep.append(k, v); }
         const q = keep.toString();
@@ -107,7 +95,9 @@ function shortString(v, max) {
 module.exports = async function (context, req) {
     const origin = String((req.headers && req.headers.origin) || '');
     const originAllowed = !origin || ALLOWED_ORIGIN_RE.test(origin);
-    const corsHeaders = { 'Content-Type': 'application/json', 'Vary': 'Origin' };
+    const corsHeaders = { 'Content-Type': 'application/json', 'Vary': 'Origin', 'Cache-Control': 'no-store' };
+    const started = Date.now();
+    let acceptedEvent = null;
     if (origin && originAllowed) {
         corsHeaders['Access-Control-Allow-Origin'] = origin;
         corsHeaders['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
@@ -115,6 +105,12 @@ module.exports = async function (context, req) {
     }
 
     function reply(status, body) {
+        // One outcome per POST, without URL, IP, user or event identifiers.
+        if (req.method === 'POST') {
+            context.log('[CAPI] result', {
+                status, event: acceptedEvent, durationMs: Math.max(0, Date.now() - started)
+            });
+        }
         context.res = {
             status: status,
             headers: corsHeaders,
@@ -220,11 +216,12 @@ module.exports = async function (context, req) {
         const ALLOWED_EVENTS = ['PageView', 'Lead', 'AppStoreClick', 'GooglePlayClick', 'AutoRedirect', 'ViewContent'];
         const eventName = ALLOWED_EVENTS.indexOf(body.event_name) !== -1 ? body.event_name : null;
         if (!eventName) {
-            context.log.warn('[CAPI] Rejected unknown event_name', { event_name: body.event_name });
+            context.log.warn('[CAPI] Rejected unknown event_name');
             reply(400, { error: 'Unsupported event_name' });
             return;
         }
 
+        acceptedEvent = eventName;
         const eventPayload = {
             event_name: eventName,
             event_time: eventTime,
@@ -250,8 +247,8 @@ module.exports = async function (context, req) {
         // Cookie gelmediyse (engellenmiş/silinmiş) ama sayfa URL'inde fbclid varsa fbc'yi burada
         // kur — Meta, cookie olmadan fb.1.<ms>.<fbclid> biçimini kabul ediyor. Reklam tıklaması
         // eşleşmesi (EMQ'nun en güçlü anonim anahtarı) böylece kaybolmaz.
-        if (!eventPayload.user_data.fbc) {
-            const m = String(body.url || '').match(/[?&]fbclid=([A-Za-z0-9_\-]{1,500})(?:[&#]|$)/);
+        if (eventPayload.event_source_url && !eventPayload.user_data.fbc) {
+            const m = String(body.url || '').split('#', 1)[0].match(/[?&]fbclid=([A-Za-z0-9_\-]{1,500})(?:[&#]|$)/);
             // creationTime = sunucunun isteği aldığı an (ms): her zaman tıklamadan SONRA, asla
             // gelecekte değil — cihaz saati kaymış olsa bile. Meta'nın Param Builder'ı da böyle yapar.
             if (m) eventPayload.user_data.fbc = 'fb.1.' + Date.now() + '.' + m[1];
@@ -277,11 +274,6 @@ module.exports = async function (context, req) {
         // page were polluting production data. Older cached pages may still send it.
         const requestBody = { data: [eventPayload], access_token: ACCESS_TOKEN };
 
-        context.log('[CAPI] Sending event', {
-            event_name: eventPayload.event_name,
-            event_id: eventPayload.event_id
-        });
-
         // Graph API versiyonu env'den override edilebilir; v18.0 (2023) EOL — güncel sürüme taşındı.
         // En güncel sürümü Meta changelog'dan teyit edip META_GRAPH_VERSION ile ayarla.
         const GRAPH_VERSION = process.env.META_GRAPH_VERSION || 'v21.0';
@@ -290,7 +282,6 @@ module.exports = async function (context, req) {
 
         const metaErr = result.body && result.body.error;
         if (result.status >= 200 && result.status < 300 && !metaErr) {
-            context.log('[CAPI] Success', result.body);
             reply(200, result.body);
         } else {
             // Yapısal hata logu — Azure'da kod 190 (token geçersiz/öldü) veya 200 (izin) için
@@ -300,15 +291,14 @@ module.exports = async function (context, req) {
                 status: result.status,
                 code: metaErr && metaErr.code,
                 subcode: metaErr && metaErr.error_subcode,
-                fbtrace_id: metaErr && metaErr.fbtrace_id,
-                message: (metaErr && (metaErr.error_user_msg || metaErr.message)) || result.body
+                fbtrace_id: metaErr && metaErr.fbtrace_id
             });
             // Details stay in the log above; this endpoint is anonymous, so callers only get a
             // generic error (the page ignores the response body anyway).
             reply(result.status >= 400 ? result.status : 502, { error: 'Upstream error' });
         }
     } catch (err) {
-        context.log.error('[CAPI] Unhandled error', err && err.stack ? err.stack : err);
+        context.log.error('[CAPI] Unhandled error');
         reply(500, { error: 'Server error' });
     }
 };

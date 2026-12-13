@@ -11,7 +11,7 @@ for(const [label,raw] of Object.entries({
   string:JSON.stringify({...valid,m:'false'}),expired:JSON.stringify({...valid,ts:1,m:true}),
   reject:JSON.stringify(valid), removed:null, blocked:null
 })){
- const mock={location:{hostname:'localhost',search:''},document:{cookie:'',documentElement:{classList:{toggle(){}}},dispatchEvent(){},getElementsByTagName(){return [{parentNode:{insertBefore(){}}}]},createElement(){return {}},head:{appendChild(){}}},
+ const mock={location:{hostname:'localhost',search:''},document:{querySelector(){return null},cookie:'',documentElement:{classList:{toggle(){}}},dispatchEvent(){},getElementsByTagName(){return [{parentNode:{insertBefore(){}}}]},createElement(){return {}},head:{appendChild(){}}},
  localStorage:{getItem(){if(label==='blocked')throw Error('blocked');return raw},removeItem(){},setItem(){}},
  addEventListener(type,f){if(type==='storage')mock.onStorage=f},setTimeout(){},CustomEvent:class {}};
  mock.window=mock;

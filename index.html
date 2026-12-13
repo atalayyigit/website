@@ -79,6 +79,15 @@
      Language preference and the store hand-off are necessary and always work. -->
 <script>
 (function(){
+  // Match only this document's two SWA aliases. No request, extra history
+  // entry or change of origin, campaign query, hash or language preference.
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && /^https?:$/.test(location.protocol)) {
+    var folder = new URL(canonical.href).pathname;
+    if (location.pathname === folder.slice(0, -1) || location.pathname === folder + 'index.html') {
+      try { history.replaceState(history.state, '', folder + location.search + location.hash); } catch(e){}
+    }
+  }
   var KEY = 'luna_consent', VERSION = 1, DAY = 864e5;
   var CONSENT_DAYS = 180;   // choice is asked again after this (legal decision pending)
   var ID_DAYS = 90;         // _fbp / _fbc / luna_eid lifetime after a "yes" (legal decision pending)
@@ -119,9 +128,27 @@
     });
     (STORAGE[p] || []).forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
   }
+  function insertSDK(element, anchor, purpose){
+    function attach(){
+      if (C.granted[purpose] && !element.parentNode) anchor.parentNode.insertBefore(element,anchor);
+    }
+    if (document.readyState !== 'loading' || document.visibilityState !== 'visible' || !window.requestAnimationFrame) {
+      attach();
+      return;
+    }
+    var events = ['pointerdown','keydown','visibilitychange'];
+    function flush(){
+      clearTimeout(timer);
+      events.forEach(function(name){ document.removeEventListener(name, flush, true); });
+      attach();
+    }
+    events.forEach(function(name){ document.addEventListener(name,flush,true); });
+    var timer = setTimeout(flush, 350);
+    requestAnimationFrame(function(){ requestAnimationFrame(flush); });
+  }
   function addScript(src){
     var t = document.createElement('script'); t.async = true; t.src = src;
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(t, s);
+    var s = document.getElementsByTagName('script')[0]; insertSDK(t, s, 'a');
   }
   function loadAnalytics(){
     window['ga-disable-' + GA_ID] = false;
@@ -140,7 +167,7 @@
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      y=l.getElementsByTagName(r)[0];insertSDK(t, y, 'r');
     })(window, document, "clarity", "script", CLARITY_ID);
   }
   // Advertising id (Meta "external_id"): created only after a "yes", deleted after ID_DAYS.
@@ -165,7 +192,7 @@
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    insertSDK(t, s, 'm')}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     var eid = C.externalId();
     window.__lunaEid = eid;

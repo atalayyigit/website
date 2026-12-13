@@ -57,6 +57,15 @@
      Language preference and the store hand-off are necessary and always work. -->
 <script>
 (function(){
+  // Match only this document's two SWA aliases. No request, extra history
+  // entry or change of origin, campaign query, hash or language preference.
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && /^https?:$/.test(location.protocol)) {
+    var folder = new URL(canonical.href).pathname;
+    if (location.pathname === folder.slice(0, -1) || location.pathname === folder + 'index.html') {
+      try { history.replaceState(history.state, '', folder + location.search + location.hash); } catch(e){}
+    }
+  }
   var KEY = 'luna_consent', VERSION = 1, DAY = 864e5;
   var CONSENT_DAYS = 180;   // choice is asked again after this (legal decision pending)
   var ID_DAYS = 90;         // _fbp / _fbc / luna_eid lifetime after a "yes" (legal decision pending)
@@ -97,9 +106,27 @@
     });
     (STORAGE[p] || []).forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
   }
+  function insertSDK(element, anchor, purpose){
+    function attach(){
+      if (C.granted[purpose] && !element.parentNode) anchor.parentNode.insertBefore(element,anchor);
+    }
+    if (document.readyState !== 'loading' || document.visibilityState !== 'visible' || !window.requestAnimationFrame) {
+      attach();
+      return;
+    }
+    var events = ['pointerdown','keydown','visibilitychange'];
+    function flush(){
+      clearTimeout(timer);
+      events.forEach(function(name){ document.removeEventListener(name, flush, true); });
+      attach();
+    }
+    events.forEach(function(name){ document.addEventListener(name,flush,true); });
+    var timer = setTimeout(flush, 350);
+    requestAnimationFrame(function(){ requestAnimationFrame(flush); });
+  }
   function addScript(src){
     var t = document.createElement('script'); t.async = true; t.src = src;
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(t, s);
+    var s = document.getElementsByTagName('script')[0]; insertSDK(t, s, 'a');
   }
   function loadAnalytics(){
     window['ga-disable-' + GA_ID] = false;
@@ -118,7 +145,7 @@
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      y=l.getElementsByTagName(r)[0];insertSDK(t, y, 'r');
     })(window, document, "clarity", "script", CLARITY_ID);
   }
   // Advertising id (Meta "external_id"): created only after a "yes", deleted after ID_DAYS.
@@ -143,7 +170,7 @@
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    insertSDK(t, s, 'm')}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     var eid = C.externalId();
     window.__lunaEid = eid;
@@ -458,8 +485,8 @@
 <header class="gnav"><div class="wrap">
 <a class="brand" href="#" aria-label="Luna Reader ホーム"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">☰</button>
-<nav id="navigation" aria-label="メインナビゲーション"><a href="#read">読む</a><a href="#practice">練習</a><a href="#music">音楽とニュース</a><a href="#languages">言語</a><a href="#stories">試してみる</a><a href="#faq">よくある質問</a><div class="nav-langs" role="group" aria-label="サイトの表示言語"><span class="nav-langs-title" aria-hidden="true">◎ サイトの表示言語</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
-<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">サイトの表示言語</span><select id="site-language" aria-label="サイトの表示言語"><option value="en" data-url="../">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="./" selected>日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">アプリを入手</a></div>
+<nav id="navigation" aria-label="メインナビゲーション"><a href="#read">読む</a><a href="#practice">練習</a><a href="#music">音楽とニュース</a><a href="#languages">言語</a><a href="#stories">試してみる</a><a href="#faq">よくある質問</a><div class="nav-langs" role="group" aria-label="サイトの表示言語"><span class="nav-langs-title" aria-hidden="true">◎ サイトの表示言語</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">サイトの表示言語</span><select id="site-language" aria-label="サイトの表示言語"><option value="en" data-url="../">English</option><option value="tr" data-url="../tr/">Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="/ja/" selected>日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">アプリを入手</a></div>
 </div></header>
 <main>
 <section class="hero" id="top">
@@ -493,11 +520,11 @@
       <p class="lead rv d1">英語・ドイツ語・スペイン語・トルコ語・ロシア語で読めて、アプリと単語の翻訳は30以上の言語に対応しています。</p>
     </div>
     <div class="lang-grid">
-      <a class="lang-card rv" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>英語を学ぶ</h3><span class="go">見てみる ›</span></a>
-      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>ドイツ語を学ぶ</h3><span class="go">見てみる ›</span></a>
-      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>スペイン語を学ぶ</h3><span class="go">見てみる ›</span></a>
-      <a class="lang-card rv d1" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>トルコ語を学ぶ</h3><span class="go">見てみる ›</span></a>
-      <a class="lang-card rv d2" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>ロシア語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv" href="/ja/learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>英語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d1" href="/ja/learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>ドイツ語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d2" href="/ja/learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>スペイン語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d1" href="/ja/learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>トルコ語を学ぶ</h3><span class="go">見てみる ›</span></a>
+      <a class="lang-card rv d2" href="/ja/learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>ロシア語を学ぶ</h3><span class="go">見てみる ›</span></a>
     </div>
   </div>
 </section>
@@ -577,7 +604,7 @@
         <div class="copy">
           <h3>お気に入りの歌に、<br><span class="grad">まったく新しい意味を。</span></h3>
           <p>音楽を聴きながら、歌詞とその翻訳を追いかけましょう。</p>
-          <a class="link" href="learn/learn-languages-with-music/">音楽で学ぶ</a>
+          <a class="link" href="/ja/learn/learn-languages-with-music/">音楽で学ぶ</a>
         </div>
         <img src="../luna/assets/wizard-music.webp" srcset="../luna/assets/wizard-music-640.webp 640w, ../luna/assets/wizard-music-800.webp 800w, ../luna/assets/wizard-music.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="ヘッドホンで音楽を聴く Luna の魔法使い">
       </article>
@@ -585,7 +612,7 @@
         <div class="copy">
           <h3>世界を読む。<br><span class="grad-blue">一語ずつ。</span></h3>
           <p>学んでいる言語でニュースを読み、ストーリーと同じように気になる単語をタップできます。</p>
-          <a class="link" href="learn/learn-english-with-news/">Luna でニュースを読む</a>
+          <a class="link" href="/ja/learn/learn-english-with-news/">Luna でニュースを読む</a>
         </div>
         <img src="../luna/assets/wizard-news.webp" srcset="../luna/assets/wizard-news-640.webp 640w, ../luna/assets/wizard-news-800.webp 800w, ../luna/assets/wizard-news.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="新聞を読む Luna の魔法使い">
       </article>
@@ -642,10 +669,10 @@
   </div>
 </section>
 <section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
-<h2>学び方を探す</h2><p>読む、聴く、文脈の中で言葉に出会うための実践的なアイデア。</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>大好きな曲で言語を学ぶ</h3><p>Luna Readerで音楽を聴き、歌詞を翻訳しましょう。言葉と意味と発音を結びつける、シンプルなリスニングの習慣を紹介します。</p></a><a href="learn/learn-english-with-news/"><h3>英語のニュースを読む練習に取り入れる</h3><p>Luna Readerで英語のニュースを読み、無理なく続けられる毎日の読書習慣をつくりましょう。話題の選び方と、文脈の中で単語を理解する方法を紹介します。</p></a><a href="learn/learn-russian-with-stories/"><h3>ロシア語の物語を、一文ずつ読む</h3><p>Luna Readerで、音声とタップで翻訳できる単語を使ってロシア語の物語を読んでみましょう。短いオリジナルの読書サンプルと、実践的な学習の進め方を紹介します。</p></a><a href="learn/learn-turkish-with-stories/"><h3>トルコ語の物語を読んで、言葉の成り立ちを知る</h3><p>Luna Readerでトルコ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-english-with-stories/"><h3>英語の物語を読んで、言葉の響きを聴く</h3><p>Luna Readerで英語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-german-with-stories/"><h3>ドイツ語の物語を読んで、長い単語を分解する</h3><p>Luna Readerでドイツ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="learn/learn-spanish-with-stories/"><h3>スペイン語の物語を読んで、動詞の変化を見る</h3><p>Luna Readerでスペイン語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a></div>
+<h2>学び方を探す</h2><p>読む、聴く、文脈の中で言葉に出会うための実践的なアイデア。</p><div class="seo-guide-grid"><a href="/ja/learn/learn-languages-with-music/"><h3>大好きな曲で言語を学ぶ</h3><p>Luna Readerで音楽を聴き、歌詞を翻訳しましょう。言葉と意味と発音を結びつける、シンプルなリスニングの習慣を紹介します。</p></a><a href="/ja/learn/learn-english-with-news/"><h3>英語のニュースを読む練習に取り入れる</h3><p>Luna Readerで英語のニュースを読み、無理なく続けられる毎日の読書習慣をつくりましょう。話題の選び方と、文脈の中で単語を理解する方法を紹介します。</p></a><a href="/ja/learn/learn-russian-with-stories/"><h3>ロシア語の物語を、一文ずつ読む</h3><p>Luna Readerで、音声とタップで翻訳できる単語を使ってロシア語の物語を読んでみましょう。短いオリジナルの読書サンプルと、実践的な学習の進め方を紹介します。</p></a><a href="/ja/learn/learn-turkish-with-stories/"><h3>トルコ語の物語を読んで、言葉の成り立ちを知る</h3><p>Luna Readerでトルコ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="/ja/learn/learn-english-with-stories/"><h3>英語の物語を読んで、言葉の響きを聴く</h3><p>Luna Readerで英語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="/ja/learn/learn-german-with-stories/"><h3>ドイツ語の物語を読んで、長い単語を分解する</h3><p>Luna Readerでドイツ語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a><a href="/ja/learn/learn-spanish-with-stories/"><h3>スペイン語の物語を読んで、動詞の変化を見る</h3><p>Luna Readerでスペイン語の物語を音声付きで読み、どの単語でもタップして意味を確認し、読んだ内容から作られる練習問題に取り組めます。</p></a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">プライバシーポリシー</a><a href="../support.html">サポート</a><button type="button" class="cmp-reopen" data-cmp-open>Cookie 設定</button><nav class="locale-links" aria-label="サイトの表示言語"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">プライバシーポリシー</a><a href="../support.html">サポート</a><button type="button" class="cmp-reopen" data-cmp-open>Cookie 設定</button><nav class="locale-links" aria-label="サイトの表示言語"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');

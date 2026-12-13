@@ -1,5 +1,11 @@
 name: Technical quality (manual)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      check_live:
+        description: Compare the checked-out revision with production (read only)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -14,5 +20,42 @@ jobs:
       - run: node .github/site-checks/check-pages.mjs
       - run: node .github/site-checks/capi.test.mjs
       - run: node .github/site-checks/technical/consent.mjs
+      - run: node .github/site-checks/technical/paint.mjs
       - run: python3 .github/site-checks/technical/audit.py
       - run: git diff --exit-code
+
+      - name: Check published revision
+        if: inputs.check_live
+        run: python3 .github/site-checks/technical/live.py --match
+  browsers:
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare isolated test tools outside the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/luna-qa"
+          npm install --prefix "$RUNNER_TEMP/luna-qa" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1
+          cp .github/site-checks/technical/*.mjs "$RUNNER_TEMP/luna-qa/"
+          if [ "${{ matrix.engine }}" != chromium ]; then
+            node "$RUNNER_TEMP/luna-qa/node_modules/playwright-core/cli.js" install --with-deps "${{ matrix.engine }}"
+          fi
+      - name: Test the local site with outbound requests intercepted
+        env:
+          ALL_LOCALES: "1"
+          CHECK_LABELS: "1"
+        run: |
+          for suite in smoke aliases consent-navigation; do
+            if [ "$suite" = smoke ]; then
+              node "$RUNNER_TEMP/luna-qa/smoke.mjs" . "${{ matrix.engine }}"
+            else
+              node "$RUNNER_TEMP/luna-qa/$suite.mjs" "${{ matrix.engine }}"
+            fi
+          done

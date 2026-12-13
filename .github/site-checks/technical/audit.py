@@ -84,6 +84,8 @@ for current,f in pages.items():
     if suffix: check(nodes['Article'].get('@id')==current+'#article','article id')
     links[current]=[]
     for tag,ref in d.refs:
+        if tag in ('a','option') and ref and not ref.startswith('#') and current!=BASE:
+            check(urljoin(current,ref)==urljoin(current[:-1],ref)==urljoin(current+'index.html',ref),'alias changes '+ref)
         u=urlsplit(urljoin(current,ref))
         if u.netloc!='lunasoft.com.tr': continue
         dest=BASE+u.path[1:]

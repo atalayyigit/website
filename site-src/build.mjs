@@ -201,6 +201,21 @@ function buildGuide(loc, slug) {
   return fill(guideTemplate, s, c, `${loc.code}/${slug}`);
 }
 
+// SWA also serves /tr/ at /tr and /tr/index.html. Use the canonical page
+// to resolve directory-sensitive links, including for visitors without JS.
+// Keep fragments, external URLs and links with identical resolution untouched.
+function stableLinks(html, page) {
+  if (page === '/') return html;
+  const canonical = new URL(page, SITE);
+  const alias = canonical.href.slice(0, -1);
+  return html.replace(/(<(?:a|option)\b[^>]*?\s(?:href|data-url)=")([^"#][^"]*)"/g,
+    (original, attr, value) => {
+      const url = new URL(value, canonical);
+      if (url.origin !== canonical.origin || new URL(value, alias).href === url.href) return original;
+      return attr + url.pathname + url.search + url.hash + '"';
+    });
+}
+
 const jobs = [];
 for (const loc of locales) {
   jobs.push({ out: path.join(ROOT, loc.dir, 'index.html'), make: () => build(loc), code: loc.code });
@@ -227,6 +242,8 @@ for (const job of jobs) {
   }
   const date = (lastmod[page] || {}).date || TODAY;
   html = html.replace(/"dateModified":"[^"]*"/, `"dateModified":"${date}"`);
+  // Output-only normalization does not change the destination or the content date.
+  html = stableLinks(html, page);
   built.set(page, { html, date });
   if (check) {
     if (!fs.existsSync(job.out) || fs.readFileSync(job.out, 'utf8') !== html) stale.push(path.relative(ROOT, job.out));

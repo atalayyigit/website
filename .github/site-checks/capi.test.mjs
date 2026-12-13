@@ -6,14 +6,15 @@ import { EventEmitter } from 'events';
 import path from 'path';
 
 const require = createRequire(import.meta.url);
-let sent = [];
+let sent = [], responseCode = 200;
+const messages = [];
 https.request = (opts, cb) => {
   const req = new EventEmitter(); let body = '';
   req.write = d => { body += d; };
   req.end = () => {
     sent.push(JSON.parse(body));
-    const res = new EventEmitter(); res.statusCode = 200; cb(res);
-    res.emit('data', '{"events_received":1}'); res.emit('end');
+    const res = new EventEmitter(); res.statusCode = responseCode; cb(res);
+    res.emit('data', responseCode === 200 ? '{"events_received":1}' : '{"error":{"code":190,"message":"private-upstream-text"}}'); res.emit('end');
   };
   req.destroy = () => {};
   return req;
@@ -21,9 +22,10 @@ https.request = (opts, cb) => {
 process.env.META_PIXEL_ID = 'test-pixel';
 process.env.META_ACCESS_TOKEN = 'test-token';
 const fn = require(path.resolve('api/capi/index.js'));
-const log = Object.assign(() => {}, { error() {}, warn() {} });
+const record = (...args) => messages.push(args);
+const log = Object.assign(record, { error:record, warn:record });
 async function call(headers, body, method = 'POST') {
-  const ctx = { log }; sent = [];
+  const ctx = { log }; sent = []; messages.length = 0;
   await fn(ctx, { method, headers: { 'user-agent': 'UA', 'x-forwarded-for': '1.2.3.4:5', ...headers }, body });
   return { status: ctx.res.status, headers: ctx.res.headers, event: sent[0] && sent[0].data[0] };
 }
@@ -37,10 +39,19 @@ const good = {
 const failures = [];
 const expect = (name, ok) => { if (!ok) failures.push(name); };
 
+let now = 0;
+const limit = require(path.resolve('api/capi/rate-limit.js'))(1, 60, 2, () => now);
+expect('independent fixed windows', !limit('a') && !limit('b') && limit('a'));
+expect('bounded oldest-first eviction', !limit('c') && limit('b') && !limit('a'));
+now = 61;
+expect('expired keys restart', !limit('c') && !limit('a') && limit('a'));
 let r = await call(ORIGIN, good);
+expect('no caching', r.headers['Cache-Control'] === 'no-store');
+expect('no per-user values in logs', !JSON.stringify(messages).includes(good.event_id));
+expect('one success metric', messages.filter(m => m[0] === '[CAPI] result' && m[1].status === 200 && m[1].event === 'Lead').length === 1);
 expect('same-origin accepted', r.status === 200 && !!r.event);
 expect('CORS echoes own origin only', r.headers['Access-Control-Allow-Origin'] === 'https://lunasoft.com.tr');
-expect('source URL trimmed', r.event.event_source_url === 'https://lunasoft.com.tr/tr/?utm_source=fb&fbclid=AbC_1');
+expect('source URL trimmed', r.event.event_source_url === 'https://lunasoft.com.tr/tr/?utm_source=fb');
 expect('custom_data allow-listed', JSON.stringify(r.event.custom_data) === '{"content_name":"AppStore","location":"hero","lang":"tr","wrong_store":true,"cta":"download","target_lang":"de"}');
 expect('fbc derived from fbclid', /^fb\.1\.\d+\.AbC_1$/.test(r.event.user_data.fbc || ''));
 expect('port stripped from IP', r.event.user_data.client_ip_address === '1.2.3.4');
@@ -53,6 +64,30 @@ expect('foreign page URL dropped', (await call(ORIGIN, { ...good, url: 'https://
 expect('unknown event rejected', (await call(ORIGIN, { ...good, event_name: 'Purchase' })).status === 400);
 expect('oversized body rejected', (await call(ORIGIN, { ...good, pad: 'x'.repeat(9000) })).status === 413);
 expect('bad event_id replaced', (await call(ORIGIN, { ...good, event_id: '<x>' })).event.event_id.startsWith('srv_'));
+// This application has one Azure deployment and PR previews, not every SWA tenant.
+for (const host of ['www.lunasoft.com.tr','lemon-cliff-05ba2b903.6.azurestaticapps.net',
+    'lemon-cliff-05ba2b903-13.westeurope.6.azurestaticapps.net']) {
+  const origin = 'https://' + host;
+  expect('trusted ' + host, (await call({ origin }, '', 'OPTIONS')).status === 204);
+  const url = origin + '/tr/';
+  expect('trusted source ' + host, (await call({ origin }, { ...good, url })).event?.event_source_url === url);
+}
+for (const origin of ['https://other.6.azurestaticapps.net','https://lemon-cliff-05ba2b903-other.6.azurestaticapps.net',
+    'https://lemon-cliff-05ba2b903.6.azurestaticapps.net.example','https://lunasoft.com.tr:8080','http://lunasoft.com.tr']) {
+  expect('untrusted ' + origin, (await call({ origin }, '', 'OPTIONS')).status === 403);
+  const event = (await call(ORIGIN, { ...good, url: origin + '/tr/?fbclid=sample' })).event;
+  expect('untrusted source ' + origin, event?.event_source_url === '' && !event.user_data.fbc);
+}
+const filtered = await call(ORIGIN, { ...good, url: ORIGIN.origin + '/?utm_extra=unexpected&utm_medium=paid&lang=tr&gclid=test#top' });
+expect('limited attribution fields', filtered.event.event_source_url === ORIGIN.origin + '/?utm_medium=paid&lang=tr');
+responseCode = 400;
+const upstream = await call(ORIGIN, good);
+expect('upstream error counted without provider text', upstream.status === 400 &&
+  messages.filter(m => m[0] === '[CAPI] result' && m[1].status === 400).length === 1 &&
+  !JSON.stringify(messages).includes('private-upstream-text'));
+responseCode = 200;
+await call(ORIGIN, { ...good, event_name: 'user-supplied-value' });
+expect('untrusted event not logged', !JSON.stringify(messages).includes('user-supplied-value'));
 let last; for (let i = 0; i < 125; i++) last = await call({ ...ORIGIN, 'x-forwarded-for': '9.9.9.9' }, good);
 expect('rate limit kicks in', last.status === 429);
 expect('other IPs unaffected', (await call({ ...ORIGIN, 'x-forwarded-for': '8.8.8.8' }, good)).status === 200);

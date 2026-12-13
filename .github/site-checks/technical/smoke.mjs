@@ -28,7 +28,7 @@ for(const js of [true,false]){
  p.on('pageerror',e=>fail('js',e.message));
  p.on('console',m=>{if(m.type()==='error')fail('console',m.text().slice(0,100))});
  for(const route of routes){
-  if(name!=='chromium'&&!['/','/ar/','/tr/','/el/','/ru/learn/learn-russian-with-stories/'].includes(route))continue;
+  if(!process.env.ALL_LOCALES&&name!=='chromium'&&!['/','/ar/','/tr/','/de/','/es/','/el/','/ru/learn/learn-russian-with-stories/'].includes(route))continue;
   current=route;
   await p.goto(origin+route);count++;
   const result=await p.evaluate(()=>[document.querySelector('link[rel=canonical]')?.href,document.head.querySelectorAll('link[hreflang]').length,document.documentElement.scrollWidth>innerWidth,document.querySelectorAll('h1').length]);
@@ -44,14 +44,14 @@ for(const js of [true,false]){
   }
   if(!route.includes('/learn/')||route.includes('/ru/learn/')){
    await p.locator('.menu-toggle').focus();await p.keyboard.press('Enter');
-   await p.keyboard.press(name==='webkit'?'Alt+Tab':'Tab');
+   await p.keyboard.press(name==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');
    if(!await p.locator('#navigation :focus').count())fail('tab');
    await p.keyboard.press('Escape');
    if(!await p.locator('.menu-toggle:focus').count())fail('escape');
    const target=p.locator('a[data-store=ios]').last();
    if(await target.count()){
     await p.evaluate(()=>{let els=[...document.querySelectorAll('a[href],button,input,select,summary')].filter(e=>e.offsetHeight&&e.tabIndex>=0);els[els.indexOf([...document.querySelectorAll('a[data-store=ios]')].pop())-1]?.focus()});
-    await p.keyboard.press(name==='webkit'?'Alt+Tab':'Tab');await p.waitForTimeout(100);
+    await p.keyboard.press(name==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');await p.waitForTimeout(100);
     const r=await target.evaluate(e=>{let a=e.getBoundingClientRect();return [document.activeElement===e,Math.round(a.top),Math.round(a.bottom),e.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2))]});
     if(!r[0]||!r[3]||r[2]>568)fail('footer',r);
    }

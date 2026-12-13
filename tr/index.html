@@ -57,6 +57,15 @@
      Language preference and the store hand-off are necessary and always work. -->
 <script>
 (function(){
+  // Match only this document's two SWA aliases. No request, extra history
+  // entry or change of origin, campaign query, hash or language preference.
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && /^https?:$/.test(location.protocol)) {
+    var folder = new URL(canonical.href).pathname;
+    if (location.pathname === folder.slice(0, -1) || location.pathname === folder + 'index.html') {
+      try { history.replaceState(history.state, '', folder + location.search + location.hash); } catch(e){}
+    }
+  }
   var KEY = 'luna_consent', VERSION = 1, DAY = 864e5;
   var CONSENT_DAYS = 180;   // choice is asked again after this (legal decision pending)
   var ID_DAYS = 90;         // _fbp / _fbc / luna_eid lifetime after a "yes" (legal decision pending)
@@ -97,9 +106,27 @@
     });
     (STORAGE[p] || []).forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
   }
+  function insertSDK(element, anchor, purpose){
+    function attach(){
+      if (C.granted[purpose] && !element.parentNode) anchor.parentNode.insertBefore(element,anchor);
+    }
+    if (document.readyState !== 'loading' || document.visibilityState !== 'visible' || !window.requestAnimationFrame) {
+      attach();
+      return;
+    }
+    var events = ['pointerdown','keydown','visibilitychange'];
+    function flush(){
+      clearTimeout(timer);
+      events.forEach(function(name){ document.removeEventListener(name, flush, true); });
+      attach();
+    }
+    events.forEach(function(name){ document.addEventListener(name,flush,true); });
+    var timer = setTimeout(flush, 350);
+    requestAnimationFrame(function(){ requestAnimationFrame(flush); });
+  }
   function addScript(src){
     var t = document.createElement('script'); t.async = true; t.src = src;
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(t, s);
+    var s = document.getElementsByTagName('script')[0]; insertSDK(t, s, 'a');
   }
   function loadAnalytics(){
     window['ga-disable-' + GA_ID] = false;
@@ -118,7 +145,7 @@
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      y=l.getElementsByTagName(r)[0];insertSDK(t, y, 'r');
     })(window, document, "clarity", "script", CLARITY_ID);
   }
   // Advertising id (Meta "external_id"): created only after a "yes", deleted after ID_DAYS.
@@ -143,7 +170,7 @@
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    insertSDK(t, s, 'm')}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     var eid = C.externalId();
     window.__lunaEid = eid;
@@ -458,8 +485,8 @@
 <header class="gnav"><div class="wrap">
 <a class="brand" href="#" aria-label="Luna Reader"><img src="../luna/assets/Luna_logo_180.png" width="30" height="30" alt="">Luna Reader</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç" data-label-open="Menüyü aç" data-label-close="Menüyü kapat">☰</button>
-<nav id="navigation" aria-label="Ana menü"><a href="#read">Okuma</a><a href="#practice">Alıştırmalar</a><a href="#music">Müzik ve Haberler</a><a href="#languages">Diller</a><a href="#stories">Hikâyeyi dene</a><a href="#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="./" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
-<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Site dili</span><select id="site-language" aria-label="Site dili"><option value="en" data-url="../">English</option><option value="tr" data-url="./" selected>Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/">日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">Uygulamayı indir</a></div>
+<nav id="navigation" aria-label="Ana menü"><a href="#read">Okuma</a><a href="#practice">Alıştırmalar</a><a href="#music">Müzik ve Haberler</a><a href="#languages">Diller</a><a href="#stories">Hikâyeyi dene</a><a href="#faq">SSS</a><div class="nav-langs" role="group" aria-label="Site dili"><span class="nav-langs-title" aria-hidden="true">◎ Site dili</span><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="/tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></div></nav>
+<div class="actions"><label class="lang"><span aria-hidden="true">◎</span><span class="sr-only">Site dili</span><select id="site-language" aria-label="Site dili"><option value="en" data-url="../">English</option><option value="tr" data-url="/tr/" selected>Türkçe</option><option value="ru" data-url="../ru/">Русский</option><option value="ar" data-url="../ar/">العربية</option><option value="fr" data-url="../fr/">Français</option><option value="zh-Hans" data-url="../zh-hans/">简体中文</option><option value="de" data-url="../de/">Deutsch</option><option value="el" data-url="../el/">Ελληνικά</option><option value="es" data-url="../es/">Español</option><option value="ja" data-url="../ja/">日本語</option><option value="ko" data-url="../ko/">한국어</option></select></label><a class="pill" href="#download">Uygulamayı indir</a></div>
 </div></header>
 <main>
 <section class="hero" id="top">
@@ -493,11 +520,11 @@
       <p class="lead rv d1">İngilizce, Almanca, İspanyolca, Türkçe veya Rusça oku; uygulama ve kelime çevirileri 30’dan fazla dilde.</p>
     </div>
     <div class="lang-grid">
-      <a class="lang-card rv" href="learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>İngilizce öğren</h3><span class="go">Keşfet ›</span></a>
-      <a class="lang-card rv d1" href="learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>Almanca öğren</h3><span class="go">Keşfet ›</span></a>
-      <a class="lang-card rv d2" href="learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>İspanyolca öğren</h3><span class="go">Keşfet ›</span></a>
-      <a class="lang-card rv d1" href="learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>Türkçe öğren</h3><span class="go">Keşfet ›</span></a>
-      <a class="lang-card rv d2" href="learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>Rusça öğren</h3><span class="go">Keşfet ›</span></a>
+      <a class="lang-card rv" href="/tr/learn/learn-english-with-stories/" data-language="en"><span class="flag">🇬🇧</span><span class="hello" lang="en">Hello</span><h3>İngilizce öğren</h3><span class="go">Keşfet ›</span></a>
+      <a class="lang-card rv d1" href="/tr/learn/learn-german-with-stories/" data-language="de"><span class="flag">🇩🇪</span><span class="hello" lang="de">Hallo</span><h3>Almanca öğren</h3><span class="go">Keşfet ›</span></a>
+      <a class="lang-card rv d2" href="/tr/learn/learn-spanish-with-stories/" data-language="es"><span class="flag">🇪🇸</span><span class="hello" lang="es">¡Hola!</span><h3>İspanyolca öğren</h3><span class="go">Keşfet ›</span></a>
+      <a class="lang-card rv d1" href="/tr/learn/learn-turkish-with-stories/" data-language="tr"><span class="flag">🇹🇷</span><span class="hello" lang="tr">Merhaba</span><h3>Türkçe öğren</h3><span class="go">Keşfet ›</span></a>
+      <a class="lang-card rv d2" href="/tr/learn/learn-russian-with-stories/" data-language="ru"><span class="flag">🇷🇺</span><span class="hello" lang="ru">Привет</span><h3>Rusça öğren</h3><span class="go">Keşfet ›</span></a>
     </div>
   </div>
 </section>
@@ -577,7 +604,7 @@
         <div class="copy">
           <h3>Sevdiğin şarkılar.<br><span class="grad">Bambaşka bir anlam.</span></h3>
           <p>Müzik dinle, şarkı sözlerini çevirisiyle birlikte takip et.</p>
-          <a class="link" href="learn/learn-languages-with-music/">Müzikle öğrenmek</a>
+          <a class="link" href="/tr/learn/learn-languages-with-music/">Müzikle öğrenmek</a>
         </div>
         <img src="../luna/assets/wizard-music.webp" srcset="../luna/assets/wizard-music-640.webp 640w, ../luna/assets/wizard-music-800.webp 800w, ../luna/assets/wizard-music.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="Kulaklıkla müzik dinleyen Luna büyücüsü">
       </article>
@@ -585,7 +612,7 @@
         <div class="copy">
           <h3>Dünyayı oku.<br><span class="grad-blue">Kelime kelime.</span></h3>
           <p>Öğrendiğin dilde haber oku; tıpkı hikâyelerde olduğu gibi her kelimeye dokun.</p>
-          <a class="link" href="learn/learn-english-with-news/">Luna ile haberleri keşfet</a>
+          <a class="link" href="/tr/learn/learn-english-with-news/">Luna ile haberleri keşfet</a>
         </div>
         <img src="../luna/assets/wizard-news.webp" srcset="../luna/assets/wizard-news-640.webp 640w, ../luna/assets/wizard-news-800.webp 800w, ../luna/assets/wizard-news.webp 1254w" sizes="(max-width:1000px) 92vw, 580px" width="1254" height="1254" loading="lazy" decoding="async" alt="Gazete okuyan Luna büyücüsü">
       </article>
@@ -642,10 +669,10 @@
   </div>
 </section>
 <section class="guides" id="guides"><span id="journal" class="anchor-alias" aria-hidden="true"></span><div class="wrap">
-<h2>Öğrenmenin farklı yollarını keşfet</h2><p>Okuma, dinleme ve kelimeleri bağlamıyla keşfetmek için uygulanabilir fikirler.</p><div class="seo-guide-grid"><a href="learn/learn-languages-with-music/"><h3>Sevdiğin şarkılarla dil öğren</h3><p>Luna Reader ile müzik dinlerken şarkı sözlerini çevir. Dinleme, kelime anlamı ve telaffuzu bir araya getiren kısa bir çalışma rutini keşfet.</p></a><a href="learn/learn-english-with-news/"><h3>İngilizce haberleri okuma pratiğine dönüştür</h3><p>Luna Reader ile İngilizce haberler oku. Konu seçme, ana fikri anlama ve kelimeleri bağlamıyla öğrenme için sürdürülebilir bir okuma rutini oluştur.</p></a><a href="learn/learn-russian-with-stories/"><h3>Rusça hikâyeleri cümle cümle keşfet</h3><p>Luna Reader’da sesli Rusça hikâyeler oku ve kelimelere dokunarak çevirilerini gör. Özgün bir okuma örneği ve uygulanabilir bir çalışma rutini keşfet.</p></a><a href="learn/learn-turkish-with-stories/"><h3>Türkçe hikâyeler oku, kelimelerin nasıl kurulduğunu gör</h3><p>Luna Reader’da sesli Türkçe hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-english-with-stories/"><h3>İngilizce hikâyeler oku, kelimelerin nasıl söylendiğini duy</h3><p>Luna Reader’da sesli İngilizce hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-german-with-stories/"><h3>Almanca hikâyeler oku, uzun kelimeleri parçalarına ayır</h3><p>Luna Reader’da sesli Almanca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="learn/learn-spanish-with-stories/"><h3>İspanyolca hikâyeler oku, fiillerin nasıl değiştiğini gör</h3><p>Luna Reader’da sesli İspanyolca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a></div>
+<h2>Öğrenmenin farklı yollarını keşfet</h2><p>Okuma, dinleme ve kelimeleri bağlamıyla keşfetmek için uygulanabilir fikirler.</p><div class="seo-guide-grid"><a href="/tr/learn/learn-languages-with-music/"><h3>Sevdiğin şarkılarla dil öğren</h3><p>Luna Reader ile müzik dinlerken şarkı sözlerini çevir. Dinleme, kelime anlamı ve telaffuzu bir araya getiren kısa bir çalışma rutini keşfet.</p></a><a href="/tr/learn/learn-english-with-news/"><h3>İngilizce haberleri okuma pratiğine dönüştür</h3><p>Luna Reader ile İngilizce haberler oku. Konu seçme, ana fikri anlama ve kelimeleri bağlamıyla öğrenme için sürdürülebilir bir okuma rutini oluştur.</p></a><a href="/tr/learn/learn-russian-with-stories/"><h3>Rusça hikâyeleri cümle cümle keşfet</h3><p>Luna Reader’da sesli Rusça hikâyeler oku ve kelimelere dokunarak çevirilerini gör. Özgün bir okuma örneği ve uygulanabilir bir çalışma rutini keşfet.</p></a><a href="/tr/learn/learn-turkish-with-stories/"><h3>Türkçe hikâyeler oku, kelimelerin nasıl kurulduğunu gör</h3><p>Luna Reader’da sesli Türkçe hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="/tr/learn/learn-english-with-stories/"><h3>İngilizce hikâyeler oku, kelimelerin nasıl söylendiğini duy</h3><p>Luna Reader’da sesli İngilizce hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="/tr/learn/learn-german-with-stories/"><h3>Almanca hikâyeler oku, uzun kelimeleri parçalarına ayır</h3><p>Luna Reader’da sesli Almanca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a><a href="/tr/learn/learn-spanish-with-stories/"><h3>İspanyolca hikâyeler oku, fiillerin nasıl değiştiğini gör</h3><p>Luna Reader’da sesli İspanyolca hikâyeler oku, kelimelere dokunarak anlamlarını gör ve okuduklarından oluşturulan alıştırmalarla pratik yap.</p></a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">Gizlilik Politikası</a><a href="../support.html">Destek</a><button type="button" class="cmp-reopen" data-cmp-open>Çerez ayarları</button><nav class="locale-links" aria-label="Site dili"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="./" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="#"><img src="../luna/assets/Luna_logo_180.png" width="24" height="24" alt="">Luna Reader</a><span>© <span id="year"></span> Luna Reader</span><a href="../privacy.html">Gizlilik Politikası</a><a href="../support.html">Destek</a><button type="button" class="cmp-reopen" data-cmp-open>Çerez ayarları</button><nav class="locale-links" aria-label="Site dili"><a data-locale-link href="../" lang="en" hreflang="en">English</a><a data-locale-link href="/tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a data-locale-link href="../ru/" lang="ru" hreflang="ru">Русский</a><a data-locale-link href="../ar/" lang="ar" hreflang="ar">العربية</a><a data-locale-link href="../fr/" lang="fr" hreflang="fr">Français</a><a data-locale-link href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a data-locale-link href="../de/" lang="de" hreflang="de">Deutsch</a><a data-locale-link href="../el/" lang="el" hreflang="el">Ελληνικά</a><a data-locale-link href="../es/" lang="es" hreflang="es">Español</a><a data-locale-link href="../ja/" lang="ja" hreflang="ja">日本語</a><a data-locale-link href="../ko/" lang="ko" hreflang="ko">한국어</a></nav></div></footer>
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
