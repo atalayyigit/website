@@ -58,6 +58,13 @@ for(const js of [true,false]){
    }
   }
   if(!route.includes('/learn/')){
+   // The footer check above leaves the page scrolled to the bottom. Bring the demo back into view
+   // and let the page finish painting before clicking: on a cold page, Linux WebKit's software
+   // renderer needs 1-3 s for that first paint, which otherwise eats the click's 3 s budget.
+   // The click itself still has to complete within the normal timeout.
+   const settle=Date.now();
+   await p.evaluate(()=>new Promise(r=>{document.querySelector('[data-story]').scrollIntoView({block:'center'});requestAnimationFrame(()=>requestAnimationFrame(r));}));
+   if(process.env.LOG_SETTLE)console.log('settle',route,Date.now()-settle);
    for(const lang of ['en','tr','ru','de','es']){
     await p.locator('[data-story="'+lang+'"]').click();
     if(!await p.locator('#story-body[lang="'+lang+'"] .word').count()||!await p.locator('#drill-blank[lang="'+lang+'"]').count())fail('demo',lang);
