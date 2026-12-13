@@ -98,3 +98,10 @@
 html[lang=ja] .gp-title,html[lang=ja] .gp-h2,html[lang=ja] .gp-step h2{word-break:auto-phrase}
 .gp .final .lead{max-width:640px}
 [dir=rtl] .gp .link::after{content:"‹"}
+/* Other learning languages: the homepage chips, one size down, under a small label */
+.gp-langs{margin-top:30px}
+.gp-langs-label{display:block;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--dim)}
+.gp-langs .hero-langs{margin-top:12px;gap:10px}
+.gp-langs .hero-langs a{font-size:17px;padding:9px 18px 9px 12px;gap:10px}
+.gp-langs .hero-langs .fl{font-size:23px}
+@media (max-width:700px){.gp-langs{margin-top:24px}.gp-langs .hero-langs{gap:8px}.gp-langs .hero-langs a{font-size:15px;padding:7px 14px 7px 10px;gap:8px}.gp-langs .hero-langs .fl{font-size:20px}}

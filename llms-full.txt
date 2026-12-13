@@ -145,6 +145,10 @@ Last updated: 2026-12-13
 
 ## Make English news part of your reading practice
 News gives you a reason to read about the world while practising another language. Luna Reader lets you read news in the language you are learning, so a topic you already care about can become your next reading session. News is available in all five learning languages: English, German, Spanish, Turkish and Russian.
+- German
+- Spanish
+- Turkish
+- Russian
 Last updated: 6 December 2026
 ### Start with a topic you know
 Choose a subject you already follow, such as culture, science or sport. Background knowledge can help you follow the main idea even when some words are unfamiliar. Read the headline and opening paragraph first, and decide whether the article is comfortable enough for today&#x27;s practice.
@@ -175,6 +179,10 @@ Last updated: 2026-12-13
 
 ## Read English stories and hear how the words sound
 English words are often not pronounced the way they are written, so reading alone leaves a gap. Stories with audio close it: you see a sentence and hear it at the same time. Luna Reader brings English stories, audio and word translation together so you can follow a narrative while exploring the language.
+- German
+- Spanish
+- Turkish
+- Russian
 Last updated: 6 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
@@ -239,6 +247,10 @@ Last updated: 2026-12-13
 
 ## Read German stories and take the long words apart
 German builds long words by joining shorter ones, and it often keeps the verb until the end of the clause. Both are easier to get used to in a story, where you can watch whole sentences at work. Luna Reader brings German stories, audio and word translation together so you can follow a narrative while exploring the language.
+- English
+- Spanish
+- Turkish
+- Russian
 Last updated: 6 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
@@ -304,6 +316,11 @@ Last updated: 2026-12-13
 
 ## Learn a language with the songs you love
 A familiar melody gives you a reason to listen again. With Luna Reader, you can listen to music and translate the lyrics, bringing the meaning of a song into your language practice.
+- English
+- German
+- Spanish
+- Turkish
+- Russian
 Last updated: 6 December 2026
 ### Listen first, then explore the words
 Choose a song you enjoy and listen once without stopping at every unfamiliar phrase. On your next listen, focus on a short passage. Translate its lyrics and compare the meaning with what you thought you heard. The aim is to understand a little more each time, rather than translate an entire song perfectly.
@@ -332,6 +349,10 @@ Last updated: 2026-12-13
 
 ## Read Russian stories, one sentence at a time
 A story gives unfamiliar words a setting, a character and a reason to matter. Luna Reader combines Russian stories, audio and word translation so you can follow a narrative while exploring the language.
+- English
+- German
+- Spanish
+- Turkish
 Last updated: 6 December 2026
 ### Choose a manageable passage
 Begin with a short section instead of trying to finish a long story. Read once for the situation: who is speaking, where they are and what is happening. Tap a word when its meaning prevents you from following the story, then return to the sentence.
@@ -399,6 +420,10 @@ Last updated: 2026-12-13
 
 ## Read Spanish stories and watch how the verbs change
 In Spanish the ending of a verb tells you who is acting, so the subject is often left out. Stories show those endings again and again, in sentences that make sense. Luna Reader brings Spanish stories, audio and word translation together so you can follow a narrative while exploring the language.
+- English
+- German
+- Turkish
+- Russian
 Last updated: 6 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
@@ -464,6 +489,10 @@ Last updated: 2026-12-13
 
 ## Read Turkish stories and see how the words are built
 Turkish builds meaning by adding endings to a word, so one word can say what other languages need a phrase for. Stories show those endings at work in real sentences. Luna Reader brings Turkish stories, audio and word translation together so you can follow a narrative while exploring the language.
+- English
+- German
+- Spanish
+- Russian
 Last updated: 6 December 2026
 ### Start with a short passage
 Choose a short section rather than a whole story. Read it once for the situation: who is there, where they are and what happens. Tap a word when it stops you from following, then go back to the sentence and read it again as a whole.
