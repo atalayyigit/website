@@ -29,9 +29,9 @@
 <meta name="twitter:image:alt" content="Luna Reader">
 <script type="application/ld+json">{{jsonld}}</script>
 {{@hreflang}}
-{{@head_tracking}}
 <link rel="stylesheet" href="{{@base}}luna/home.css">
 <link rel="preload" as="image" href="{{img_library}}" fetchpriority="high">
+{{@head_tracking}}
 </head>
 <body class="no-js">
 <script>document.body.classList.remove('no-js')</script>
@@ -181,7 +181,7 @@
       <h2 class="h2 rv d1">{{your_first_story}}<br>{{starts_here}}</h2>
       <p class="lead rv d2">{{a_short_reading_sample_select}}</p>
     </div>
-    <div class="try rv">
+    <div class="try rv" data-translate="{{tap_to_translate}}">
       <div class="story-tabs" role="group" aria-label="{{story_language}}">{{@story_tabs}}</div>
       <div class="reading-meta"><span>{{interactive_reading_sample}}</span><span aria-hidden="true">☾</span></div>
       {{@story}}

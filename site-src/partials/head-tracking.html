@@ -14,13 +14,23 @@
   var COOKIES = { a: [/^_ga(_|$)/, /^_gid$/], r: [/^_clck$/, /^_clsk$/], m: [/^_fbp$/, /^_fbc$/] };
   var STORAGE = { m: ['luna_eid', 'luna_eid_exp', 'luna_lead_at'] };
 
+  function validChoice(v){
+    if (!v || v.v !== VERSION || !Number.isFinite(v.ts)) return false;
+    var age = Date.now() - v.ts;
+    return age >= 0 && age < CONSENT_DAYS * DAY &&
+      typeof v.a === 'boolean' && typeof v.r === 'boolean' && typeof v.m === 'boolean';
+  }
   function read(){
+    var raw;
+    try { raw = localStorage.getItem(KEY); }
+    catch(e){ return validChoice(memory) ? memory : null; }
+    if (raw === null) return null;
     try {
-      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (v && v.v === VERSION && typeof v.ts === 'number' && Date.now() - v.ts < CONSENT_DAYS * DAY) return v;
-      if (v) localStorage.removeItem(KEY);
+      var v = JSON.parse(raw);
+      if (validChoice(v)) return v;
     } catch(e){}
-    return memory;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    return null;
   }
   function dropCookie(name){
     var host = location.hostname.split('.');
@@ -123,6 +133,7 @@
   window.addEventListener('storage', function(e){
     if (e.key !== KEY && e.key !== null) return;
     C.initial = false;
+    memory = null; // a different tab replaced or removed the stored choice
     apply(read());
     try { document.dispatchEvent(new CustomEvent('luna:consent', { detail: C.choice })); } catch(e2){}
   });

@@ -1,0 +1,92 @@
+// Offline. No store clicks or native app launches. Requires playwright-core and axe-core.
+import {chromium,webkit,firefox} from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+const root=fs.realpathSync(process.argv[2]||'.'), origin='https://lunasoft.com.tr';
+const engines={chromium,webkit,firefox};
+const name=process.argv[3]||'chromium';
+const browser=await engines[name].launch(name==='chromium'?{channel:'chrome'}:{});
+const routes=[...fs.readFileSync(root+'/sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunasoft\.com\.tr(\/[^<]*?\/|\/)<\/loc>/g)].map(m=>m[1]);
+assert.equal(routes.length,88);
+let failures=[],count=0,checks=0;
+try{
+for(const js of [true,false]){
+ const c=await browser.newContext({locale:'en-US',serviceWorkers:'block',javaScriptEnabled:js,reducedMotion:'reduce',viewport:{width:320,height:568}});
+ const p=await c.newPage();
+ p.setDefaultTimeout(3000);
+ let current,allowMocks=false;
+ const fail=(...args)=>failures.push([current,js,...args]);
+ await c.route('**/*', r=>{
+  const u=new URL(r.request().url()),f=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
+  if(u.origin===origin&&f.startsWith(root+path.sep)&&fs.statSync(f,{throwIfNoEntry:false})?.isFile())return r.fulfill({path:f});
+  if(allowMocks&&u.origin!==origin)return r.fulfill({body:'',contentType:'application/javascript'});
+  fail('request',u.pathname);return r.abort();
+ });
+ p.on('pageerror',e=>fail('js',e.message));
+ p.on('console',m=>{if(m.type()==='error')fail('console',m.text().slice(0,100))});
+ for(const route of routes){
+  if(name!=='chromium'&&!['/','/ar/','/tr/','/el/','/ru/learn/learn-russian-with-stories/'].includes(route))continue;
+  current=route;
+  await p.goto(origin+route);count++;
+  const result=await p.evaluate(()=>[document.querySelector('link[rel=canonical]')?.href,document.head.querySelectorAll('link[hreflang]').length,document.documentElement.scrollWidth>innerWidth,document.querySelectorAll('h1').length]);
+  if(JSON.stringify(result)!==JSON.stringify([origin+route,12,false,1]))fail('document',result);
+  if(!js)continue;
+  if(process.env.CAPTURES && ['/', '/ar/', '/tr/', '/de/learn/learn-german-with-stories/'].includes(route)){
+   fs.mkdirSync(process.env.CAPTURES,{recursive:true});
+   for(const width of [1440,320]){
+    await p.setViewportSize({width,height:width===320?568:900});
+    await p.evaluate(()=>Promise.all([...document.images].filter(i=>i.loading!=='lazy').map(i=>i.decode().catch(()=>{}))));
+    await p.screenshot({path:path.join(process.env.CAPTURES,route.replaceAll('/','_')+width+'.png'),animations:'disabled'});
+   }
+  }
+  if(!route.includes('/learn/')||route.includes('/ru/learn/')){
+   await p.locator('.menu-toggle').focus();await p.keyboard.press('Enter');
+   await p.keyboard.press(name==='webkit'?'Alt+Tab':'Tab');
+   if(!await p.locator('#navigation :focus').count())fail('tab');
+   await p.keyboard.press('Escape');
+   if(!await p.locator('.menu-toggle:focus').count())fail('escape');
+   const target=p.locator('a[data-store=ios]').last();
+   if(await target.count()){
+    await p.evaluate(()=>{let els=[...document.querySelectorAll('a[href],button,input,select,summary')].filter(e=>e.offsetHeight&&e.tabIndex>=0);els[els.indexOf([...document.querySelectorAll('a[data-store=ios]')].pop())-1]?.focus()});
+    await p.keyboard.press(name==='webkit'?'Alt+Tab':'Tab');await p.waitForTimeout(100);
+    const r=await target.evaluate(e=>{let a=e.getBoundingClientRect();return [document.activeElement===e,Math.round(a.top),Math.round(a.bottom),e.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2))]});
+    if(!r[0]||!r[3]||r[2]>568)fail('footer',r);
+   }
+  }
+  if(!route.includes('/learn/')){
+   for(const lang of ['en','tr','ru','de','es']){
+    await p.locator('[data-story="'+lang+'"]').click();
+    if(!await p.locator('#story-body[lang="'+lang+'"] .word').count()||!await p.locator('#drill-blank[lang="'+lang+'"]').count())fail('demo',lang);
+    if(process.env.CHECK_LABELS && !await p.evaluate(lang=>{
+     const b=document.querySelector('#story-body .word');
+     return document.querySelector('#story-name').lang===lang &&
+       b.getAttribute('aria-label').endsWith(document.querySelector('[data-translate]').dataset.translate);
+    },lang))fail('language label',lang);
+    checks++;
+   }
+  }
+  if(!route.includes('/learn/')||route.endsWith('/learn/learn-german-with-stories/')){
+   await p.waitForTimeout(300); // wait for the active tab's 200 ms color transition
+   await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+   const v=await p.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(i=>[i.id,i.nodes.length,i.nodes[0].target]));
+   if(v.length)fail('axe',v);
+  }
+ }
+ if(js){
+  current='consent';
+  await p.goto(origin+'/?utm_source=instagram&utm_campaign=probe&utm_extra=bad');
+  await p.locator('[data-cmp-act=reject]').click();
+  if(await p.evaluate(()=>!!sessionStorage.luna_campaign||playReferrer('tap').includes('probe')))fail('reject');
+  allowMocks=true;
+  await p.evaluate(()=>LunaConsent.set({m:true}));
+  if(!await p.evaluate(()=>playReferrer('tap').includes('probe')))fail('accept');
+  await p.evaluate(()=>LunaConsent.set({m:false}));await p.waitForTimeout(600);
+  if(await p.evaluate(()=>!!sessionStorage.luna_campaign||playReferrer('tap').includes('probe')))fail('withdraw');
+ }
+ await c.close();
+}
+} finally {await browser.close();console.log(JSON.stringify({name,count,checks,failures}))}
+if(failures.length)process.exitCode=1;

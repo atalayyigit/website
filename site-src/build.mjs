@@ -8,11 +8,12 @@
 // site-src/partials/ (tracking + store scripts, shared by every page) and site-src/ppid.json.
 // Story samples and hints are read from luna/redesign-ui.js (one copy).
 import fs from 'fs';
+import { fileURLToPath } from 'node:url';
 import path from 'path';
 import crypto from 'crypto';
 import { fingerprint, mainText } from './content.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'site-src');
 const SITE = 'https://lunasoft.com.tr/';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -77,29 +78,17 @@ function shared(loc, s, page) {
 }
 
 function computed(loc, s) {
-  const base = loc.dir ? '../' : '';
   const story = samples[loc.code] ? loc.code : 'en';
   const sample = samples[story];
   const hint = (hints[loc.code] || hints.en).hint;
   return {
-    base,
-    lang: loc.lang,
-    site_lang: loc.code,
-    dir_attr: loc.rtl ? ' dir="rtl"' : '',
-    canonical: SITE + loc.dir,
-    og_locale: loc.og,
+    ...shared(loc, s, ''),
     root_redirect: loc.code === 'en' ? rootRedirect : '',
-    hreflang: locales.map(l => `<link rel="alternate" hreflang="${l.hreflang}" href="${SITE + l.dir}">`).join('\n')
-      + `\n<link rel="alternate" hreflang="x-default" href="${SITE}">`,
-    og_alternates: locales.filter(l => l.code !== loc.code).map(l => `<meta property="og:locale:alternate" content="${l.og}">`).join('\n'),
-    nav_langs: localeLinks(loc, ''),
-    footer_langs: localeLinks(loc, ''),
-    lang_options: locales.map(l => `<option value="${l.code}" data-url="${href(loc, l, '')}"${l.code === loc.code ? ' selected' : ''}>${l.label}</option>`).join(''),
     story_tabs: STORY_TABS.map(c => {
       const l = locales.find(x => x.code === c);
-      return `<button${c === story ? ' class="active"' : ''} data-story="${c}" aria-pressed="${c === story}">${l.label}</button>`;
+      return `<button${c === story ? ' class="active"' : ''} lang="${l.lang}" data-story="${c}" aria-pressed="${c === story}">${l.label}</button>`;
     }).join(''),
-    story: `<h3 id="story-name">${esc(sample.title)}</h3>\n      <p id="story-body" lang="${story}">${esc(sample.text.replace(/\[([^|]+)\|[^\]]+\]/g, '$1'))}</p>\n      <div id="translation" role="status" aria-live="polite">${esc(hint)}</div>`,
+    story: `<h3 id="story-name" lang="${story}">${esc(sample.title)}</h3>\n      <p id="story-body" lang="${story}">${esc(sample.text.replace(/\[([^|]+)\|[^\]]+\]/g, '$1'))}</p>\n      <div id="translation" role="status" aria-live="polite">${esc(hint)}</div>`,
     drill_blank: esc(drills[story].blank),
     drill_fill: drills[story].blank.split('___').map(esc).join(`<strong>${esc(drills[story].fill)}</strong>`),
     drill_words: drills[story].words.map(w => `<span>${esc(w)}</span>`).join(''),
@@ -107,10 +96,7 @@ function computed(loc, s) {
     drill_lang: story,
     drill_hint: esc(story === loc.code && drillSame[loc.code] ? drillSame[loc.code][0] : s.anna_is_reading_a_book),
     drill_say: esc(story === loc.code && drillSame[loc.code] ? drillSame[loc.code][1] : s.put_these_words_in_order),
-    support_link: `<a href="${base}support.html">${s.footer_support}</a>`,
     head_tracking: headTracking.replace('{{@ppid_param}}', ''),
-    body_tracking: bodyTracking,
-    consent_panel: panel(s, base),
   };
 }
 
@@ -121,7 +107,22 @@ function syncJsonLd(html) {
   const h1 = stripTags((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]).replace(/\s+/g, ' ').trim();
   return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, a, json, b) => {
     const data = JSON.parse(json);
-    for (const node of data['@graph'] || []) {
+    const graph = data['@graph'] || [];
+    const page = graph.find(n => n['@type'] === 'WebPage');
+    const app = graph.find(n => n['@type'] === 'SoftwareApplication');
+    const article = graph.find(n => n['@type'] === 'Article');
+    // Learning targets are not UI locales. Keep store identities on the app, not the publisher.
+    app.teaches = ['English', 'German', 'Spanish', 'Turkish', 'Russian'];
+    app.operatingSystem = ['iOS', 'Android'];
+    const org = graph.find(n => n['@type'] === 'Organization');
+    org.sameAs = org.sameAs.filter(url => !app.downloadUrl.includes(url));
+    if (!org.sameAs.length) delete org.sameAs;
+    if (article) {
+      article['@id'] = page.url + '#article';
+      article.about = { '@id': app['@id'] };
+    }
+    page.mainEntity = { '@id': (article || app)['@id'] };
+    for (const node of graph) {
       // The article and its breadcrumb are named after the visible H1, not the <title> (which carries "| Luna Reader").
       if (node['@type'] === 'Article' && h1) node.headline = h1;
       if (node['@type'] === 'BreadcrumbList' && h1) node.itemListElement[node.itemListElement.length - 1].name = h1;
@@ -129,7 +130,7 @@ function syncJsonLd(html) {
         node.mainEntity = pairs.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } }));
       }
     }
-    return a + JSON.stringify(data) + b;
+    return a + JSON.stringify(data).replace(/</g, '\\u003c') + b;
   });
 }
 
