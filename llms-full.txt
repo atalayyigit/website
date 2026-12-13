@@ -48,6 +48,11 @@ Last updated: 2026-12-13
 
 ## Read. Listen. Practise.
 Your language journey, all in one app. Read and listen to stories in English, German, Spanish, Turkish and Russian . Tap any word to see what it means.
+- English
+- German
+- Spanish
+- Turkish
+- Russian
 ### A whole library. At your level.
 Stories are grouped from beginner to advanced. Start with short, simple texts and move up when reading starts to feel easy.
 ### Five languages. Over 30 to translate into.
