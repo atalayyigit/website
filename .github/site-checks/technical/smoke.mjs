@@ -9,7 +9,6 @@ const root=fs.realpathSync(process.argv[2]||'.'), origin='https://lunasoft.com.t
 const headers=JSON.parse(fs.readFileSync(path.join(root,'staticwebapp.config.json'))).globalHeaders;
 const engines={chromium,webkit,firefox};
 const name=process.argv[3]||'chromium';
-if (name==='firefox') { console.error('DELIBERATE GATE TEST: firefox smoke fails on purpose'); process.exit(1); }
 const browser=await engines[name].launch(name==='chromium'?{channel:'chrome'}:{});
 const routes=[...fs.readFileSync(root+'/sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunasoft\.com\.tr(\/[^<]*?\/|\/)<\/loc>/g)].map(m=>m[1]);
 assert.equal(routes.length,88);
