@@ -82,9 +82,19 @@ for (const origin of ['https://other.6.azurestaticapps.net','https://lemon-cliff
 }
 const filtered = await call(ORIGIN, { ...good, url: ORIGIN.origin + '/?utm_extra=unexpected&utm_medium=paid&lang=tr&gclid=test#top' });
 expect('limited attribution fields', filtered.event.event_source_url === ORIGIN.origin + '/?utm_medium=paid&lang=tr');
-// Characterize the current proxy selection and duplicate handling offline.
-const chain = await call({...ORIGIN, 'x-forwarded-for':'192.0.2.1, 192.0.2.2', 'x-azure-clientip':'192.0.2.3'}, good);
-expect('first forwarded IP currently wins', chain.event.user_data.client_ip_address === '192.0.2.1');
+// Azure SWA appends "<visitor>:<port>, <edge>:<port>" after any client-sent X-Forwarded-For
+// (measured on PR 5's preview), so the visitor is the second-to-last entry.
+const ipOf = async (xff, extra = {}) => (await call({ ...ORIGIN, 'x-forwarded-for': xff, ...extra }, good)).event?.user_data.client_ip_address;
+expect('platform pair: visitor, not edge', await ipOf('81.214.10.20:51234, 20.8.132.166:443') === '81.214.10.20');
+expect('forged XFF ignored', await ipOf('8.8.4.4, 81.214.10.20:51234, 20.8.132.166:443') === '81.214.10.20');
+expect('forged list ignored', await ipOf('8.8.4.4, 10.1.1.1, 81.214.10.20:51234, 20.8.132.166:443') === '81.214.10.20');
+expect('client IP headers not trusted', await ipOf('', { 'x-azure-clientip':'8.8.4.4', 'x-real-ip':'8.8.4.4', 'client-ip':'8.8.4.4', 'cf-connecting-ip':'8.8.4.4' }) === undefined);
+expect('bracketed IPv6 with port', await ipOf('[2a02:ff0:3::1]:443, 20.8.132.166:443') === '2a02:ff0:3::1');
+expect('bare IPv6', await ipOf('2a02:ff0:3::1, 20.8.132.166:443') === '2a02:ff0:3::1');
+expect('IPv4-mapped IPv6 unwrapped', await ipOf('::ffff:81.214.10.20, 20.8.132.166:443') === '81.214.10.20');
+for (const bad of ['10.0.0.5:1', '192.168.1.2', '172.20.0.1', '100.64.1.1', '127.0.0.1', '169.254.1.1', '::1', 'fd00::1', 'fe80::1', 'unknown', '999.1.1.1', '1.2.3'])
+  expect('non-public not sent: ' + bad, await ipOf(bad + ', 20.8.132.166:443') === undefined);
+expect('single entry still used', await ipOf('81.214.10.20:5') === '81.214.10.20');
 expect('missing IP omitted', !(await call({...ORIGIN,'x-forwarded-for':''}, good)).event.user_data.client_ip_address);
 for (let n=0; n<2; n++) {
   const replay = await call(ORIGIN, good);
