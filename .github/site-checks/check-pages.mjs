@@ -23,7 +23,7 @@ const idsOf = (f) => {
 };
 
 const sitemapXml = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
-const lastmods = new Map([...sitemapXml.matchAll(/<loc>https:\/\/lunasoft\.com\.tr\/([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+const lastmods = new Map([...sitemapXml.matchAll(/<loc>https:\/\/lunareaderapp\.com\/([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 for (const f of pages) {
   if (!fs.existsSync(f)) { fail(f, 'missing'); continue; }
   const html = fs.readFileSync(f, 'utf8');
@@ -34,7 +34,7 @@ for (const f of pages) {
     const core = head.indexOf('window.LunaConsent');
     for (const k of ['name="description"', 'rel="canonical"', 'application/ld+json', 'hreflang="x-default"'])
       if (head.indexOf(k) < 0 || (core >= 0 && head.indexOf(k) > core)) fail(f, `${k} missing or after the tracking code`);
-    const og = (head.match(/<meta property="og:image" content="https:\/\/lunasoft\.com\.tr\/([^"]+)"/) || [])[1];
+    const og = (head.match(/<meta property="og:image" content="https:\/\/lunareaderapp\.com\/([^"]+)"/) || [])[1];
     if (!og || !fs.existsSync(og)) fail(f, 'og:image missing or file not found');
     if (!/<meta name="twitter:card" content="summary_large_image">/.test(head)) fail(f, 'twitter:card is not summary_large_image');
     const url = f.replace(/index\.html$/, '').split(path.sep).join('/');
@@ -53,7 +53,7 @@ for (const f of pages) {
   }
   const head = (html.match(/<head[^>]*>([\s\S]*?)<\/head>/i) || [])[1] || '';
   if (/<noscript/i.test(head)) fail(f, '<noscript> inside <head> (ends the head early when JS is off)');
-  if (!/<link rel="canonical" href="https:\/\/lunasoft\.com\.tr\//.test(head)) fail(f, 'canonical missing from head');
+  if (!/<link rel="canonical" href="https:\/\/lunareaderapp\.com\//.test(head)) fail(f, 'canonical missing from head');
   const hreflangs = (head.match(/rel="alternate" hreflang=/g) || []).length;
   // One alternate per locale plus x-default.
   if (hreflangs !== LOCALE_LIST.length + 1) fail(f, `${hreflangs} hreflang links in head, expected ${LOCALE_LIST.length + 1}`);
@@ -64,8 +64,8 @@ for (const f of pages) {
   if (!html.includes("fetch('/api/capi'")) fail(f, 'CAPI call missing');
   // SEC-01: optional measurement only through the consent core. No static third-party
   // script/preconnect/pixel, the core runs before any tracking code, and choices can be reopened.
-  if (/<script[^>]+src="https?:\/\/(?!lunasoft\.com\.tr)/i.test(html)) fail(f, 'static third-party <script src> (must load through LunaConsent)');
-  if (/<link rel="preconnect" href="https?:\/\/(?!lunasoft)/i.test(html)) fail(f, 'static third-party preconnect');
+  if (/<script[^>]+src="https?:\/\/(?!lunareaderapp\.com)/i.test(html)) fail(f, 'static third-party <script src> (must load through LunaConsent)');
+  if (/<link rel="preconnect" href="https?:\/\/(?!lunareaderapp\.com)/i.test(html)) fail(f, 'static third-party preconnect');
   if (/facebook\.com\/tr\?/.test(html)) fail(f, 'noscript/image pixel present');
   const core = html.indexOf('window.LunaConsent = {'), first = Math.min(...['fbq(', 'gtag(', "clarity("].map(k => { const i = html.indexOf(k); return i < 0 ? Infinity : i; }));
   if (core < 0 || core > first) fail(f, 'consent core missing or after tracking code');

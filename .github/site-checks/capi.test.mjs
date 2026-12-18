@@ -31,10 +31,10 @@ async function call(headers, body, method = 'POST') {
   await fn(ctx, { method, headers: { 'user-agent': 'UA', 'x-forwarded-for': '1.2.3.4:5', ...headers }, body });
   return { status: ctx.res.status, headers: ctx.res.headers, event: sent[0] && sent[0].data[0] };
 }
-const ORIGIN = { origin: 'https://lunasoft.com.tr' };
+const ORIGIN = { origin: 'https://lunareaderapp.com' };
 const good = {
   event_name: 'Lead', event_id: 'as_lead_1_abc', event_time: Math.floor(Date.now() / 1000),
-  url: 'https://lunasoft.com.tr/tr/?utm_source=fb&fbclid=AbC_1&email=x@y.com#top',
+  url: 'https://lunareaderapp.com/tr/?utm_source=fb&fbclid=AbC_1&email=x@y.com#top',
   fbp: 'fb.2.1.2', external_id: 'eid_1',
   custom_data: { content_name: 'AppStore', location: 'hero', lang: 'tr', wrong_store: true, cta: 'download', target_lang: 'de', extra: 'x' }
 };
@@ -52,8 +52,8 @@ expect('no caching', r.headers['Cache-Control'] === 'no-store');
 expect('no per-user values in logs', !JSON.stringify(messages).includes(good.event_id));
 expect('one success metric', messages.filter(m => m[0] === '[CAPI] result' && m[1].status === 200 && m[1].event === 'Lead').length === 1);
 expect('same-origin accepted', r.status === 200 && !!r.event);
-expect('CORS echoes own origin only', r.headers['Access-Control-Allow-Origin'] === 'https://lunasoft.com.tr');
-expect('source URL trimmed', r.event.event_source_url === 'https://lunasoft.com.tr/tr/?utm_source=fb');
+expect('CORS echoes own origin only', r.headers['Access-Control-Allow-Origin'] === 'https://lunareaderapp.com');
+expect('source URL trimmed', r.event.event_source_url === 'https://lunareaderapp.com/tr/?utm_source=fb');
 expect('custom_data allow-listed', JSON.stringify(r.event.custom_data) === '{"content_name":"AppStore","location":"hero","lang":"tr","wrong_store":true,"cta":"download","target_lang":"de"}');
 expect('fbc derived from fbclid', /^fb\.1\.\d+\.AbC_1$/.test(r.event.user_data.fbc || ''));
 expect('port stripped from IP', r.event.user_data.client_ip_address === '1.2.3.4');
@@ -67,15 +67,15 @@ expect('unknown event rejected', (await call(ORIGIN, { ...good, event_name: 'Pur
 expect('oversized body rejected', (await call(ORIGIN, { ...good, pad: 'x'.repeat(9000) })).status === 413);
 expect('bad event_id replaced', (await call(ORIGIN, { ...good, event_id: '<x>' })).event.event_id.startsWith('srv_'));
 // This application has one Azure deployment and PR previews, not every SWA tenant.
-for (const host of ['www.lunasoft.com.tr','lemon-cliff-05ba2b903.6.azurestaticapps.net',
-    'lemon-cliff-05ba2b903-13.westeurope.6.azurestaticapps.net']) {
+for (const host of ['www.lunareaderapp.com','happy-cliff-072f66c0f.3.azurestaticapps.net',
+    'happy-cliff-072f66c0f-13.eastus2.3.azurestaticapps.net']) {
   const origin = 'https://' + host;
   expect('trusted ' + host, (await call({ origin }, '', 'OPTIONS')).status === 204);
   const url = origin + '/tr/';
   expect('trusted source ' + host, (await call({ origin }, { ...good, url })).event?.event_source_url === url);
 }
-for (const origin of ['https://other.6.azurestaticapps.net','https://lemon-cliff-05ba2b903-other.6.azurestaticapps.net',
-    'https://lemon-cliff-05ba2b903.6.azurestaticapps.net.example','https://lunasoft.com.tr:8080','http://lunasoft.com.tr']) {
+for (const origin of ['https://other.6.azurestaticapps.net','https://happy-cliff-072f66c0f-other.3.azurestaticapps.net',
+    'https://happy-cliff-072f66c0f.3.azurestaticapps.net.example','https://lunareaderapp.com:8080','http://lunareaderapp.com']) {
   expect('untrusted ' + origin, (await call({ origin }, '', 'OPTIONS')).status === 403);
   const event = (await call(ORIGIN, { ...good, url: origin + '/tr/?fbclid=sample' })).event;
   expect('untrusted source ' + origin, event?.event_source_url === '' && !event.user_data.fbc);

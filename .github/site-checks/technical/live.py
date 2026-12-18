@@ -11,12 +11,12 @@ from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[3]
-base = 'https://lunasoft.com.tr'
+base = 'https://lunareaderapp.com'
 paths = [urlsplit(e.text).path for e in ET.parse(root/'sitemap.xml').iter(
     '{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text.startswith(base+'/') and e.text.endswith('/')]
 metadata = ['/robots.txt','/sitemap.xml','/llms.txt','/llms-full.txt']
 missing = '/not-a-luna-page-131226/'
-aliases = ['/tr','/tr/index.html','/index.html', missing, 'https://www.lunasoft.com.tr/','http://lunasoft.com.tr/']
+aliases = ['/tr','/tr/index.html','/index.html', missing, 'https://www.lunareaderapp.com/','http://lunareaderapp.com/']
 
 def local(p):
     name = urlsplit(p).path

@@ -52,9 +52,9 @@ function postJson(host, path, payload) {
 // The page calls this endpoint same-origin. Browsers attach an Origin header to POSTs, so a
 // foreign site's page can be refused here; a non-browser client can still forge it, so this
 // is one layer, not authentication.
-// Production host confirmed from Azure deploy 49088432435. PR previews use
+// Production host: SWA "lunareader" (happy-cliff-072f66c0f.3), 2026-12-18. PR previews use
 // <site>-<number>.<region>.<stamp>.azurestaticapps.net. Other tenants are unrelated.
-const ALLOWED_ORIGIN_RE = /^https:\/\/(?:(?:www\.)?lunasoft\.com\.tr|lemon-cliff-05ba2b903(?:-[1-9]\d*(?:\.[a-z0-9-]+)?)?\.6\.azurestaticapps\.net)$/;
+const ALLOWED_ORIGIN_RE = /^https:\/\/(?:(?:www\.)?lunareaderapp\.com|happy-cliff-072f66c0f(?:-[1-9]\d*(?:\.[a-z0-9-]+)?)?\.3\.azurestaticapps\.net)$/;
 const MAX_BODY_BYTES = 8 * 1024;
 // Query keys that may reach Meta in event_source_url. Everything else (and the #fragment) is
 // dropped before forwarding. fbc is derived from the raw URL first, so attribution is unchanged.

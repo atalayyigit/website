@@ -96,11 +96,69 @@ jobs:
           bad=$(git ls-files | grep -Ei '(^|/)\.env|credentials|\.pem$|\.p12$|\.key$|AJAN-NOTLARI|WEBSITE_(AUDIT|ROADMAP)' || true)
           if [ -n "$bad" ]; then echo "Refusing to deploy:"; echo "$bad"; exit 1; fi
 
-  build_and_deploy_job:
+  deploy_lunareader:
     needs: [resolve, site_checks, quality]
     if: success() && (github.event_name != 'pull_request' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
-    name: Deploy ${{ needs.resolve.outputs.revision }}
+    name: Deploy ${{ needs.resolve.outputs.revision }} to lunareaderapp.com
+    timeout-minutes: 15
+    # Static Web App "lunareader" (happy-cliff-072f66c0f.3.azurestaticapps.net, lunareaderapp.com).
+    # Production deploys (push to main, manual rollback) go through the "production" environment.
+    # Add required reviewers / branch rule to it in Settings → Environments to gate releases.
+    environment: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+    permissions:
+       id-token: write
+       contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.resolve.outputs.revision }}
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Get Id Token
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        id: idtoken
+        with:
+           script: |
+               return await core.getIDToken()
+           result-encoding: string
+      # The packer comes from this workflow's own revision, not from inputs.ref: a rollback target
+      # may predate it. It runs against the target revision checked out in the workspace root.
+      - name: Get the deploy packer from the workflow revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .deploy-tools
+          persist-credentials: false
+          sparse-checkout: .github/deploy
+          sparse-checkout-cone-mode: true
+      - name: Stage publishable files only (no site-src, .github or api source)
+        run: node .deploy-tools/.github/deploy/stage-site.mjs _site
+      - name: Build And Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LUNAREADER }}
+          action: "upload"
+          ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
+          # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
+          app_location: "_site" # Staged static files only; see stage-site.mjs
+          api_location: "api" # Api source code path - optional
+          output_location: "." # Built app content directory - optional
+          skip_app_build: true
+          github_id_token: ${{ steps.idtoken.outputs.result }}
+          ###### End of Repository/Build Configurations ######
+
+  legacy_lunasoft_deploy:
+    needs: [resolve, site_checks, quality]
+    # FROZEN: the old Static Web App "website" (lemon-cliff-05ba2b903) keeps serving lunasoft.com.tr with the
+    # content it already has. Since the move to lunareaderapp.com nothing is deployed to it from this repo
+    # (lunasoft.com.tr becomes a separate corporate site with its own repo and 301 map).
+    # The job is kept, disabled, until that switch-over; do not re-enable it without approval.
+    if: false
+    runs-on: ubuntu-latest
+    name: Legacy lunasoft.com.tr deploy (disabled)
     timeout-minutes: 15
     # Production deploys (push to main, manual rollback) go through the "production" environment.
     # Add required reviewers / branch rule to it in Settings → Environments to gate releases.
@@ -161,5 +219,5 @@ jobs:
         id: closepullrequest
         uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LEMON_CLIFF_05BA2B903 }}
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_LUNAREADER }}
           action: "close"

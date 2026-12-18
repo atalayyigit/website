@@ -51,45 +51,45 @@ Luna Reader works like a library of graded readers. Stories are grouped by level
 
 ## Official links
 
-- [Luna Reader website](https://lunasoft.com.tr/): home page in English, with a short reading sample and frequently asked questions
+- [Luna Reader website](https://lunareaderapp.com/): home page in English, with a short reading sample and frequently asked questions
 - [Luna Reader on the App Store](https://apps.apple.com/app/id6740998772): download page for iPhone and iPad
 - [Luna Reader on Google Play](https://play.google.com/store/apps/details?id=com.luna.russianstories): download page for Android
-- [Support](https://lunasoft.com.tr/support.html): help and contact page
-- [Privacy policy](https://lunasoft.com.tr/privacy.html): how the app and the website handle data
-- [llms-full.txt](https://lunasoft.com.tr/llms-full.txt): this file followed by the full visible text of the English pages
+- [Support](https://lunareaderapp.com/support.html): help and contact page
+- [Privacy policy](https://lunareaderapp.com/privacy.html): how the app and the website handle data
+- [llms-full.txt](https://lunareaderapp.com/llms-full.txt): this file followed by the full visible text of the English pages
 
 ## Language guides
 
-- [Learn English with stories](https://lunasoft.com.tr/learn/learn-english-with-stories/): reading English stories with audio, with a short sample and a study routine
-- [Learn German with stories](https://lunasoft.com.tr/learn/learn-german-with-stories/): reading German stories with audio, and taking long compound words apart
-- [Learn Spanish with stories](https://lunasoft.com.tr/learn/learn-spanish-with-stories/): reading Spanish stories with audio, and noticing how the verbs change
-- [Learn Turkish with stories](https://lunasoft.com.tr/learn/learn-turkish-with-stories/): reading Turkish stories with audio, and seeing how words are built from endings
-- [Learn Russian with stories](https://lunasoft.com.tr/learn/learn-russian-with-stories/): reading Russian stories with audio, plus the Russian grammar exercises
-- [Learn English with news](https://lunasoft.com.tr/learn/learn-english-with-news/): making news articles part of a daily reading habit
-- [Learn languages with music](https://lunasoft.com.tr/learn/learn-languages-with-music/): listening to songs and following the translated lyrics
+- [Learn English with stories](https://lunareaderapp.com/learn/learn-english-with-stories/): reading English stories with audio, with a short sample and a study routine
+- [Learn German with stories](https://lunareaderapp.com/learn/learn-german-with-stories/): reading German stories with audio, and taking long compound words apart
+- [Learn Spanish with stories](https://lunareaderapp.com/learn/learn-spanish-with-stories/): reading Spanish stories with audio, and noticing how the verbs change
+- [Learn Turkish with stories](https://lunareaderapp.com/learn/learn-turkish-with-stories/): reading Turkish stories with audio, and seeing how words are built from endings
+- [Learn Russian with stories](https://lunareaderapp.com/learn/learn-russian-with-stories/): reading Russian stories with audio, plus the Russian grammar exercises
+- [Learn English with news](https://lunareaderapp.com/learn/learn-english-with-news/): making news articles part of a daily reading habit
+- [Learn languages with music](https://lunareaderapp.com/learn/learn-languages-with-music/): listening to songs and following the translated lyrics
 
 ## Website languages
 
-The website is published in 12 languages. This is separate from the five learning languages and from the app's interface languages. Each guide exists under the same path in every language, for example https://lunasoft.com.tr/tr/learn/learn-russian-with-stories/.
+The website is published in 12 languages. This is separate from the five learning languages and from the app's interface languages. Each guide exists under the same path in every language, for example https://lunareaderapp.com/tr/learn/learn-russian-with-stories/.
 
-- [English](https://lunasoft.com.tr/): home page in English
-- [Turkish](https://lunasoft.com.tr/tr/): home page in Turkish
-- [Russian](https://lunasoft.com.tr/ru/): home page in Russian
-- [Arabic](https://lunasoft.com.tr/ar/): home page in Arabic
-- [German](https://lunasoft.com.tr/de/): home page in German
-- [Greek](https://lunasoft.com.tr/el/): home page in Greek
-- [Spanish](https://lunasoft.com.tr/es/): home page in Spanish
-- [French](https://lunasoft.com.tr/fr/): home page in French
-- [Japanese](https://lunasoft.com.tr/ja/): home page in Japanese
-- [Korean](https://lunasoft.com.tr/ko/): home page in Korean
-- [Simplified Chinese](https://lunasoft.com.tr/zh-hans/): home page in Simplified Chinese
-- [Brazilian Portuguese](https://lunasoft.com.tr/pt/): home page in Brazilian Portuguese
+- [English](https://lunareaderapp.com/): home page in English
+- [Turkish](https://lunareaderapp.com/tr/): home page in Turkish
+- [Russian](https://lunareaderapp.com/ru/): home page in Russian
+- [Arabic](https://lunareaderapp.com/ar/): home page in Arabic
+- [German](https://lunareaderapp.com/de/): home page in German
+- [Greek](https://lunareaderapp.com/el/): home page in Greek
+- [Spanish](https://lunareaderapp.com/es/): home page in Spanish
+- [French](https://lunareaderapp.com/fr/): home page in French
+- [Japanese](https://lunareaderapp.com/ja/): home page in Japanese
+- [Korean](https://lunareaderapp.com/ko/): home page in Korean
+- [Simplified Chinese](https://lunareaderapp.com/zh-hans/): home page in Simplified Chinese
+- [Brazilian Portuguese](https://lunareaderapp.com/pt/): home page in Brazilian Portuguese
 
 ---
 
 The sections below contain the visible English text of the website pages, one page per section. Store buttons, navigation and footer are left out.
 
-Source: https://lunasoft.com.tr/
+Source: https://lunareaderapp.com/
 Page content last changed: 14 December 2026
 
 ## Read. Listen. Practise.
@@ -200,7 +200,7 @@ Spanish short stories with audio, graded from A1 to C2. Tap any word for its mea
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-english-with-news/
+Source: https://lunareaderapp.com/learn/learn-english-with-news/
 Page content last changed: 13 December 2026
 
 ## Make English news part of your reading practice
@@ -234,7 +234,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-english-with-stories/
+Source: https://lunareaderapp.com/learn/learn-english-with-stories/
 Page content last changed: 14 December 2026
 
 ## Read English stories and hear how the words sound
@@ -308,7 +308,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-german-with-stories/
+Source: https://lunareaderapp.com/learn/learn-german-with-stories/
 Page content last changed: 14 December 2026
 
 ## Read German stories and take the long words apart
@@ -383,7 +383,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-languages-with-music/
+Source: https://lunareaderapp.com/learn/learn-languages-with-music/
 Page content last changed: 13 December 2026
 
 ## Learn a language with the songs you love
@@ -416,7 +416,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-russian-with-stories/
+Source: https://lunareaderapp.com/learn/learn-russian-with-stories/
 Page content last changed: 14 December 2026
 
 ## Read Russian stories, one sentence at a time
@@ -495,7 +495,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-spanish-with-stories/
+Source: https://lunareaderapp.com/learn/learn-spanish-with-stories/
 Page content last changed: 14 December 2026
 
 ## Read Spanish stories and watch how the verbs change
@@ -570,7 +570,7 @@ Free to download. Optional paid features and subscriptions are available.
 
 ---
 
-Source: https://lunasoft.com.tr/learn/learn-turkish-with-stories/
+Source: https://lunareaderapp.com/learn/learn-turkish-with-stories/
 Page content last changed: 14 December 2026
 
 ## Read Turkish stories and see how the words are built

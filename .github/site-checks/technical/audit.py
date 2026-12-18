@@ -6,7 +6,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 import json, re, sys
 import xml.etree.ElementTree as ET
 
-BASE = 'https://lunasoft.com.tr/'
+BASE = 'https://lunareaderapp.com/'
 languages = json.loads(Path('site-src/locales.json').read_text())
 sitemap = [e.text for e in ET.parse('sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 pages = {u: Path(u[len(BASE):] + 'index.html') for u in sitemap if u.startswith(BASE) and u.endswith('/')}
@@ -89,7 +89,7 @@ for current,f in pages.items():
         if tag in ('a','option') and ref and not ref.startswith('#') and current!=BASE:
             check(urljoin(current,ref)==urljoin(current[:-1],ref)==urljoin(current+'index.html',ref),'alias changes '+ref)
         u=urlsplit(urljoin(current,ref))
-        if u.netloc!='lunasoft.com.tr': continue
+        if u.netloc!='lunareaderapp.com': continue
         dest=BASE+u.path[1:]
         if dest in pages:
             if tag=='a':links[current].append((dest,unquote(u.fragment)))

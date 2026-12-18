@@ -17,7 +17,7 @@ import { fingerprint, mainText } from './content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'site-src');
-const SITE = 'https://lunasoft.com.tr/';
+const SITE = 'https://lunareaderapp.com/';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const locales = JSON.parse(read('site-src/locales.json'));
