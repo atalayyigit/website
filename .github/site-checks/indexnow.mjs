@@ -4,7 +4,7 @@
 // A URL counts as changed when it is new or its <lastmod> moved. The key file is served at the site root.
 import fs from 'fs';
 const KEY = '863770e15a4ba9e0e99bc0146ac305a1';
-const HOST = 'lunasoft.com.tr';
+const HOST = 'lunareaderapp.com';
 const read = f => new Map([...fs.readFileSync(f, 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const [oldFile] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!fs.existsSync(`${KEY}.txt`) || fs.readFileSync(`${KEY}.txt`, 'utf8').trim() !== KEY) { console.error('key file missing'); process.exit(1); }

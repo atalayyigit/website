@@ -3,7 +3,7 @@ import {chromium,webkit,firefox} from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-const engine=process.argv[2]||'chromium', base='https://lunasoft.com.tr';
+const engine=process.argv[2]||'chromium', base='https://lunareaderapp.com';
 const b=await ({chromium,webkit,firefox})[engine].launch(engine==='chromium'?{channel:'chrome'}:{});
 const headers={'Content-Security-Policy':JSON.parse(fs.readFileSync('staticwebapp.config.json')).globalHeaders['Content-Security-Policy-Report-Only']};
 let checks=0;

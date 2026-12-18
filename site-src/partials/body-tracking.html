@@ -19,8 +19,8 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
   window.__lunaMarketingStart = function(){
     if (!MKT.granted.m) return;
     // Meta cookie domain, found the way fbevents.js finds it: try the shortest domain first
-    // ('tr', 'com.tr', 'lunasoft.com.tr'), keep the first one the browser accepts, and use its
-    // position as the index in the 'fb.<index>.' prefix (here: fb.2 on .lunasoft.com.tr).
+    // ('com', 'lunareaderapp.com'), keep the first one the browser accepts, and use its
+    // position as the index in the 'fb.<index>.' prefix (here: fb.1 on .lunareaderapp.com).
     // This page used to write host-only 'fb.1.' cookies. The pixel then derived '.com.tr' (a
     // public suffix the browser rejects) whenever it tried to update them, so a refreshed fbc
     // (IG's brid/aem suffix, a newer ad click) never persisted and CAPI kept the stale value.
@@ -30,7 +30,7 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
         for (var i = 0; i < parts.length; i++) {
           var dom = parts.slice(parts.length - 1 - i).join('.');
           // Public suffixes are never accepted: skip the write (Firefox logs each rejection) but keep
-          // counting, so the index still matches fbevents.js (fb.2 on .lunasoft.com.tr).
+          // counting, so the index still matches fbevents.js (fb.1 on .lunareaderapp.com).
           if (MKT.PUBLIC_SUFFIX && MKT.PUBLIC_SUFFIX.test(dom)) continue;
           document.cookie = '__luna_ck=1;path=/;domain=.' + dom;
           if (/(?:^|; )__luna_ck=1/.test(document.cookie)) {

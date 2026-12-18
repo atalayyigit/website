@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 const engine=process.argv[2] || 'chromium';
 const browser=await ({chromium,webkit,firefox})[engine].launch(engine==='chromium'?{channel:'chrome'}:{});
-const site='https://lunasoft.com.tr';
-const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunasoft\.com\.tr(\/[^<]+\/)<\/loc>/g)].map(m=>m[1]);
+const site='https://lunareaderapp.com';
+const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>https:\/\/lunareaderapp\.com(\/[^<]+\/)<\/loc>/g)].map(m=>m[1]);
 // Every locale has a homepage and 7 guides; the English homepage (/) is not matched here.
 assert.equal(urls.length,JSON.parse(fs.readFileSync('site-src/locales.json','utf8')).length*8-1);
 const query='?utm_source=instagram&utm_campaign=qa%20sample&noredirect=1#top';
