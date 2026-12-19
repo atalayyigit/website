@@ -116,9 +116,13 @@ function syncJsonLd(html) {
     // Learning targets are not UI locales. Keep store identities on the app, not the publisher.
     app.teaches = ['English', 'German', 'Spanish', 'Turkish', 'Russian'];
     app.operatingSystem = ['iOS', 'Android'];
+    // Organization = the company (Lunasoft, lunasoft.com.tr); product profiles (stores, Instagram) belong to the app.
     const org = graph.find(n => n['@type'] === 'Organization');
-    org.sameAs = org.sameAs.filter(url => !app.downloadUrl.includes(url));
-    if (!org.sameAs.length) delete org.sameAs;
+    if (org.url !== 'https://lunasoft.com.tr/') throw new Error('JSON-LD Organization must be the company (url https://lunasoft.com.tr/)');
+    if (org.sameAs) {
+      org.sameAs = org.sameAs.filter(url => !app.downloadUrl.includes(url) && !(app.sameAs || []).includes(url));
+      if (!org.sameAs.length) delete org.sameAs;
+    }
     if (article) {
       article['@id'] = page.url + '#article';
       article.about = { '@id': app['@id'] };
