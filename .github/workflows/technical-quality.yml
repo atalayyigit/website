@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - run: node site-src/build.mjs --check
       - run: node .github/site-checks/check-pages.mjs
+      - run: node .github/site-checks/404-language-links.test.mjs
       - run: node .github/site-checks/capi.test.mjs
       # Older approved releases can predate CSP reporting. Never skip a present endpoint.
       - name: Check CSP reporting when included in the release
