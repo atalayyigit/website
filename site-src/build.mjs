@@ -128,6 +128,13 @@ function syncJsonLd(html) {
       article.about = { '@id': app['@id'] };
     }
     page.mainEntity = { '@id': (article || app)['@id'] };
+    // WebPage name/description and the Article description always repeat the page's own <title> and meta description.
+    const title = stripTags((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]);
+    const description = stripTags((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+    if (!title || !description) throw new Error('page has no <title> or meta description');
+    page.name = title;
+    page.description = description;
+    if (article) article.description = description;
     for (const node of graph) {
       // The article and its breadcrumb are named after the visible H1, not the <title> (which carries "| Luna Reader").
       if (node['@type'] === 'Article' && h1) node.headline = h1;
