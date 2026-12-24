@@ -53,10 +53,15 @@
 <link rel="stylesheet" href="../../../luna/home.css?v=eb9b4a5c3e">
 <link rel="stylesheet" href="../../../luna/guide.css?v=24f60cd58f">
 <link rel="preload" as="image" href="../../../luna/assets/app/guide/tr/library.webp" imagesrcset="../../../luna/assets/app/guide/tr/library-390.webp 390w, ../../../luna/assets/app/guide/tr/library-520.webp 520w, ../../../luna/assets/app/guide/tr/library.webp 780w" imagesizes="(max-width:700px) 54vw, (max-width:1240px) 24vw, 296px" fetchpriority="high">
-<!-- Consent (SEC-01). Optional measurement is OFF until the visitor chooses. Purposes:
+<!-- Consent (SEC-01). Purposes:
      a = analytics (Google Analytics 4), r = session recording (Microsoft Clarity),
      m = ad measurement (Meta Pixel + Conversions API + _fbp/_fbc/luna_eid).
-     Nothing optional (preconnect, SDK, pixel, CAPI, identifiers) runs before a "yes".
+     Normal rule: optional measurement is OFF until the visitor chooses; nothing optional
+     (preconnect, SDK, pixel, CAPI, identifiers) runs before a "yes".
+     Temporary rule (owner's decision, 2026-12-24): through CMP_OFF_UNTIL the panel is not shown
+     and all three purposes are ON by default, unless the visitor has a stored choice (a stored
+     "reject" is kept). "Cookie settings" in the footer still switches them off. After that day
+     the normal rule is back by itself, with no new release.
      Language preference and the store hand-off are necessary and always work. -->
 <script>
 (function(){
@@ -70,6 +75,7 @@
     }
   }
   var KEY = 'luna_consent', VERSION = 1, DAY = 864e5;
+  var CMP_OFF_UNTIL = '2027-01-23'; // last day (UTC) of the default-on period; the only place this date lives
   var CONSENT_DAYS = 180;   // choice is asked again after this (legal decision pending)
   var ID_DAYS = 90;         // _fbp / _fbc / luna_eid lifetime after a "yes" (legal decision pending)
   var GA_ID = 'G-2VQJTF2X9K', CLARITY_ID = 'wy9i734ovj', PIXEL_ID = '2013897989521001';
@@ -96,6 +102,13 @@
     try { localStorage.removeItem(KEY); } catch(e){}
     return null;
   }
+  function defaultOn(){ return Date.now() <= Date.parse(CMP_OFF_UNTIL + 'T23:59:59Z'); }
+  // The choice in force: the stored one, else "all on" while the default-on period lasts (never
+  // written to storage, so it ends with the period), else none (the panel asks).
+  function current(){
+    return read() || (defaultOn() ? { v: VERSION, ts: Date.now(), a: true, r: true, m: true, implied: true } : null);
+  }
+  C.defaultOn = defaultOn;
   // Public suffixes of the hosts this site runs on (production, Azure previews); no cookie can be set on them.
   var PUBLIC_SUFFIX = /^(?:com|tr|com\.tr|net|azurestaticapps\.net)$/i;
   C.PUBLIC_SUFFIX = PUBLIC_SUFFIX;
@@ -146,14 +159,19 @@
     // on this page starts measurement from that moment (nothing from before it is sent).
     gtag('config', GA_ID, { send_page_view: C.initial, anonymize_ip: true });
   }
+  // Clarity records visitors in the EEA, UK and Switzerland with cookies only after this signal.
+  function recordingConsent(){
+    try { clarity('consentv2', { ad_Storage: C.granted.m ? 'granted' : 'denied', analytics_Storage: 'granted' }); } catch(e){}
+  }
   function loadRecording(){
-    if (C.loaded.r) { try { clarity('consent'); } catch(e){} return; }
+    if (C.loaded.r) { recordingConsent(); return; }
     C.loaded.r = true;
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];insertSDK(t, y, 'r');
     })(window, document, "clarity", "script", CLARITY_ID);
+    recordingConsent();
   }
   // Advertising id (Meta "external_id"): created only after a "yes", deleted after ID_DAYS.
   C.externalId = function(){
@@ -195,10 +213,9 @@
   }
   function apply(choice){
     var reload = false;
+    ['a', 'r', 'm'].forEach(function(p){ C.granted[p] = !!(choice && choice[p]); });
     ['a', 'r', 'm'].forEach(function(p){
-      var on = !!(choice && choice[p]);
-      C.granted[p] = on;
-      if (on) LOADERS[p](); else { if (C.loaded[p]) reload = true; stop(p); } // stop() also clears leftovers of earlier visits
+      if (C.granted[p]) LOADERS[p](); else { if (C.loaded[p]) reload = true; stop(p); } // stop() also clears leftovers of earlier visits
     });
     C.choice = choice;
     document.documentElement.classList.toggle('cmp-open', !choice);
@@ -220,11 +237,11 @@
     if (e.key !== KEY && e.key !== null) return;
     C.initial = false;
     memory = null; // a different tab replaced or removed the stored choice
-    apply(read());
+    apply(current());
     try { document.dispatchEvent(new CustomEvent('luna:consent', { detail: C.choice })); } catch(e2){}
   });
   try { localStorage.removeItem('luna_lang'); } catch(e){} // old, unused
-  apply(read());
+  apply(current());
 })();
 </script>
 <!-- Store redirect defined EARLY: the first tap is never a "dead click", it shows
@@ -475,7 +492,7 @@
 <p id="sr-status" class="sr-only" aria-live="polite"></p>
 <section id="cmp" class="cmp" role="dialog" aria-modal="false" aria-labelledby="cmp-title" aria-describedby="cmp-body">
 <h2 id="cmp-title">Suas opções de privacidade</h2>
-<p id="cmp-body"><span class="cmp-long">Usamos cookies opcionais e armazenamento semelhante para análise (Google Analytics), gravações de sessão (Microsoft Clarity) e medição de anúncios (Meta). Eles ficam desativados, a menos que você permita. Você pode mudar sua escolha a qualquer momento em “Configurações de cookies”, no fim da página.</span><span class="cmp-short">Os cookies opcionais de análise, gravação de sessão e medição de anúncios ficam desativados, a menos que você permita.</span> <a href="../../../privacy.html">Política de privacidade</a></p>
+<p id="cmp-body"><span data-cmp-text="ask"><span class="cmp-long">Usamos cookies opcionais e armazenamento semelhante para análise (Google Analytics), gravações de sessão (Microsoft Clarity) e medição de anúncios (Meta). Eles ficam desativados, a menos que você permita. Você pode mudar sua escolha a qualquer momento em “Configurações de cookies”, no fim da página.</span><span class="cmp-short">Os cookies opcionais de análise, gravação de sessão e medição de anúncios ficam desativados, a menos que você permita.</span></span><span data-cmp-text="on" hidden>A análise (Google Analytics), as gravações de sessão (Microsoft Clarity) e a medição de anúncios (Meta) usam cookies e armazenamento semelhante. Elas ficam ativadas por padrão. Você pode desativá-las aqui a qualquer momento.</span> <a href="../../../privacy.html">Política de privacidade</a></p>
 <div class="cmp-prefs" id="cmp-prefs" hidden>
 <div class="cmp-row"><span><strong>Necessários</strong><small>Preferência de idioma e abertura da loja de apps.</small></span><span class="cmp-on">Sempre ativos</span></div>
 <label class="cmp-row"><span><strong>Análise</strong><small>O Google Analytics conta as visitas e os toques nos botões da loja.</small></span><input type="checkbox" role="switch" data-cmp="a"></label>
@@ -680,6 +697,6 @@ window.__lunaLang = adLang ? adLang[1].toLowerCase() : (document.documentElement
 })();
 </script>
 <script src="../../../luna/seo-navigation.js?v=754b1705e3"></script>
-<script src="../../../luna/consent.js?v=2f6332d1c9"></script>
+<script src="../../../luna/consent.js?v=17e2311c57"></script>
 </body>
 </html>

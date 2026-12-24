@@ -184,6 +184,7 @@
  "cmp_always_on": "始终开启",
  "cmp_label": "隐私选择",
  "cmp_short": "用于分析、会话录制和广告衡量的可选 Cookie 默认关闭，除非你允许。",
+ "cmp_body_on": "分析（Google Analytics）、会话录制（Microsoft Clarity）和广告衡量（Meta）会使用 Cookie 及类似存储。它们默认开启。你可以随时在这里关闭。",
  "luna_definition": "Luna Reader 是一款以阅读为核心的语言学习App，支持 iPhone、iPad 和 Android，提供A1到C2的分级故事。",
  "faq_graded_q": "Luna Reader 是分级阅读App吗？",
  "faq_graded_a": "是的。故事分为 A1–A2、B1–B2、C1–C2 三个级别段，每个故事都配有音频，点一下单词就能看到释义。用 LunAI 还可以按你选择的级别和话题生成文章。",

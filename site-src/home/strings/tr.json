@@ -184,6 +184,7 @@
  "cmp_always_on": "Her zaman açık",
  "cmp_label": "Gizlilik tercihleri",
  "cmp_short": "Analiz, oturum kaydı ve reklam ölçümü için isteğe bağlı çerezler, izin vermediğin sürece kapalı kalır.",
+ "cmp_body_on": "Analiz (Google Analytics), oturum kaydı (Microsoft Clarity) ve reklam ölçümü (Meta) çerezler ve benzeri depolama kullanır. Varsayılan olarak açıktırlar. İstediğin zaman buradan kapatabilirsin.",
  "luna_definition": "Luna Reader; iPhone, iPad ve Android için, A1’den C2’ye seviyeli hikâyelerle okumaya dayalı bir dil öğrenme uygulamasıdır. ",
  "faq_graded_q": "Luna Reader seviyeli okuma uygulaması mı?",
  "faq_graded_a": "Evet. Hikâyeler A1–A2, B1–B2 ve C1–C2 olmak üzere üç seviye grubuna ayrılır; her hikâyenin seslendirmesi vardır ve kelimelere dokunarak anlamlarını görürsün. LunAI ile seçtiğin seviye ve konuya göre hazırlanan metinler de okuyabilirsin.",

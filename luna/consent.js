@@ -10,7 +10,7 @@
   const saveBtn = panel.querySelector('[data-cmp-act="save"]');
   const boxes = Array.from(panel.querySelectorAll('input[data-cmp]'));
   const root = document.documentElement;
-  let opener = null;
+  let opener = null, inFlow = false;
 
   // Reserve room under the page for the panel, so the footer and the last buttons can still be
   // scrolled into view above it (the header's "Get the app" stays visible at the top anyway).
@@ -31,22 +31,37 @@
     chooseBtn.setAttribute('aria-expanded', String(on));
     reserve();
   }
+  // While measurement is on by default (see CMP_OFF_UNTIL in the <head>), the panel says so
+  // instead of "they stay off unless you allow them".
+  function syncText() {
+    const on = !!(C.defaultOn && C.defaultOn());
+    panel.querySelectorAll('[data-cmp-text]').forEach(el => { el.hidden = (el.dataset.cmpText === 'on') !== on; });
+  }
   function syncBoxes() {
     const g = C.granted;
     boxes.forEach(b => { b.checked = !!g[b.dataset.cmp]; });
   }
   function open(fromEl) {
     opener = fromEl || null;
+    syncText();
     syncBoxes();
     root.classList.add('cmp-open');
     showPrefs(!!fromEl); // reopened from the footer: show the current choices straight away
     const first = fromEl ? boxes[0] : panel.querySelector('[data-cmp-act="reject"]');
     if (fromEl && first) first.focus();
+    // On phones the panel sits in the page flow at the very top, far from the footer link that
+    // opened it: bring it into view, otherwise the tap seems to do nothing.
+    inFlow = !!fromEl && getComputedStyle(panel).position !== 'fixed';
+    if (inFlow) panel.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function close() {
     root.classList.remove('cmp-open');
     reserve();
-    if (opener) { opener.focus(); opener = null; }
+    if (opener) {
+      opener.focus();
+      if (inFlow) opener.scrollIntoView({ block: 'center', behavior: 'instant' });
+      opener = null;
+    }
     else if (panel.contains(document.activeElement)) {
       const brand = document.querySelector('.gnav .brand');
       if (brand) brand.focus();
@@ -75,6 +90,7 @@
   document.querySelectorAll('[data-cmp-open]').forEach(btn => btn.addEventListener('click', () => open(btn)));
   document.addEventListener('luna:consent', () => { syncBoxes(); if (!C.choice) root.classList.add('cmp-open'); reserve(); });
   window.addEventListener('resize', reserve);
+  syncText();
   showPrefs(false);
   reserve();
 })();

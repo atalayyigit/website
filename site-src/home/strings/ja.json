@@ -184,6 +184,7 @@
  "cmp_always_on": "常にオン",
  "cmp_label": "プライバシーの設定",
  "cmp_short": "分析・セッション記録・広告測定のための任意の Cookie は、許可しない限りオフのままです。",
+ "cmp_body_on": "分析（Google Analytics）、セッション記録（Microsoft Clarity）、広告効果の測定（Meta）は、Cookie と類似の保存領域を使用します。初期設定ではオンになっています。ここからいつでもオフにできます。",
  "luna_definition": "Luna Readerは、A1〜C2のレベル別ストーリーで読みながら語学を学べる iPhone・iPad・Android 向けアプリです。",
  "faq_graded_q": "Luna Readerはレベル別の多読アプリですか？",
  "faq_graded_a": "はい。ストーリーはA1–A2、B1–B2、C1–C2の3つのレベル帯に分かれていて、どれも音声付きで、単語はタップで意味を確認できます。LunAIを使えば、選んだレベルとテーマに合わせた文章も作れます。",

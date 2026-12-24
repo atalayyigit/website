@@ -29,6 +29,8 @@ try{
    const headers=file.endsWith('.html')?{'Content-Security-Policy':cfg.globalHeaders['Content-Security-Policy-Report-Only']}:undefined;
    return r.fulfill({path:file,headers});
  });
+ // These checks cover the normal rule (ask first): move the page clock past the default-on period (CMP_OFF_UNTIL).
+ await ctx.addInitScript(()=>{const now=Date.now.bind(Date);Date.now=()=>now()+4e10});
  const p=await ctx.newPage();
  p.setDefaultTimeout(5000);
  p.on('pageerror',e=>errors.push(e.message));

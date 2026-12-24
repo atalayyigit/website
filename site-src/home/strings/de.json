@@ -184,6 +184,7 @@
  "cmp_always_on": "Immer aktiv",
  "cmp_label": "Datenschutz-Einstellungen",
  "cmp_short": "Optionale Cookies für Analyse, Sitzungsaufzeichnung und Anzeigenmessung bleiben aus, bis du sie erlaubst.",
+ "cmp_body_on": "Analyse (Google Analytics), Sitzungsaufzeichnungen (Microsoft Clarity) und Anzeigenmessung (Meta) verwenden Cookies und ähnliche Speicher. Sie sind standardmäßig eingeschaltet. Du kannst sie hier jederzeit ausschalten.",
  "luna_definition": "Luna Reader ist eine Sprachlern-App zum Lesen für iPhone, iPad und Android, mit Geschichten nach Niveau von A1 bis C2. ",
  "faq_graded_q": "Gibt es in Luna Reader Lesetexte nach Niveau?",
  "faq_graded_a": "Ja. Die Geschichten sind in drei Stufen eingeteilt: A1–A2, B1–B2 und C1–C2. Jede hat Audio, und die Bedeutung eines Wortes siehst du per Antippen. Mit LunAI bekommst du außerdem Texte für ein Niveau und Thema deiner Wahl.",

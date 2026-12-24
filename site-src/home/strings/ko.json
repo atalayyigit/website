@@ -184,6 +184,7 @@
  "cmp_always_on": "항상 켜짐",
  "cmp_label": "개인정보 보호 선택",
  "cmp_short": "분석, 세션 기록, 광고 측정을 위한 선택적 쿠키는 허용하기 전까지 꺼져 있습니다.",
+ "cmp_body_on": "분석(Google Analytics), 세션 기록(Microsoft Clarity), 광고 측정(Meta)은 쿠키와 유사한 저장소를 사용합니다. 기본적으로 켜져 있습니다. 여기에서 언제든지 끌 수 있습니다.",
  "luna_definition": "Luna Reader는 A1부터 C2까지 단계별 이야기로 읽으며 외국어를 공부하는 iPhone·iPad·Android 앱입니다. ",
  "faq_graded_q": "Luna Reader는 단계별 읽기 앱인가요?",
  "faq_graded_a": "네. 이야기는 A1–A2, B1–B2, C1–C2의 세 단계로 나뉘고, 모든 이야기에 오디오가 있으며 단어를 탭하면 뜻이 보입니다. LunAI로 원하는 수준과 주제에 맞춘 글을 만들 수도 있습니다.",

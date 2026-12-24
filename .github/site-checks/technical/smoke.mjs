@@ -17,6 +17,8 @@ let failures=[],count=0,checks=0;
 try{
 for(const js of [true,false]){
  const c=await browser.newContext({locale:'en-US',serviceWorkers:'block',javaScriptEnabled:js,reducedMotion:'reduce',viewport:{width:320,height:568}});
+ // These checks cover the normal rule (ask first): move the page clock past the default-on period (CMP_OFF_UNTIL).
+ await c.addInitScript(()=>{const now=Date.now.bind(Date);Date.now=()=>now()+4e10});
  const p=await c.newPage();
  p.setDefaultTimeout(3000);
  let current,allowMocks=false;

@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
-const core=fs.readFileSync('site-src/partials/head-tracking.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync('site-src/partials/head-tracking.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+// Pin the default-on date (see consent.mjs): past = ask first, far future = on by default.
+const until=day=>source.replace(/var CMP_OFF_UNTIL = '[^']+';/,"var CMP_OFF_UNTIL = '"+day+"';");
+let core=until('2000-01-01');
 const all={a:true,r:true,m:true};
 function simulate(choice,visibilityState='visible'){
   const scripts=[],frames=[],timers=new Set(),events={};
@@ -46,4 +49,12 @@ assert.equal(simulate(all,'hidden').scripts.length,3);
 const pending=simulate(null);
 pending.frame();pending.frame();pending.event('keydown');
 assert.equal(pending.scripts.length,0);
-console.log('OK: 9 SDK scheduling cases');
+core=until('2999-12-31');
+const byDefault=simulate(null);
+assert.equal(byDefault.scripts.length,0);
+byDefault.frame();byDefault.frame();
+assert.equal(new Set(byDefault.scripts).size,3);
+const refused=simulate({a:false,r:false,m:false});
+refused.frame();refused.frame();refused.timeout();refused.event('keydown');
+assert.equal(refused.scripts.length,0);
+console.log('OK: 11 SDK scheduling cases');

@@ -1,6 +1,6 @@
 <section id="cmp" class="cmp" role="dialog" aria-modal="false" aria-labelledby="cmp-title" aria-describedby="cmp-body">
 <h2 id="cmp-title">{{cmp_title}}</h2>
-<p id="cmp-body"><span class="cmp-long">{{cmp_body}}</span><span class="cmp-short">{{cmp_short}}</span> <a href="{{@base}}privacy.html">{{privacy_policy}}</a></p>
+<p id="cmp-body"><span data-cmp-text="ask"><span class="cmp-long">{{cmp_body}}</span><span class="cmp-short">{{cmp_short}}</span></span><span data-cmp-text="on" hidden>{{cmp_body_on}}</span> <a href="{{@base}}privacy.html">{{privacy_policy}}</a></p>
 <div class="cmp-prefs" id="cmp-prefs" hidden>
 <div class="cmp-row"><span><strong>{{cmp_necessary}}</strong><small>{{cmp_necessary_desc}}</small></span><span class="cmp-on">{{cmp_always_on}}</span></div>
 <label class="cmp-row"><span><strong>{{cmp_analytics}}</strong><small>{{cmp_analytics_desc}}</small></span><input type="checkbox" role="switch" data-cmp="a"></label>

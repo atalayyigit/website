@@ -184,6 +184,7 @@
  "cmp_always_on": "Siempre activas",
  "cmp_label": "Opciones de privacidad",
  "cmp_short": "Las cookies opcionales de analítica, grabación de sesiones y medición de anuncios están desactivadas salvo que las permitas.",
+ "cmp_body_on": "La analítica (Google Analytics), las grabaciones de sesión (Microsoft Clarity) y la medición de anuncios (Meta) usan cookies y almacenamiento similar. Están activadas de forma predeterminada. Puedes desactivarlas aquí en cualquier momento.",
  "luna_definition": "Luna Reader es una app para aprender idiomas leyendo en iPhone, iPad y Android, con historias graduadas de A1 a C2. ",
  "faq_graded_q": "¿Luna Reader tiene lecturas graduadas?",
  "faq_graded_a": "Sí. Las historias se agrupan en tres bloques, A1–A2, B1–B2 y C1–C2, y todas tienen audio y traducción de palabras con un toque. Con LunAI también puedes obtener un texto creado para el nivel y el tema que elijas.",

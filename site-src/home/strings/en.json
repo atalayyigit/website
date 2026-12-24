@@ -184,6 +184,7 @@
  "cmp_always_on": "Always on",
  "cmp_label": "Privacy choices",
  "cmp_short": "Optional cookies for analytics, session recordings and ad measurement stay off unless you allow them.",
+ "cmp_body_on": "Analytics (Google Analytics), session recordings (Microsoft Clarity) and ad measurement (Meta) use cookies and similar storage. They are on by default. You can switch them off here at any time.",
  "luna_definition": "Luna Reader is a reading app for learning languages on iPhone, iPad and Android, with graded stories from A1 to C2. ",
  "faq_graded_q": "Is Luna Reader a graded reader app?",
  "faq_graded_a": "Yes. Stories are graded in three bands, A1–A2, B1–B2 and C1–C2, and every story comes with audio and tap-to-translate words. With LunAI you can also get a text made for a level and topic you choose.",
